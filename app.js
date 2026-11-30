@@ -5770,7 +5770,7 @@ var require_Address = __commonJS({
     var non_bounceable_tag = 81;
     var test_flag = 128;
     function parseFriendlyAddress(src) {
-      if (typeof src === "string" && !Address6.isFriendly(src)) {
+      if (typeof src === "string" && !Address7.isFriendly(src)) {
         throw new Error("Unknown address type");
       }
       const data = Buffer.isBuffer(src) ? src : Buffer.from(src, "base64");
@@ -5802,7 +5802,7 @@ var require_Address = __commonJS({
       const hashPart = addr.subarray(2, 34);
       return { isTestOnly, isBounceable, workchain, hashPart };
     }
-    var Address6 = class _Address {
+    var Address7 = class _Address {
       static isAddress(src) {
         return src instanceof _Address;
       }
@@ -5920,10 +5920,10 @@ var require_Address = __commonJS({
         return src.hash.equals(this.hash);
       }
     };
-    exports.Address = Address6;
+    exports.Address = Address7;
     _a6 = inspect_1.inspectSymbol;
     function address4(src) {
-      return Address6.parse(src);
+      return Address7.parse(src);
     }
     exports.address = address4;
   }
@@ -33961,7 +33961,7 @@ var require_TonClient4 = __commonJS({
     var core_1 = require_dist2();
     var toUrlSafe_1 = require_toUrlSafe();
     var zod_1 = require_zod();
-    var TonClient42 = class {
+    var TonClient43 = class {
       constructor(args) {
         _TonClient4_endpoint.set(this, void 0);
         _TonClient4_timeout.set(this, void 0);
@@ -34223,7 +34223,7 @@ var require_TonClient4 = __commonJS({
         return createProvider2(this, block, address4, init ?? null);
       }
     };
-    exports.TonClient4 = TonClient42;
+    exports.TonClient4 = TonClient43;
     _TonClient4_endpoint = /* @__PURE__ */ new WeakMap(), _TonClient4_timeout = /* @__PURE__ */ new WeakMap(), _TonClient4_adapter = /* @__PURE__ */ new WeakMap(), _TonClient4_axios = /* @__PURE__ */ new WeakMap();
     function createProvider2(client, block, address4, init) {
       return {
@@ -36811,7 +36811,7 @@ var require_JettonMaster = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.JettonMaster = void 0;
     var core_1 = require_dist2();
-    var JettonMaster = class _JettonMaster {
+    var JettonMaster2 = class _JettonMaster {
       static create(address4) {
         return new _JettonMaster(address4);
       }
@@ -36840,7 +36840,7 @@ var require_JettonMaster = __commonJS({
         };
       }
     };
-    exports.JettonMaster = JettonMaster;
+    exports.JettonMaster = JettonMaster2;
   }
 });
 
@@ -61747,7 +61747,7 @@ function isEmbeddedActionOptions(options) {
 }
 
 // src/main.js
-var import_core3 = __toESM(require_dist2(), 1);
+var import_core4 = __toESM(require_dist2(), 1);
 
 // src/jetton.js
 var import_core = __toESM(require_dist2(), 1);
@@ -62646,6 +62646,8 @@ var STON_ROUTER = NETWORK === "testnet" ? "EQBsGx9ArADUrREB34W-ghgsCgBShvfUr4Jvl
 var PTON_MASTER = "0:8cdc1d7640ad5ee326527fc1ad0514f468b30dc84b0173f0e155f451b4e11f7c";
 var RPC_ENDPOINT = NETWORK === "testnet" ? "https://testnet-v4.tonhubapi.com" : "https://mainnet-v4.tonhubapi.com";
 var TONCENTER_API = NETWORK === "testnet" ? "https://testnet.toncenter.com/api/v3" : "https://toncenter.com/api/v3";
+var TONAPI_API = NETWORK === "testnet" ? "https://testnet.tonapi.io/v2" : "https://tonapi.io/v2";
+var SWAP_REFERRAL_WALLET = "";
 
 // src/liquidity.js
 var { Router, pTON } = DEX;
@@ -62743,6 +62745,157 @@ async function buildLiquidity({ userAddress, jettonMaster, tonAmount, tokenAmoun
   };
 }
 
+// src/swap.js
+var import_core3 = __toESM(require_dist2(), 1);
+var import_ton10 = __toESM(require_dist3(), 1);
+var _client = null;
+function getClient() {
+  if (!_client) _client = new import_ton10.TonClient4({ endpoint: RPC_ENDPOINT });
+  return _client;
+}
+function masterOf(token) {
+  return token.kind === "ton" ? import_core3.Address.parse(PTON_MASTER) : import_core3.Address.parse(token.master);
+}
+function tokenKey(token) {
+  return token.kind === "ton" ? "TON" : import_core3.Address.parse(token.master).toRawString();
+}
+function openRouter(client) {
+  return client.open(new DEX.Router(import_core3.Address.parse(STON_ROUTER)));
+}
+function openPton() {
+  return new DEX.pTON(import_core3.Address.parse(PTON_MASTER));
+}
+async function routerJettonWallet(client, master) {
+  const masterAddr = master instanceof import_core3.Address ? master : import_core3.Address.parse(master);
+  const jm = client.open(import_ton10.JettonMaster.create(masterAddr));
+  return jm.getWalletAddress(import_core3.Address.parse(STON_ROUTER));
+}
+async function fetchPool(client, tokenA, tokenB) {
+  const router = openRouter(client);
+  const orders = [
+    [masterOf(tokenA), masterOf(tokenB)],
+    [masterOf(tokenB), masterOf(tokenA)]
+  ];
+  for (const [m0, m1] of orders) {
+    try {
+      const poolAddress = await router.getPoolAddressByJettonMinters({ token0: m0, token1: m1 });
+      const pool = client.open(new DEX.Pool(poolAddress));
+      const data = await pool.getPoolData();
+      if (data.reserve0 === 0n && data.reserve1 === 0n) {
+        try {
+          await pool.getJettonData();
+          return { pool, poolAddress, data };
+        } catch {
+        }
+        continue;
+      }
+      return { pool, poolAddress, data };
+    } catch {
+    }
+  }
+  return null;
+}
+async function mapReserves(client, poolData, tokenA, tokenB) {
+  const wA = await routerJettonWallet(client, masterOf(tokenA));
+  const wB = await routerJettonWallet(client, masterOf(tokenB));
+  const t0 = poolData.token0WalletAddress;
+  if (t0.equals(wA)) return { reserveA: poolData.reserve0, reserveB: poolData.reserve1 };
+  if (t0.equals(wB)) return { reserveA: poolData.reserve1, reserveB: poolData.reserve0 };
+  throw new Error("Pool wallets do not match this pair");
+}
+async function quoteSwap(client, poolInfo, offerToken, amountIn) {
+  if (!poolInfo || amountIn <= 0n) return null;
+  const offerWallet = await routerJettonWallet(client, masterOf(offerToken));
+  try {
+    const out = await poolInfo.pool.getExpectedOutputs({ amount: amountIn, jettonWallet: offerWallet });
+    return out.jettonToReceive;
+  } catch {
+    return null;
+  }
+}
+async function buildSwap({ client, userAddress, sendToken: sendToken2, receiveToken: receiveToken2, amountIn, minOut }) {
+  const router = openRouter(client);
+  const user = import_core3.Address.parse(userAddress);
+  const referralAddress = SWAP_REFERRAL_WALLET ? import_core3.Address.parse(SWAP_REFERRAL_WALLET) : void 0;
+  let params;
+  if (sendToken2.kind === "ton" && receiveToken2.kind === "jetton") {
+    params = await router.getSwapTonToJettonTxParams({
+      userWalletAddress: user,
+      proxyTon: openPton(),
+      askJettonAddress: masterOf(receiveToken2),
+      offerAmount: amountIn,
+      minAskAmount: minOut,
+      referralAddress
+    });
+  } else if (sendToken2.kind === "jetton" && receiveToken2.kind === "ton") {
+    params = await router.getSwapJettonToTonTxParams({
+      userWalletAddress: user,
+      offerJettonAddress: masterOf(sendToken2),
+      proxyTon: openPton(),
+      offerAmount: amountIn,
+      minAskAmount: minOut,
+      referralAddress
+    });
+  } else if (sendToken2.kind === "jetton" && receiveToken2.kind === "jetton") {
+    params = await router.getSwapJettonToJettonTxParams({
+      userWalletAddress: user,
+      offerJettonAddress: masterOf(sendToken2),
+      askJettonAddress: masterOf(receiveToken2),
+      offerAmount: amountIn,
+      minAskAmount: minOut,
+      referralAddress
+    });
+  } else {
+    throw new Error("Unsupported swap direction");
+  }
+  return {
+    address: friendly(params.to),
+    amount: params.value.toString(),
+    payload: params.body ? params.body.toBoc().toString("base64") : void 0
+  };
+}
+async function fetchBalances(userAddress) {
+  const raw = import_core3.Address.parse(userAddress).toRawString();
+  const result = { ton: 0n, jettons: /* @__PURE__ */ new Map() };
+  try {
+    const acc = await (await fetch(`${TONAPI_API}/blockchain/accounts/${encodeURIComponent(raw)}`)).json();
+    if (acc && acc.balance !== void 0) result.ton = BigInt(acc.balance);
+  } catch {
+  }
+  try {
+    const res = await (await fetch(`${TONAPI_API}/accounts/${encodeURIComponent(raw)}/jettons`)).json();
+    for (const b of res.balances || []) {
+      result.jettons.set(String(b.jetton.address).toLowerCase(), {
+        balance: BigInt(b.balance),
+        symbol: b.jetton.symbol || "",
+        name: b.jetton.name || "",
+        decimals: typeof b.jetton.decimals === "number" ? b.jetton.decimals : parseInt(b.jetton.decimals || "9", 10),
+        image: b.jetton.image || "",
+        masterRaw: b.jetton.address
+      });
+    }
+  } catch {
+  }
+  return result;
+}
+function parseAmount(str, decimals) {
+  const s2 = String(str).trim().replace(",", ".");
+  if (!/^\d*(\.\d*)?$/.test(s2) || s2 === "" || s2 === ".") throw new Error("Enter a valid amount");
+  const [whole, frac = ""] = s2.split(".");
+  if (frac.length > decimals) throw new Error(`Too many decimal places (max ${decimals})`);
+  const base = BigInt(whole || "0") * 10n ** BigInt(decimals) + BigInt(frac.padEnd(decimals, "0") || "0");
+  return base;
+}
+function formatAmount(base, decimals, maxFrac = 6) {
+  const neg = base < 0n;
+  const v = neg ? -base : base;
+  const scale = 10n ** BigInt(decimals);
+  const whole = v / scale;
+  let frac = (v % scale).toString().padStart(decimals, "0").replace(/0+$/, "");
+  if (frac.length > maxFrac) frac = frac.slice(0, maxFrac);
+  return (neg ? "-" : "") + whole.toString() + (frac ? "." + frac : "");
+}
+
 // contracts/jetton-minter.hex
 var jetton_minter_default = "b5ee9c7241020e010002a3000114ff00f4a413f4bcf2c80b01020162020b0202cc030a01f5d906380492f81f000e8698180b8d8492f81f07d207d2018fd0018b8eb90fd0018fd001839d4da0001698fe99ff6a2687d007d206a6a18400aa9385d47199a9a9b1b289a6382f97024817d207d006a18106840306b90fd001812881a282178048a502819e428027d012c678b666664f6aa7041083deecbef29385d40404f48ee036373701fa00fa40f82854120670542013541403c85004fa0258cf1601cf16ccc922c8cb0112f400f400cb00c9f9007074c8cb02ca07cbffc9d05006c705f2e04aa1034545c85004fa0258cf16ccccc9ed5401fa403020d70b01c300915be30de082102c76b9735270bae30235373723c003e3023502c00405060809003e8210d53276db708010c8cb055003cf1622fa0212cb6acb1fcb3fc98042fb0001fe365f03820898968015a015bcf2e04b02fa40d3003095c821cf16c9916de28210d1735400708018c8cb055005cf1624fa0214cb6a13cb1f14cb3f23fa443070ba8e33f828440370542013541403c85004fa0258cf1601cf16ccc922c8cb0112f400f400cb00c9f9007074c8cb02ca07cbffc9d0cf16966c227001cb01e2f40007000ac98040fb000034335035c705f2e04903fa403059c85004fa0258cf16ccccc9ed5400428e185124c705f2e049d4304300c85004fa0258cf16ccccc9ed54e05f05840ff2f00093b3f0508806e0a84026a8280790a009f404b19e2c039e2d99924591960225e801e80196019241f200e0e9919605940f97ff93a0ef003191960ab19e2ca009f4042796d625999992e3f60102037a600c0d007dadbcf6a2687d007d206a6a183618fc1400b82a1009aa0a01e428027d012c678b00e78b666491646580897a007a00658064fc80383a6465816503e5ffe4e840001faf16f6a2687d007d206a6a183faa90409072e86f";
 
@@ -62754,50 +62907,127 @@ var minterCode = cellFromHex(jetton_minter_default.trim());
 var walletCode = cellFromHex(jetton_wallet_default.trim());
 var WANT_CHAIN = NETWORK === "testnet" ? CHAIN.TESTNET : CHAIN.MAINNET;
 var $ = (id) => document.getElementById(id);
-var statusEl = $("status");
-var resultEl = $("result");
-var deployBtn = $("deploy");
-var liqBtn = $("liq-btn");
-var liqResultEl = $("liq-result");
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  ["launch", "pools", "swap", "stake", "spotlight", "dao"].forEach((t2) => {
+    $("tab-" + t2).hidden = t2 !== name;
+  });
+  if (name === "pools") renderPoolInfo();
+  if (name === "spotlight") renderSpotlight();
+}
+var TON_TOKEN = { kind: "ton", symbol: "TON", name: "Toncoin", decimals: 9, image: "" };
+var CHARM_TOKEN = { kind: "jetton", master: "kQDwBdO_n0M0I_FVYdvEbBz4C9Fu7Da1oCSjM7d5gyjH2p3d", symbol: "CHARM", name: "CRYPTO CHARMER", decimals: 9, image: "" };
+var jettons = [CHARM_TOKEN];
+try {
+  const saved = JSON.parse(localStorage.getItem("jettondex-tokens") || "[]");
+  for (const t2 of saved) {
+    if (t2 && t2.master && !jettons.some((j) => tokenKey(j) === tokenKey(t2))) jettons.push(t2);
+  }
+} catch {
+}
+function saveJettons() {
+  try {
+    localStorage.setItem("jettondex-tokens", JSON.stringify(jettons.filter((j) => tokenKey(j) !== tokenKey(CHARM_TOKEN))));
+  } catch {
+  }
+}
+function allTokens() {
+  return [TON_TOKEN, ...jettons];
+}
+function addJetton(token) {
+  const existing = jettons.find((j) => tokenKey(j) === tokenKey(token));
+  if (existing) {
+    Object.assign(existing, token);
+    return existing;
+  }
+  jettons.push(token);
+  saveJettons();
+  return token;
+}
+fetchJettonInfo(import_core4.Address.parse(CHARM_TOKEN.master).toRawString()).then((info) => {
+  if (info) {
+    if (info.name) CHARM_TOKEN.name = info.name;
+    if (info.symbol) CHARM_TOKEN.symbol = info.symbol;
+    if (info.image) CHARM_TOKEN.image = info.image;
+    paintTokenButtons();
+    renderPickerList();
+  }
+}).catch(() => {
+});
+var tonConnectUI = new TonConnectUI({
+  manifestUrl: new URL("tonconnect-manifest.json", window.location.href).href,
+  buttonRootId: "ton-connect"
+});
+var wallet = null;
+var balances = { ton: 0n, jettons: /* @__PURE__ */ new Map() };
+tonConnectUI.onStatusChange((w) => {
+  wallet = w;
+  $("result").style.display = "none";
+  if (!w) {
+    setStatus("Connect your wallet to create a token.");
+    setLiqStatus("Connect your wallet, then fill in the pool amounts.");
+    setSwapStatus("");
+    $("deploy").disabled = true;
+    $("liq-btn").disabled = true;
+    paintBalances();
+    updateSwapButton();
+    return;
+  }
+  if (w.account.chain !== WANT_CHAIN) {
+    const msg = `Wrong network: your wallet is on ${w.account.chain === CHAIN.TESTNET ? "testnet" : "mainnet"}, this page runs on ${NETWORK}. Switch the network in your wallet app, then reconnect.`;
+    setStatus(msg, "error");
+    setLiqStatus(msg, "error");
+    setSwapStatus(msg, "error");
+    $("deploy").disabled = true;
+    $("liq-btn").disabled = true;
+    return;
+  }
+  setStatus(`Wallet connected (${NETWORK}). Fill in the token details and deploy.`, "ok");
+  setLiqStatus(`Wallet connected (${NETWORK}). Fill in the pool amounts.`, "ok");
+  setSwapStatus(`Wallet connected (${NETWORK}).`, "ok");
+  $("deploy").disabled = false;
+  $("liq-btn").disabled = false;
+  refreshBalances().then(() => {
+    paintBalances();
+    refreshQuote();
+  });
+});
+async function refreshBalances() {
+  if (!wallet) {
+    balances = { ton: 0n, jettons: /* @__PURE__ */ new Map() };
+    return;
+  }
+  balances = await fetchBalances(wallet.account.address);
+}
+function balanceOf(token) {
+  if (!wallet) return null;
+  if (token.kind === "ton") return balances.ton;
+  const key = import_core4.Address.parse(token.master).toRawString().toLowerCase();
+  const entry = balances.jettons.get(key);
+  return entry ? entry.balance : 0n;
+}
 function setStatus(text, kind = "") {
-  statusEl.textContent = text;
-  statusEl.className = "status " + kind;
+  const el = $("status");
+  el.textContent = text;
+  el.className = "status " + kind;
 }
 function setLiqStatus(text, kind = "") {
   const el = $("liq-status");
   el.textContent = text;
   el.className = "status " + kind;
 }
-var tonConnectUI = new TonConnectUI({
-  manifestUrl: new URL("tonconnect-manifest.json", window.location.href).href,
-  buttonRootId: "ton-connect"
-});
-var wallet = null;
-tonConnectUI.onStatusChange((w) => {
-  wallet = w;
-  resultEl.style.display = "none";
-  if (!w) {
-    setStatus("Connect your wallet to create a token.");
-    setLiqStatus("Connect your wallet, then fill in the pool amounts.");
-    deployBtn.disabled = true;
-    liqBtn.disabled = true;
-    return;
-  }
-  if (w.account.chain !== WANT_CHAIN) {
-    setStatus(`Wrong network: your wallet is on ${w.account.chain === CHAIN.TESTNET ? "testnet" : "mainnet"}, this page runs on ${NETWORK}. Switch the network in your wallet app, then reconnect.`, "error");
-    deployBtn.disabled = true;
-    liqBtn.disabled = true;
-    return;
-  }
-  setStatus(`Wallet connected (${NETWORK}). Fill in the token details and deploy.`, "ok");
-  setLiqStatus(`Wallet connected (${NETWORK}). Fill in the pool amounts.`, "ok");
-  deployBtn.disabled = false;
-  liqBtn.disabled = false;
-});
+function setSwapStatus(text, kind = "") {
+  const el = $("swap-status");
+  el.textContent = text;
+  el.className = "status " + kind;
+}
 $("form").addEventListener("submit", async (e2) => {
   e2.preventDefault();
   if (!wallet) return;
-  const owner = import_core3.Address.parse(wallet.account.address);
+  const owner = import_core4.Address.parse(wallet.account.address);
   const name = $("name").value.trim();
   const symbol = $("symbol").value.trim().toUpperCase();
   const decimals = parseInt($("decimals").value, 10);
@@ -62813,7 +63043,7 @@ $("form").addEventListener("submit", async (e2) => {
   }
   const messages = [];
   if (SERVICE_FEE_TON > 0 && FEE_WALLET) {
-    messages.push({ address: FEE_WALLET, amount: (0, import_core3.toNano)(String(SERVICE_FEE_TON)).toString() });
+    messages.push({ address: FEE_WALLET, amount: (0, import_core4.toNano)(String(SERVICE_FEE_TON)).toString() });
   }
   messages.push({
     address: built.address.toString(),
@@ -62821,24 +63051,22 @@ $("form").addEventListener("submit", async (e2) => {
     stateInit: built.stateInit.toBoc().toString("base64"),
     payload: built.payload.toBoc().toString("base64")
   });
-  deployBtn.disabled = true;
+  $("deploy").disabled = true;
   setStatus("Confirm the transaction in your wallet\u2026");
   try {
-    await tonConnectUI.sendTransaction({
-      validUntil: Math.floor(Date.now() / 1e3) + 600,
-      messages
-    });
+    await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1e3) + 600, messages });
   } catch (err) {
     setStatus("Transaction was not sent: " + (err && err.message ? err.message : "cancelled"), "error");
-    deployBtn.disabled = false;
+    $("deploy").disabled = false;
     return;
   }
   const friendlyAddr = built.address.toString({ testOnly: NETWORK === "testnet", bounceable: true });
   $("jetton-address").textContent = friendlyAddr;
   $("explorer-link").href = `${EXPLORER}/${friendlyAddr}`;
-  resultEl.style.display = "block";
+  $("result").style.display = "block";
   setStatus("Deploy transaction sent. Your token is being created on " + NETWORK + ".", "ok");
-  deployBtn.disabled = false;
+  $("deploy").disabled = false;
+  addJetton({ kind: "jetton", master: friendlyAddr, symbol, name, decimals, image });
   $("liq-jetton").value = friendlyAddr;
   $("liq-decimals").value = String(decimals);
   $("liq-token-info").textContent = `${name} (${symbol}) \u2014 decimals set to ${decimals}.`;
@@ -62848,7 +63076,7 @@ async function lookupJettonInfo() {
   if (!value) return;
   let addr;
   try {
-    addr = import_core3.Address.parse(value);
+    addr = import_core4.Address.parse(value);
   } catch {
     $("liq-token-info").textContent = "That does not look like a valid TON address.";
     return;
@@ -62861,6 +63089,7 @@ async function lookupJettonInfo() {
   }
   $("liq-token-info").textContent = `Found: ${info.name || "(no name)"} (${info.symbol || "?"})${info.decimals !== null ? `, ${info.decimals} decimals` : ""}.`;
   if (info.decimals !== null && Number.isInteger(info.decimals)) $("liq-decimals").value = String(info.decimals);
+  addJetton({ kind: "jetton", master: friendly(addr), symbol: info.symbol || "?", name: info.name || "", decimals: Number.isInteger(info.decimals) ? info.decimals : 9, image: info.image || "" });
 }
 $("liq-jetton").addEventListener("change", lookupJettonInfo);
 function updatePriceHint() {
@@ -62870,16 +63099,15 @@ function updatePriceHint() {
   if (ton > 0 && tok > 0) {
     const price = ton / tok;
     el.textContent = `Starting price \u2248 ${price < 1e-6 ? price.toExponential(3) : price.toFixed(10).replace(/0+$/, "").replace(/\.$/, "")} TON per token. Choose this ratio carefully \u2014 the first deposit sets the market price.`;
-  } else {
-    el.textContent = "";
-  }
+  } else el.textContent = "";
 }
 $("liq-ton").addEventListener("input", updatePriceHint);
 $("liq-token-amount").addEventListener("input", updatePriceHint);
 $("liq-form").addEventListener("submit", async (e2) => {
   e2.preventDefault();
   if (!wallet) return;
-  liqResultEl.style.display = "none";
+  $("liq-result").style.display = "none";
+  const liqBtn = $("liq-btn");
   let built;
   liqBtn.disabled = true;
   setLiqStatus("Preparing both transactions (reading pool data from the network)\u2026");
@@ -62907,23 +63135,384 @@ $("liq-form").addEventListener("submit", async (e2) => {
   }
   const tonMessages = [built.tonMessage];
   if (LIQUIDITY_FEE_TON > 0 && FEE_WALLET) {
-    tonMessages.push({ address: FEE_WALLET, amount: (0, import_core3.toNano)(String(LIQUIDITY_FEE_TON)).toString() });
+    tonMessages.push({ address: FEE_WALLET, amount: (0, import_core4.toNano)(String(LIQUIDITY_FEE_TON)).toString() });
   }
   setLiqStatus("Token side sent. Now confirm transaction 2 of 2 in your wallet (the TON side)\u2026");
   try {
     await tonConnectUI.sendTransaction({ validUntil: validUntil(), messages: tonMessages });
   } catch (err) {
-    setLiqStatus("Transaction 1 (token side) was sent, but transaction 2 was not. Your tokens are parked safely in your STON.fi LP account \u2014 open STON.fi with the same wallet and add the TON side for this token there to complete the pair. Do not run this form again with the same amounts.", "error");
+    setLiqStatus("Transaction 1 (token side) was sent, but transaction 2 was not. Your tokens are parked safely in your STON.fi LP account \u2014 add the TON side for this token later to complete the pair (any new paired deposit flushes the parked funds in).", "error");
     liqBtn.disabled = false;
     return;
   }
   const poolFriendly = friendly(built.poolAddress);
   $("liq-pool-address").textContent = poolFriendly;
   $("liq-explorer-link").href = `${EXPLORER}/${poolFriendly}`;
-  liqResultEl.style.display = "block";
+  $("liq-result").style.display = "block";
   setLiqStatus("Both transactions sent. Your pool is being created on STON.fi (" + NETWORK + ").", "ok");
   liqBtn.disabled = false;
+  poolCache.clear();
 });
+var sendToken = TON_TOKEN;
+var receiveToken = CHARM_TOKEN;
+var slippageBps = 100;
+var poolCache = /* @__PURE__ */ new Map();
+var lastQuote = null;
+function pairKey(a2, b) {
+  return [tokenKey(a2), tokenKey(b)].sort().join("|");
+}
+async function getPool(a2, b) {
+  const key = pairKey(a2, b);
+  if (poolCache.has(key)) return poolCache.get(key);
+  const info = await fetchPool(getClient(), a2, b);
+  const usable = info && (info.data.reserve0 > 0n || info.data.reserve1 > 0n) ? info : info ? { ...info, empty: true } : null;
+  poolCache.set(key, usable);
+  return usable;
+}
+function paintTokenButtons() {
+  paintTokenBtn("send", sendToken);
+  paintTokenBtn("receive", receiveToken);
+}
+function paintTokenBtn(side, token) {
+  $(side + "-token-symbol").textContent = token.symbol;
+  const ico = $(side + "-token-ico");
+  ico.innerHTML = token.image ? `<img src="${token.image}" alt="">` : token.kind === "ton" ? "\u25C6" : (token.symbol || "?").slice(0, 1);
+}
+function paintBalances() {
+  const sb = balanceOf(sendToken);
+  const rb = balanceOf(receiveToken);
+  $("send-balance").textContent = sb === null ? "" : "\u{1F5D4} " + formatAmount(sb, sendToken.decimals);
+  $("receive-balance").textContent = rb === null ? "" : "\u{1F5D4} " + formatAmount(rb, receiveToken.decimals);
+}
+var quoteTimer = null;
+function scheduleQuote() {
+  clearTimeout(quoteTimer);
+  quoteTimer = setTimeout(refreshQuote, 350);
+}
+async function refreshQuote() {
+  lastQuote = null;
+  const raw = $("send-amount").value.trim();
+  $("rate-line").textContent = "";
+  $("min-line").textContent = "";
+  if (!raw) {
+    $("receive-amount").value = "";
+    updateSwapButton();
+    return;
+  }
+  let amountIn;
+  try {
+    amountIn = parseAmount(raw, sendToken.decimals);
+  } catch {
+    $("receive-amount").value = "";
+    updateSwapButton();
+    return;
+  }
+  if (amountIn <= 0n) {
+    $("receive-amount").value = "";
+    updateSwapButton();
+    return;
+  }
+  $("rate-line").textContent = "Fetching the pool quote\u2026";
+  const info = await getPool(sendToken, receiveToken);
+  if (!info || info.empty) {
+    $("receive-amount").value = "";
+    $("rate-line").textContent = "No liquidity pool for this pair yet \u2014 create one in the Pools tab.";
+    updateSwapButton();
+    return;
+  }
+  const out = await quoteSwap(getClient(), info, sendToken, amountIn);
+  if (out === null) {
+    $("receive-amount").value = "";
+    $("rate-line").textContent = "The pool could not quote this amount (try a smaller one).";
+    updateSwapButton();
+    return;
+  }
+  lastQuote = { amountIn, amountOut: out };
+  $("receive-amount").value = formatAmount(out, receiveToken.decimals, 8);
+  const inHuman = Number(amountIn) / 10 ** sendToken.decimals;
+  const outHuman = Number(out) / 10 ** receiveToken.decimals;
+  const rate = outHuman / inHuman;
+  $("rate-line").textContent = `1 ${sendToken.symbol} \u2248 ${rate < 1e-3 ? rate.toExponential(3) : rate.toLocaleString("en-US", { maximumFractionDigits: 6 })} ${receiveToken.symbol} \xB7 pool fee included`;
+  const minOut = out * BigInt(1e4 - slippageBps) / 10000n;
+  $("min-line").textContent = `Minimum received (${(slippageBps / 100).toString().replace(/\.?0+$/, "")}% slippage): ${formatAmount(minOut, receiveToken.decimals, 8)} ${receiveToken.symbol}`;
+  updateSwapButton();
+}
+function updateSwapButton() {
+  const btn = $("swap-btn");
+  if (!wallet) {
+    btn.disabled = true;
+    btn.textContent = "Connect wallet first";
+    return;
+  }
+  const raw = $("send-amount").value.trim();
+  if (!raw) {
+    btn.disabled = true;
+    btn.textContent = "Enter an amount";
+    return;
+  }
+  let amountIn;
+  try {
+    amountIn = parseAmount(raw, sendToken.decimals);
+  } catch {
+    btn.disabled = true;
+    btn.textContent = "Enter an amount";
+    return;
+  }
+  if (amountIn <= 0n) {
+    btn.disabled = true;
+    btn.textContent = "Enter an amount";
+    return;
+  }
+  const bal = balanceOf(sendToken);
+  if (bal !== null && amountIn > bal) {
+    btn.disabled = true;
+    btn.textContent = `Insufficient ${sendToken.symbol} balance`;
+    return;
+  }
+  if (!lastQuote) {
+    btn.disabled = true;
+    btn.textContent = "No quote \u2014 check the pair";
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = "Swap";
+}
+$("send-amount").addEventListener("input", () => {
+  scheduleQuote();
+  updateSwapButton();
+});
+$("flip-btn").addEventListener("click", () => {
+  [sendToken, receiveToken] = [receiveToken, sendToken];
+  const prevReceive = $("receive-amount").value;
+  $("send-amount").value = prevReceive || "";
+  $("receive-amount").value = "";
+  paintTokenButtons();
+  paintBalances();
+  refreshQuote();
+});
+$("swap-refresh").addEventListener("click", async () => {
+  poolCache.clear();
+  await refreshBalances();
+  paintBalances();
+  refreshQuote();
+  setSwapStatus("Rates and balances refreshed.", "ok");
+});
+$("swap-settings-btn").addEventListener("click", () => $("slippage-row").classList.toggle("open"));
+document.querySelectorAll(".slip-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".slip-btn").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    $("slip-custom").value = "";
+    slippageBps = Math.round(parseFloat(b.dataset.slip) * 100);
+    refreshQuote();
+  });
+});
+$("slip-custom").addEventListener("input", () => {
+  const v = parseFloat($("slip-custom").value);
+  if (v > 0 && v <= 50) {
+    document.querySelectorAll(".slip-btn").forEach((x) => x.classList.remove("active"));
+    slippageBps = Math.round(v * 100);
+    scheduleQuote();
+  }
+});
+$("swap-btn").addEventListener("click", async () => {
+  if (!wallet || !lastQuote) return;
+  const btn = $("swap-btn");
+  btn.disabled = true;
+  setSwapStatus("Preparing the swap (fresh quote from the pool)\u2026");
+  try {
+    const info = await getPool(sendToken, receiveToken);
+    const out = await quoteSwap(getClient(), info, sendToken, lastQuote.amountIn);
+    if (out === null) throw new Error("the pool no longer quotes this amount");
+    const minOut = out * BigInt(1e4 - slippageBps) / 10000n;
+    const message = await buildSwap({
+      client: getClient(),
+      userAddress: wallet.account.address,
+      sendToken,
+      receiveToken,
+      amountIn: lastQuote.amountIn,
+      minOut
+    });
+    setSwapStatus("Confirm the swap in your wallet\u2026");
+    await tonConnectUI.sendTransaction({
+      validUntil: Math.floor(Date.now() / 1e3) + 600,
+      messages: [message]
+    });
+    setSwapStatus(`Swap sent: ${formatAmount(lastQuote.amountIn, sendToken.decimals)} ${sendToken.symbol} \u2192 at least ${formatAmount(minOut, receiveToken.decimals, 8)} ${receiveToken.symbol}. Give the network ~30 seconds, then tap \u27F3 to refresh balances.`, "ok");
+    poolCache.clear();
+  } catch (err) {
+    setSwapStatus("Swap was not sent: " + (err && err.message ? err.message : "cancelled"), "error");
+  }
+  updateSwapButton();
+});
+var pickerSide = "send";
+function openPicker(side) {
+  pickerSide = side;
+  $("token-search").value = "";
+  $("token-search-hint").textContent = "";
+  renderPickerList();
+  $("token-modal").classList.add("open");
+  $("token-modal-back").classList.add("open");
+}
+function closePicker() {
+  $("token-modal").classList.remove("open");
+  $("token-modal-back").classList.remove("open");
+}
+$("send-token-btn").addEventListener("click", () => openPicker("send"));
+$("receive-token-btn").addEventListener("click", () => openPicker("receive"));
+$("token-modal-back").addEventListener("click", closePicker);
+function renderPickerList() {
+  const list = $("token-list");
+  list.innerHTML = "";
+  for (const token of allTokens()) {
+    const row = document.createElement("button");
+    row.className = "tok-row";
+    const bal = balanceOf(token);
+    row.innerHTML = `<span class="token-ico">${token.image ? `<img src="${token.image}" alt="">` : token.kind === "ton" ? "\u25C6" : (token.symbol || "?").slice(0, 1)}</span>
+      <span class="meta"><span class="nm">${token.symbol}</span><br><span class="sm">${token.name || (token.kind === "ton" ? "Native TON" : token.master)}</span></span>
+      <span class="bal">${bal === null ? "" : formatAmount(bal, token.decimals)}</span>`;
+    row.addEventListener("click", () => selectToken(token));
+    list.appendChild(row);
+  }
+}
+function selectToken(token) {
+  const other = pickerSide === "send" ? receiveToken : sendToken;
+  const mine = pickerSide === "send" ? sendToken : receiveToken;
+  if (tokenKey(token) === tokenKey(other)) {
+    if (pickerSide === "send") receiveToken = mine;
+    else sendToken = mine;
+  }
+  if (pickerSide === "send") sendToken = token;
+  else receiveToken = token;
+  closePicker();
+  paintTokenButtons();
+  paintBalances();
+  $("receive-amount").value = "";
+  refreshQuote();
+}
+$("token-search").addEventListener("input", async () => {
+  const v = $("token-search").value.trim();
+  if (!v) {
+    $("token-search-hint").textContent = "";
+    return;
+  }
+  let addr;
+  try {
+    addr = import_core4.Address.parse(v);
+  } catch {
+    $("token-search-hint").textContent = "Keep typing \u2014 or paste a full Jetton master address to add that token.";
+    return;
+  }
+  $("token-search-hint").textContent = "Looking up token\u2026";
+  const info = await fetchJettonInfo(addr.toRawString());
+  if (!info) {
+    $("token-search-hint").textContent = "Token not found on " + NETWORK + ".";
+    return;
+  }
+  const token = addJetton({
+    kind: "jetton",
+    master: friendly(addr),
+    symbol: info.symbol || "?",
+    name: info.name || "",
+    decimals: Number.isInteger(info.decimals) ? info.decimals : 9,
+    image: info.image || ""
+  });
+  $("token-search-hint").textContent = `Added ${token.symbol}. Tap it in the list to select.`;
+  renderPickerList();
+});
+async function renderPoolInfo() {
+  $("pool-pair-title").textContent = `\u2014 ${sendToken.symbol} / ${receiveToken.symbol}`;
+  const box = $("pool-info");
+  box.innerHTML = '<p class="fineprint" style="margin:0">Reading the pool from the network\u2026</p>';
+  const info = await getPool(sendToken, receiveToken);
+  if (!info) {
+    box.innerHTML = '<p class="fineprint" style="margin:0">No pool exists for this pair yet. Be the first: add liquidity below and your deposit sets the starting price.</p>';
+    return;
+  }
+  const client = getClient();
+  let rows = "";
+  const addrStr = friendly(info.poolAddress);
+  rows += `<div class="kv"><span>Pool address</span><span><a href="${EXPLORER}/${addrStr}" target="_blank" rel="noopener">${addrStr.slice(0, 10)}\u2026${addrStr.slice(-6)}</a></span></div>`;
+  try {
+    const mapped = await mapReserves(client, info.data, sendToken, receiveToken);
+    rows += `<div class="kv"><span>Reserve ${sendToken.symbol}</span><span>${formatAmount(mapped.reserveA, sendToken.decimals, 8)}</span></div>`;
+    rows += `<div class="kv"><span>Reserve ${receiveToken.symbol}</span><span>${formatAmount(mapped.reserveB, receiveToken.decimals, 8)}</span></div>`;
+    if (mapped.reserveA > 0n && mapped.reserveB > 0n) {
+      const price = Number(mapped.reserveB) / 10 ** receiveToken.decimals / (Number(mapped.reserveA) / 10 ** sendToken.decimals);
+      rows += `<div class="kv"><span>Price</span><span>1 ${sendToken.symbol} \u2248 ${price < 1e-3 ? price.toExponential(3) : price.toLocaleString("en-US", { maximumFractionDigits: 6 })} ${receiveToken.symbol}</span></div>`;
+    }
+  } catch {
+    rows += '<div class="kv"><span>Reserves</span><span>\u2014</span></div>';
+  }
+  try {
+    const jd = await info.pool.getJettonData();
+    rows += `<div class="kv"><span>Total LP tokens</span><span>${formatAmount(jd.totalSupply, 9, 4)}</span></div>`;
+    if (wallet) {
+      const lpBal = balances.jettons.get(info.poolAddress.toRawString().toLowerCase());
+      const lp = lpBal ? lpBal.balance : 0n;
+      rows += `<div class="kv"><span>Your LP tokens</span><span>${formatAmount(lp, 9, 4)}</span></div>`;
+      if (jd.totalSupply > 0n) {
+        const share = Number(lp * 10000n / jd.totalSupply) / 100;
+        rows += `<div class="kv"><span>Your pool share</span><span>${share}%</span></div>`;
+      }
+      try {
+        const lpAcc = client.open(await info.pool.getLpAccount({ ownerAddress: import_core4.Address.parse(wallet.account.address) }));
+        const d = await lpAcc.getLpAccountData();
+        if (d.amount0 > 0n || d.amount1 > 0n) {
+          rows += `<div class="kv"><span>Parked (one-sided) deposits</span><span>${d.amount0.toString()} / ${d.amount1.toString()} raw units</span></div>`;
+          rows += '<p class="fineprint">Parked funds are safe in your STON.fi LP account. Any new paired deposit for this pool flushes them in together with the new amounts.</p>';
+        }
+      } catch {
+      }
+    }
+  } catch {
+  }
+  box.innerHTML = rows || '<p class="fineprint" style="margin:0">Pool data unavailable right now.</p>';
+}
+async function renderSpotlight() {
+  const list = $("spot-list");
+  list.innerHTML = '<p class="fineprint">Loading\u2026</p>';
+  const client = getClient();
+  list.innerHTML = "";
+  for (const token of jettons) {
+    const row = document.createElement("button");
+    row.className = "spot-row";
+    row.innerHTML = `<span class="token-ico">${token.image ? `<img src="${token.image}" alt="">` : (token.symbol || "?").slice(0, 1)}</span>
+      <span class="meta"><span class="nm">${token.name || token.symbol}</span><br><span class="sm">${token.symbol}</span></span>
+      <span class="pr"><b>\u2026</b><span class="sm">checking pool</span></span>`;
+    row.addEventListener("click", () => {
+      sendToken = TON_TOKEN;
+      receiveToken = token;
+      paintTokenButtons();
+      paintBalances();
+      $("send-amount").value = "";
+      $("receive-amount").value = "";
+      switchTab("swap");
+      refreshQuote();
+    });
+    list.appendChild(row);
+    (async () => {
+      const pr = row.querySelector(".pr");
+      try {
+        const info = await fetchPool(client, TON_TOKEN, token);
+        if (!info || info.data.reserve0 === 0n && info.data.reserve1 === 0n) {
+          pr.innerHTML = '<b>No pool yet</b><span class="sm">add liquidity first</span>';
+          return;
+        }
+        const mapped = await mapReserves(client, info.data, TON_TOKEN, token);
+        const price = Number(mapped.reserveB) / 10 ** token.decimals / (Number(mapped.reserveA) / 1e9);
+        const liqTon = 2 * (Number(mapped.reserveA) / 1e9);
+        pr.innerHTML = `<b>${price < 1e-3 ? price.toExponential(2) : price.toLocaleString("en-US", { maximumFractionDigits: 6 })} TON</b><span class="sm">liquidity \u2248 ${liqTon.toLocaleString("en-US", { maximumFractionDigits: 3 })} TON</span>`;
+      } catch {
+        pr.innerHTML = '<b>\u2014</b><span class="sm">pool check failed</span>';
+      }
+    })();
+  }
+  if (!jettons.length) list.innerHTML = '<p class="fineprint">No tokens yet \u2014 launch one in the Launch tab.</p>';
+}
+paintTokenButtons();
+paintBalances();
+updateSwapButton();
 /*! Bundled license information:
 
 ieee754/index.js:
