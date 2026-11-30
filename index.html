@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jetton Creator — Create your own token on TON</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b1220; color: #e8eef7; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; margin: 24px 0 8px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #9db2ce; margin: 0; }
+  .badge { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: #14324f; color: #7cc4ff; font-size: 13px; font-weight: 600; }
+  .card { background: #111c30; border: 1px solid #1f3350; border-radius: 16px; padding: 20px; margin-top: 20px; }
+  #ton-connect { display: flex; justify-content: center; margin: 8px 0 4px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+  label:first-of-type { margin-top: 4px; }
+  input, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #2a4566; background: #0b1526; color: #e8eef7; font-size: 15px; }
+  input:focus, textarea:focus { outline: 2px solid #2f7fd0; border-color: transparent; }
+  .hint { font-size: 12.5px; color: #8ba3c2; margin-top: 5px; }
+  button.deploy { width: 100%; margin-top: 22px; padding: 14px; border: 0; border-radius: 12px; background: #229ed9; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button.deploy:disabled { background: #33506e; cursor: not-allowed; }
+  .status { margin-top: 16px; font-size: 14.5px; line-height: 1.45; }
+  .status.ok { color: #7ce3a8; }
+  .status.error { color: #ff9c9c; }
+  #result { display: none; border-color: #1e5c3a; background: #0e2417; }
+  #result code { display: block; word-break: break-all; background: #0b1526; padding: 10px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; }
+  a { color: #7cc4ff; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  ol, ul { margin: 0; padding-left: 20px; line-height: 1.6; color: #c6d4e8; font-size: 14.5px; }
+  .fineprint { font-size: 12.5px; color: #7d93b3; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🪙 Jetton Creator</h1>
+    <p class="sub">Create your own token (Jetton) on the TON blockchain.<br>No coding. Your wallet signs everything — we never see your keys.</p>
+    <span class="badge">TESTNET — free to try, test tokens have no value</span>
+  </header>
+
+  <div class="card">
+    <div id="ton-connect"></div>
+    <form id="form">
+      <label for="name">Token name</label>
+      <input id="name" required maxlength="64" placeholder="e.g. Sunshine Coin">
+      <label for="symbol">Symbol (ticker)</label>
+      <input id="symbol" required maxlength="12" placeholder="e.g. SUN" style="text-transform: uppercase">
+      <label for="supply">Total supply</label>
+      <input id="supply" required inputmode="decimal" placeholder="e.g. 1000000">
+      <div class="hint">The full supply is minted to your wallet in one go. It cannot be increased later unless you keep admin rights — this creator keeps you as admin.</div>
+      <label for="decimals">Decimals</label>
+      <input id="decimals" type="number" min="0" max="18" value="9" required>
+      <div class="hint">9 is the TON standard (same as TON itself).</div>
+      <label for="description">Description <span style="color:#8ba3c2">(optional)</span></label>
+      <textarea id="description" rows="2" maxlength="300" placeholder="What is this token about?"></textarea>
+      <label for="image">Logo image URL <span style="color:#8ba3c2">(optional)</span></label>
+      <input id="image" type="url" placeholder="https://…/logo.png">
+      <button id="deploy" class="deploy" type="submit" disabled>Create token</button>
+    </form>
+    <p id="status" class="status">Connect your wallet to create a token.</p>
+    <div id="result" class="card">
+      <h2>✅ Token creation sent</h2>
+      <p style="margin:0">Your Jetton master contract address:</p>
+      <code id="jetton-address"></code>
+      <p style="margin:0"><a id="explorer-link" href="#" target="_blank" rel="noopener">View on Tonviewer →</a></p>
+      <p class="fineprint" style="margin-top:10px">Give the network ~30 seconds. The token will then appear in your wallet app, and the full supply lands in your own Jetton wallet. On testnet you need a testnet wallet (e.g. Tonkeeper with testnet enabled) and free test TON from the @testgiver_ton_bot faucet on Telegram.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Connect a TON wallet with TON Connect (Tonkeeper, MyTonWallet, …).</li>
+      <li>Fill in the token name, symbol and supply.</li>
+      <li>Approve one transaction: it deploys the official TON Jetton contract (TEP-74) and mints the whole supply to you.</li>
+      <li>Done — you are the token's admin and first holder.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Good to know</h2>
+    <ul>
+      <li>The deploy transaction carries <b>0.25 TON</b> to fund the new contracts; the network uses only part of it and the rest stays with the contracts as their balance.</li>
+      <li>This page never asks for a seed phrase or private key. Anyone who does is a scammer.</li>
+      <li>Creating a token is easy; giving it value is the hard part. A token with no liquidity pool cannot be traded.</li>
+    </ul>
+  </div>
+
+  <p class="fineprint" style="text-align:center; margin-top:24px">Built on the official TON token contracts (ton-blockchain/token-contract). Testnet stage — no real funds involved.</p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
