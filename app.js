@@ -4,6 +4,7 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
   get: (a2, b) => (typeof require !== "undefined" ? require : a2)[b]
 }) : x)(function(x) {
@@ -33,6 +34,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
 // node_modules/base64-js/index.js
 var require_base64_js = __commonJS({
@@ -5759,7 +5761,7 @@ var require_crc16 = __commonJS({
 var require_Address = __commonJS({
   "node_modules/@ton/core/dist/address/Address.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.address = exports.Address = void 0;
     var inspect_1 = require_inspect();
@@ -5768,7 +5770,7 @@ var require_Address = __commonJS({
     var non_bounceable_tag = 81;
     var test_flag = 128;
     function parseFriendlyAddress(src) {
-      if (typeof src === "string" && !Address3.isFriendly(src)) {
+      if (typeof src === "string" && !Address6.isFriendly(src)) {
         throw new Error("Unknown address type");
       }
       const data = Buffer.isBuffer(src) ? src : Buffer.from(src, "base64");
@@ -5800,7 +5802,7 @@ var require_Address = __commonJS({
       const hashPart = addr.subarray(2, 34);
       return { isTestOnly, isBounceable, workchain, hashPart };
     }
-    var Address3 = class _Address {
+    var Address6 = class _Address {
       static isAddress(src) {
         return src instanceof _Address;
       }
@@ -5903,7 +5905,7 @@ var require_Address = __commonJS({
             return buffer.toString("base64");
           }
         };
-        this[_a2] = () => this.toString();
+        this[_a6] = () => this.toString();
         if (hash.length !== 32) {
           throw new Error("Invalid address hash length: " + hash.length);
         }
@@ -5918,12 +5920,12 @@ var require_Address = __commonJS({
         return src.hash.equals(this.hash);
       }
     };
-    exports.Address = Address3;
-    _a2 = inspect_1.inspectSymbol;
-    function address(src) {
-      return Address3.parse(src);
+    exports.Address = Address6;
+    _a6 = inspect_1.inspectSymbol;
+    function address4(src) {
+      return Address6.parse(src);
     }
-    exports.address = address;
+    exports.address = address4;
   }
 });
 
@@ -5931,7 +5933,7 @@ var require_Address = __commonJS({
 var require_ExternalAddress = __commonJS({
   "node_modules/@ton/core/dist/address/ExternalAddress.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ExternalAddress = void 0;
     var inspect_1 = require_inspect();
@@ -5940,7 +5942,7 @@ var require_ExternalAddress = __commonJS({
         return src instanceof _ExternalAddress;
       }
       constructor(value, bits) {
-        this[_a2] = () => this.toString();
+        this[_a6] = () => this.toString();
         this.value = value;
         this.bits = bits;
       }
@@ -5949,7 +5951,7 @@ var require_ExternalAddress = __commonJS({
       }
     };
     exports.ExternalAddress = ExternalAddress;
-    _a2 = inspect_1.inspectSymbol;
+    _a6 = inspect_1.inspectSymbol;
   }
 });
 
@@ -6012,7 +6014,7 @@ var require_base32 = __commonJS({
 var require_ADNLAddress = __commonJS({
   "node_modules/@ton/core/dist/address/ADNLAddress.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ADNLAddress = void 0;
     var inspect_1 = require_inspect();
@@ -6039,7 +6041,7 @@ var require_ADNLAddress = __commonJS({
         const data = Buffer.from(src, "base64");
         return new _ADNLAddress(data);
       }
-      constructor(address) {
+      constructor(address4) {
         this.toRaw = () => {
           return this.address.toString("hex").toUpperCase();
         };
@@ -6049,18 +6051,18 @@ var require_ADNLAddress = __commonJS({
           data = Buffer.concat([data, hash]);
           return (0, base32_1.base32Encode)(data).slice(1);
         };
-        this[_a2] = () => this.toString();
-        if (address.length !== 32) {
+        this[_a6] = () => this.toString();
+        if (address4.length !== 32) {
           throw Error("Invalid address");
         }
-        this.address = address;
+        this.address = address4;
       }
       equals(b) {
         return this.address.equals(b.address);
       }
     };
     exports.ADNLAddress = ADNLAddress;
-    _a2 = inspect_1.inspectSymbol;
+    _a6 = inspect_1.inspectSymbol;
   }
 });
 
@@ -6112,7 +6114,7 @@ var require_paddedBits = __commonJS({
 var require_BitString = __commonJS({
   "node_modules/@ton/core/dist/boc/BitString.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.BitString = void 0;
     var paddedBits_1 = require_paddedBits();
@@ -6133,7 +6135,7 @@ var require_BitString = __commonJS({
        * @param length length of the bitstring in bits
        */
       constructor(data, offset, length) {
-        this[_a2] = () => this.toString();
+        this[_a6] = () => this.toString();
         if (length < 0) {
           throw new Error(`Length ${length} is out of bounds`);
         }
@@ -6251,7 +6253,7 @@ var require_BitString = __commonJS({
       }
     };
     exports.BitString = BitString;
-    _a2 = inspect_1.inspectSymbol;
+    _a6 = inspect_1.inspectSymbol;
     BitString.EMPTY = new BitString(Buffer.alloc(0), 0, 0);
   }
 });
@@ -6456,25 +6458,25 @@ var require_BitBuilder = __commonJS({
        * Write address
        * @param address write address or address external
        */
-      writeAddress(address) {
-        if (address === null || address === void 0) {
+      writeAddress(address4) {
+        if (address4 === null || address4 === void 0) {
           this.writeUint(0, 2);
           return;
         }
-        if (Address_1.Address.isAddress(address)) {
+        if (Address_1.Address.isAddress(address4)) {
           this.writeUint(2, 2);
           this.writeUint(0, 1);
-          this.writeInt(address.workChain, 8);
-          this.writeBuffer(address.hash);
+          this.writeInt(address4.workChain, 8);
+          this.writeBuffer(address4.hash);
           return;
         }
-        if (ExternalAddress_1.ExternalAddress.isAddress(address)) {
+        if (ExternalAddress_1.ExternalAddress.isAddress(address4)) {
           this.writeUint(1, 2);
-          this.writeUint(address.bits, 9);
-          this.writeUint(address.value, address.bits);
+          this.writeUint(address4.bits, 9);
+          this.writeUint(address4.value, address4.bits);
           return;
         }
-        throw Error(`Invalid address. Got ${address}`);
+        throw Error(`Invalid address. Got ${address4}`);
       }
       /**
        * Build BitString
@@ -8126,7 +8128,7 @@ var require_strings = __commonJS({
 var require_Slice = __commonJS({
   "node_modules/@ton/core/dist/boc/Slice.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Slice = void 0;
     var inspect_1 = require_inspect();
@@ -8135,7 +8137,7 @@ var require_Slice = __commonJS({
     var strings_1 = require_strings();
     var Slice = class _Slice {
       constructor(reader, refs) {
-        this[_a2] = () => this.toString();
+        this[_a6] = () => this.toString();
         this._reader = reader.clone();
         this._refs = [...refs];
         this._refsOffset = 0;
@@ -8613,7 +8615,7 @@ var require_Slice = __commonJS({
       }
     };
     exports.Slice = Slice;
-    _a2 = inspect_1.inspectSymbol;
+    _a6 = inspect_1.inspectSymbol;
   }
 });
 
@@ -20613,7 +20615,7 @@ var require_serialization = __commonJS({
 var require_Cell = __commonJS({
   "node_modules/@ton/core/dist/boc/Cell.js"(exports) {
     "use strict";
-    var _a2;
+    var _a6;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Cell = void 0;
     var inspect_1 = require_inspect();
@@ -20677,7 +20679,7 @@ var require_Cell = __commonJS({
         this.equals = (other) => {
           return this.hash().equals(other.hash());
         };
-        this[_a2] = () => this.toString();
+        this[_a6] = () => this.toString();
         let bits = BitString_1.BitString.EMPTY;
         if (opts && opts.bits) {
           bits = opts.bits;
@@ -20778,7 +20780,7 @@ var require_Cell = __commonJS({
       }
     };
     exports.Cell = Cell2;
-    _a2 = inspect_1.inspectSymbol;
+    _a6 = inspect_1.inspectSymbol;
     Cell2.EMPTY = new Cell2();
   }
 });
@@ -20792,10 +20794,10 @@ var require_Builder = __commonJS({
     var BitBuilder_1 = require_BitBuilder();
     var Cell_1 = require_Cell();
     var strings_1 = require_strings();
-    function beginCell2() {
+    function beginCell8() {
       return new Builder();
     }
-    exports.beginCell = beginCell2;
+    exports.beginCell = beginCell8;
     var Builder = class _Builder {
       constructor() {
         this._bits = new BitBuilder_1.BitBuilder();
@@ -21001,8 +21003,8 @@ var require_Builder = __commonJS({
        * @param address address to store
        * @returns this builder
        */
-      storeAddress(address) {
-        this._bits.writeAddress(address);
+      storeAddress(address4) {
+        this._bits.writeAddress(address4);
         return this;
       }
       /**
@@ -21150,7 +21152,7 @@ var require_Builder = __commonJS({
        * @returns this builder
        */
       storeStringRefTail(src) {
-        this.storeRef(beginCell2().storeStringTail(src));
+        this.storeRef(beginCell8().storeStringTail(src));
         return this;
       }
       /**
@@ -21798,7 +21800,7 @@ var require_convert = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fromNano = exports.toNano = void 0;
-    function toNano3(src) {
+    function toNano8(src) {
       if (typeof src === "bigint") {
         return src * 1000000000n;
       } else {
@@ -21853,7 +21855,7 @@ var require_convert = __commonJS({
         return r;
       }
     }
-    exports.toNano = toNano3;
+    exports.toNano = toNano8;
     function fromNano(src) {
       let v = BigInt(src);
       let neg = false;
@@ -23576,7 +23578,7 @@ var require_Transaction = __commonJS({
       if (slice.loadUint(4) !== 7) {
         throw Error("Invalid data");
       }
-      let address = slice.loadUintBig(256);
+      let address4 = slice.loadUintBig(256);
       let lt = slice.loadUintBig(64);
       let prevTransactionHash = slice.loadUintBig(256);
       let prevTransactionLt = slice.loadUintBig(64);
@@ -23593,7 +23595,7 @@ var require_Transaction = __commonJS({
       let stateUpdate = (0, HashUpdate_1.loadHashUpdate)(slice.loadRef().beginParse());
       let description = (0, TransactionDescription_1.loadTransactionDescription)(slice.loadRef().beginParse());
       return {
-        address,
+        address: address4,
         lt,
         prevTransactionHash,
         prevTransactionLt,
@@ -23934,12 +23936,12 @@ var require_openContract = __commonJS({
     var Address_1 = require_Address();
     var Cell_1 = require_Cell();
     function openContract(src, factory) {
-      let address;
+      let address4;
       let init = null;
       if (!Address_1.Address.isAddress(src.address)) {
         throw Error("Invalid address");
       }
-      address = src.address;
+      address4 = src.address;
       if (src.init) {
         if (!(src.init.code instanceof Cell_1.Cell)) {
           throw Error("Invalid init.code");
@@ -23949,7 +23951,7 @@ var require_openContract = __commonJS({
         }
         init = src.init;
       }
-      let executor = factory({ address, init });
+      let executor = factory({ address: address4, init });
       return new Proxy(src, {
         get(target, prop) {
           const value = target[prop];
@@ -24536,6 +24538,14021 @@ var require_dist2 = __commonJS({
   }
 });
 
+// node_modules/@ton/ton/dist/client/api/TonCache.js
+var require_TonCache = __commonJS({
+  "node_modules/@ton/ton/dist/client/api/TonCache.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.InMemoryCache = void 0;
+    var InMemoryCache = class {
+      constructor() {
+        this.cache = /* @__PURE__ */ new Map();
+        this.set = async (namespace, key, value) => {
+          if (value !== null) {
+            this.cache.set(namespace + "$$" + key, value);
+          } else {
+            this.cache.delete(namespace + "$$" + key);
+          }
+        };
+        this.get = async (namespace, key) => {
+          let res = this.cache.get(namespace + "$$" + key);
+          if (res !== void 0) {
+            return res;
+          } else {
+            return null;
+          }
+        };
+      }
+    };
+    exports.InMemoryCache = InMemoryCache;
+  }
+});
+
+// node_modules/dataloader/index.js
+var require_dataloader = __commonJS({
+  "node_modules/dataloader/index.js"(exports, module) {
+    "use strict";
+    var DataLoader = /* @__PURE__ */ (function() {
+      function DataLoader2(batchLoadFn, options) {
+        if (typeof batchLoadFn !== "function") {
+          throw new TypeError("DataLoader must be constructed with a function which accepts " + ("Array<key> and returns Promise<Array<value>>, but got: " + batchLoadFn + "."));
+        }
+        this._batchLoadFn = batchLoadFn;
+        this._maxBatchSize = getValidMaxBatchSize(options);
+        this._batchScheduleFn = getValidBatchScheduleFn(options);
+        this._cacheKeyFn = getValidCacheKeyFn(options);
+        this._cacheMap = getValidCacheMap(options);
+        this._batch = null;
+        this.name = getValidName(options);
+      }
+      var _proto = DataLoader2.prototype;
+      _proto.load = function load(key) {
+        if (key === null || key === void 0) {
+          throw new TypeError("The loader.load() function must be called with a value, " + ("but got: " + String(key) + "."));
+        }
+        var batch2 = getCurrentBatch(this);
+        var cacheMap = this._cacheMap;
+        var cacheKey;
+        if (cacheMap) {
+          cacheKey = this._cacheKeyFn(key);
+          var cachedPromise = cacheMap.get(cacheKey);
+          if (cachedPromise) {
+            var cacheHits = batch2.cacheHits || (batch2.cacheHits = []);
+            return new Promise(function(resolve) {
+              cacheHits.push(function() {
+                resolve(cachedPromise);
+              });
+            });
+          }
+        }
+        batch2.keys.push(key);
+        var promise = new Promise(function(resolve, reject) {
+          batch2.callbacks.push({
+            resolve,
+            reject
+          });
+        });
+        if (cacheMap) {
+          cacheMap.set(cacheKey, promise);
+        }
+        return promise;
+      };
+      _proto.loadMany = function loadMany(keys) {
+        if (!isArrayLike(keys)) {
+          throw new TypeError("The loader.loadMany() function must be called with Array<key> " + ("but got: " + keys + "."));
+        }
+        var loadPromises = [];
+        for (var i2 = 0; i2 < keys.length; i2++) {
+          loadPromises.push(this.load(keys[i2])["catch"](function(error) {
+            return error;
+          }));
+        }
+        return Promise.all(loadPromises);
+      };
+      _proto.clear = function clear(key) {
+        var cacheMap = this._cacheMap;
+        if (cacheMap) {
+          var cacheKey = this._cacheKeyFn(key);
+          cacheMap["delete"](cacheKey);
+        }
+        return this;
+      };
+      _proto.clearAll = function clearAll() {
+        var cacheMap = this._cacheMap;
+        if (cacheMap) {
+          cacheMap.clear();
+        }
+        return this;
+      };
+      _proto.prime = function prime(key, value) {
+        var cacheMap = this._cacheMap;
+        if (cacheMap) {
+          var cacheKey = this._cacheKeyFn(key);
+          if (cacheMap.get(cacheKey) === void 0) {
+            var promise;
+            if (value instanceof Error) {
+              promise = Promise.reject(value);
+              promise["catch"](function() {
+              });
+            } else {
+              promise = Promise.resolve(value);
+            }
+            cacheMap.set(cacheKey, promise);
+          }
+        }
+        return this;
+      };
+      return DataLoader2;
+    })();
+    var enqueuePostPromiseJob = typeof process === "object" && typeof process.nextTick === "function" ? function(fn) {
+      if (!resolvedPromise) {
+        resolvedPromise = Promise.resolve();
+      }
+      resolvedPromise.then(function() {
+        process.nextTick(fn);
+      });
+    } : typeof setImmediate === "function" ? function(fn) {
+      setImmediate(fn);
+    } : function(fn) {
+      setTimeout(fn);
+    };
+    var resolvedPromise;
+    function getCurrentBatch(loader) {
+      var existingBatch = loader._batch;
+      if (existingBatch !== null && !existingBatch.hasDispatched && existingBatch.keys.length < loader._maxBatchSize) {
+        return existingBatch;
+      }
+      var newBatch = {
+        hasDispatched: false,
+        keys: [],
+        callbacks: []
+      };
+      loader._batch = newBatch;
+      loader._batchScheduleFn(function() {
+        dispatchBatch(loader, newBatch);
+      });
+      return newBatch;
+    }
+    function dispatchBatch(loader, batch2) {
+      batch2.hasDispatched = true;
+      if (batch2.keys.length === 0) {
+        resolveCacheHits(batch2);
+        return;
+      }
+      var batchPromise;
+      try {
+        batchPromise = loader._batchLoadFn(batch2.keys);
+      } catch (e2) {
+        return failedDispatch(loader, batch2, new TypeError("DataLoader must be constructed with a function which accepts Array<key> and returns Promise<Array<value>>, but the function " + ("errored synchronously: " + String(e2) + ".")));
+      }
+      if (!batchPromise || typeof batchPromise.then !== "function") {
+        return failedDispatch(loader, batch2, new TypeError("DataLoader must be constructed with a function which accepts Array<key> and returns Promise<Array<value>>, but the function did " + ("not return a Promise: " + String(batchPromise) + ".")));
+      }
+      batchPromise.then(function(values) {
+        if (!isArrayLike(values)) {
+          throw new TypeError("DataLoader must be constructed with a function which accepts Array<key> and returns Promise<Array<value>>, but the function did " + ("not return a Promise of an Array: " + String(values) + "."));
+        }
+        if (values.length !== batch2.keys.length) {
+          throw new TypeError("DataLoader must be constructed with a function which accepts Array<key> and returns Promise<Array<value>>, but the function did not return a Promise of an Array of the same length as the Array of keys." + ("\n\nKeys:\n" + String(batch2.keys)) + ("\n\nValues:\n" + String(values)));
+        }
+        resolveCacheHits(batch2);
+        for (var i2 = 0; i2 < batch2.callbacks.length; i2++) {
+          var _value = values[i2];
+          if (_value instanceof Error) {
+            batch2.callbacks[i2].reject(_value);
+          } else {
+            batch2.callbacks[i2].resolve(_value);
+          }
+        }
+      })["catch"](function(error) {
+        failedDispatch(loader, batch2, error);
+      });
+    }
+    function failedDispatch(loader, batch2, error) {
+      resolveCacheHits(batch2);
+      for (var i2 = 0; i2 < batch2.keys.length; i2++) {
+        loader.clear(batch2.keys[i2]);
+        batch2.callbacks[i2].reject(error);
+      }
+    }
+    function resolveCacheHits(batch2) {
+      if (batch2.cacheHits) {
+        for (var i2 = 0; i2 < batch2.cacheHits.length; i2++) {
+          batch2.cacheHits[i2]();
+        }
+      }
+    }
+    function getValidMaxBatchSize(options) {
+      var shouldBatch = !options || options.batch !== false;
+      if (!shouldBatch) {
+        return 1;
+      }
+      var maxBatchSize = options && options.maxBatchSize;
+      if (maxBatchSize === void 0) {
+        return Infinity;
+      }
+      if (typeof maxBatchSize !== "number" || maxBatchSize < 1) {
+        throw new TypeError("maxBatchSize must be a positive number: " + maxBatchSize);
+      }
+      return maxBatchSize;
+    }
+    function getValidBatchScheduleFn(options) {
+      var batchScheduleFn = options && options.batchScheduleFn;
+      if (batchScheduleFn === void 0) {
+        return enqueuePostPromiseJob;
+      }
+      if (typeof batchScheduleFn !== "function") {
+        throw new TypeError("batchScheduleFn must be a function: " + batchScheduleFn);
+      }
+      return batchScheduleFn;
+    }
+    function getValidCacheKeyFn(options) {
+      var cacheKeyFn = options && options.cacheKeyFn;
+      if (cacheKeyFn === void 0) {
+        return function(key) {
+          return key;
+        };
+      }
+      if (typeof cacheKeyFn !== "function") {
+        throw new TypeError("cacheKeyFn must be a function: " + cacheKeyFn);
+      }
+      return cacheKeyFn;
+    }
+    function getValidCacheMap(options) {
+      var shouldCache = !options || options.cache !== false;
+      if (!shouldCache) {
+        return null;
+      }
+      var cacheMap = options && options.cacheMap;
+      if (cacheMap === void 0) {
+        return /* @__PURE__ */ new Map();
+      }
+      if (cacheMap !== null) {
+        var cacheFunctions = ["get", "set", "delete", "clear"];
+        var missingFunctions = cacheFunctions.filter(function(fnName) {
+          return cacheMap && typeof cacheMap[fnName] !== "function";
+        });
+        if (missingFunctions.length !== 0) {
+          throw new TypeError("Custom cacheMap missing methods: " + missingFunctions.join(", "));
+        }
+      }
+      return cacheMap;
+    }
+    function getValidName(options) {
+      if (options && options.name) {
+        return options.name;
+      }
+      return null;
+    }
+    function isArrayLike(x) {
+      return typeof x === "object" && x !== null && typeof x.length === "number" && (x.length === 0 || x.length > 0 && Object.prototype.hasOwnProperty.call(x, x.length - 1));
+    }
+    module.exports = DataLoader;
+  }
+});
+
+// node_modules/axios/dist/browser/axios.cjs
+var require_axios = __commonJS({
+  "node_modules/axios/dist/browser/axios.cjs"(exports, module) {
+    "use strict";
+    function bind(fn, thisArg) {
+      return function wrap() {
+        return fn.apply(thisArg, arguments);
+      };
+    }
+    var { toString } = Object.prototype;
+    var { getPrototypeOf } = Object;
+    var { iterator, toStringTag } = Symbol;
+    var hasOwnProperty = (({ hasOwnProperty: hasOwnProperty2 }) => (obj, prop) => hasOwnProperty2.call(obj, prop))(Object.prototype);
+    var isUnsafeObjectKey = (prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype");
+    var isPrototypeBoundary = (obj, prototype2, source) => obj === Object.prototype || !source && prototype2 === null;
+    var isSafeAndFullyMutable = (obj) => {
+      if (!Object.isExtensible(obj)) {
+        return false;
+      }
+      const props = Object.getOwnPropertyNames(obj);
+      if (Object.getOwnPropertySymbols) {
+        props.push(...Object.getOwnPropertySymbols(obj));
+      }
+      return props.every((prop) => {
+        if (isUnsafeObjectKey(prop)) {
+          return false;
+        }
+        const descriptor = Object.getOwnPropertyDescriptor(obj, prop);
+        return !!descriptor && descriptor.configurable && descriptor.writable === true;
+      });
+    };
+    var hasOwnInPrototypeChain = (thing, prop) => {
+      let obj = thing;
+      const seen = [];
+      while (obj != null) {
+        if (seen.indexOf(obj) !== -1) {
+          return false;
+        }
+        seen.push(obj);
+        const prototype2 = getPrototypeOf(obj);
+        if (isPrototypeBoundary(obj, prototype2, obj === thing)) {
+          return false;
+        }
+        if (hasOwnProperty(obj, prop)) {
+          return true;
+        }
+        obj = prototype2;
+      }
+      return false;
+    };
+    var getSafeProp = (obj, prop) => obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : void 0;
+    var toSafeFlatObject = (thing) => {
+      if (thing == null || typeof thing !== "object" && typeof thing !== "function") {
+        return thing;
+      }
+      const sourcePrototype = getPrototypeOf(thing);
+      if (sourcePrototype === null && isSafeAndFullyMutable(thing)) {
+        return thing;
+      }
+      const result = /* @__PURE__ */ Object.create(null);
+      const merged = /* @__PURE__ */ Object.create(null);
+      const seen = [];
+      let current = thing;
+      while (current != null) {
+        if (seen.indexOf(current) !== -1) {
+          break;
+        }
+        seen.push(current);
+        const prototype2 = current === thing ? sourcePrototype : getPrototypeOf(current);
+        if (isPrototypeBoundary(current, prototype2, current === thing)) {
+          break;
+        }
+        const props = Object.getOwnPropertyNames(current);
+        if (Object.getOwnPropertySymbols) {
+          props.push(...Object.getOwnPropertySymbols(current));
+        }
+        for (const prop of props) {
+          if (isUnsafeObjectKey(prop)) {
+            continue;
+          }
+          if (!hasOwnProperty(merged, prop)) {
+            result[prop] = thing[prop];
+            merged[prop] = true;
+          }
+        }
+        current = prototype2;
+      }
+      return result;
+    };
+    var kindOf = /* @__PURE__ */ ((cache) => (thing) => {
+      const str = toString.call(thing);
+      return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
+    })(/* @__PURE__ */ Object.create(null));
+    var kindOfTest = (type) => {
+      type = type.toLowerCase();
+      return (thing) => kindOf(thing) === type;
+    };
+    var typeOfTest = (type) => (thing) => typeof thing === type;
+    var { isArray } = Array;
+    var isUndefined = typeOfTest("undefined");
+    function isBuffer(val) {
+      return val !== null && !isUndefined(val) && val.constructor !== null && !isUndefined(val.constructor) && isFunction$1(val.constructor.isBuffer) && val.constructor.isBuffer(val);
+    }
+    var isArrayBuffer = kindOfTest("ArrayBuffer");
+    function isArrayBufferView(val) {
+      let result;
+      if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView) {
+        result = ArrayBuffer.isView(val);
+      } else {
+        result = val && val.buffer && isArrayBuffer(val.buffer);
+      }
+      return result;
+    }
+    var isString = typeOfTest("string");
+    var isFunction$1 = typeOfTest("function");
+    var isNumber = typeOfTest("number");
+    var isObject2 = (thing) => thing !== null && typeof thing === "object";
+    var isBoolean = (thing) => thing === true || thing === false;
+    var isPlainObject2 = (val) => {
+      if (!isObject2(val)) {
+        return false;
+      }
+      const prototype2 = getPrototypeOf(val);
+      return (prototype2 === null || prototype2 === Object.prototype || getPrototypeOf(prototype2) === null) && // Treat own Symbol.toStringTag or Symbol.iterator members as evidence the
+      // value is tagged/iterable, ignoring members reachable only through shared
+      // or terminal prototype boundaries. This is exactly what
+      // hasOwnInPrototypeChain(val, prop) computes here: every prototype admitted
+      // above (null, Object.prototype, or a terminal null-prototype template) is
+      // a boundary, so the walk never inspects anything but `val`'s own members,
+      // and stops before even those when `val` is itself the boundary
+      // Object.prototype. Checking that inline avoids allocating the walker's
+      // `seen` list twice per call on the mergeConfig / merge hot path.
+      (isPrototypeBoundary(val, prototype2, true) || !hasOwnProperty(val, toStringTag) && !hasOwnProperty(val, iterator));
+    };
+    var isEmptyObject = (val) => {
+      if (!isObject2(val) || isBuffer(val)) {
+        return false;
+      }
+      try {
+        return Object.keys(val).length === 0 && Object.getPrototypeOf(val) === Object.prototype;
+      } catch (e2) {
+        return false;
+      }
+    };
+    var isDate = kindOfTest("Date");
+    var isFile = kindOfTest("File");
+    var isReactNativeBlob = (value) => {
+      return !!(value && typeof value.uri !== "undefined");
+    };
+    var isReactNative = (formData) => formData && typeof formData.getParts !== "undefined";
+    var isBlob = kindOfTest("Blob");
+    var isFileList = kindOfTest("FileList");
+    var isSet = kindOfTest("Set");
+    var isStream = (val) => isObject2(val) && isFunction$1(val.pipe);
+    function getGlobal() {
+      if (typeof globalThis !== "undefined") return globalThis;
+      if (typeof self !== "undefined") return self;
+      if (typeof window !== "undefined") return window;
+      if (typeof global !== "undefined") return global;
+      return {};
+    }
+    var G = getGlobal();
+    var FormDataCtor = typeof G.FormData !== "undefined" ? G.FormData : void 0;
+    var isFormData = (thing) => {
+      if (!thing) return false;
+      if (FormDataCtor && thing instanceof FormDataCtor) return true;
+      const proto = getPrototypeOf(thing);
+      if (!proto || proto === Object.prototype) return false;
+      if (!isFunction$1(thing.append)) return false;
+      const kind = kindOf(thing);
+      return kind === "formdata" || // detect form-data instance
+      kind === "object" && isFunction$1(thing.toString) && thing.toString() === "[object FormData]";
+    };
+    var isURLSearchParams = kindOfTest("URLSearchParams");
+    var [isReadableStream, isRequest, isResponse, isHeaders] = [
+      "ReadableStream",
+      "Request",
+      "Response",
+      "Headers"
+    ].map(kindOfTest);
+    var trim = (str) => {
+      return str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
+    };
+    function forEach(obj, fn, { allOwnKeys = false } = {}) {
+      if (obj === null || typeof obj === "undefined") {
+        return;
+      }
+      let i2;
+      let l2;
+      if (typeof obj !== "object") {
+        obj = [obj];
+      }
+      if (isArray(obj)) {
+        for (i2 = 0, l2 = obj.length; i2 < l2; i2++) {
+          fn.call(null, obj[i2], i2, obj);
+        }
+      } else {
+        if (isBuffer(obj)) {
+          return;
+        }
+        const keys = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
+        const len = keys.length;
+        let key;
+        for (i2 = 0; i2 < len; i2++) {
+          key = keys[i2];
+          fn.call(null, obj[key], key, obj);
+        }
+      }
+    }
+    function findKey(obj, key) {
+      if (isBuffer(obj)) {
+        return null;
+      }
+      key = key.toLowerCase();
+      const keys = Object.keys(obj);
+      let i2 = keys.length;
+      let _key;
+      while (i2-- > 0) {
+        _key = keys[i2];
+        if (key === _key.toLowerCase()) {
+          return _key;
+        }
+      }
+      return null;
+    }
+    var _global = (() => {
+      if (typeof globalThis !== "undefined") return globalThis;
+      return typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : global;
+    })();
+    var isContextDefined = (context) => !isUndefined(context) && context !== _global;
+    function merge(...objs) {
+      const { caseless, skipUndefined } = isContextDefined(this) && this || {};
+      const result = {};
+      const lowerCaseKeys = caseless ? /* @__PURE__ */ Object.create(null) : null;
+      const assignValue = (val, key) => {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") {
+          return;
+        }
+        let targetKey = key;
+        if (lowerCaseKeys && typeof key === "string") {
+          const lowerKey = key.toLowerCase();
+          const knownKey = lowerCaseKeys[lowerKey];
+          if (knownKey !== void 0 && hasOwnProperty(result, knownKey)) {
+            targetKey = knownKey;
+          } else {
+            lowerCaseKeys[lowerKey] = key;
+          }
+        }
+        const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : void 0;
+        if (isPlainObject2(existing) && isPlainObject2(val)) {
+          result[targetKey] = merge(existing, val);
+        } else if (isPlainObject2(val)) {
+          result[targetKey] = merge({}, val);
+        } else if (isArray(val)) {
+          result[targetKey] = val.slice();
+        } else if (!skipUndefined || !isUndefined(val)) {
+          result[targetKey] = val;
+        }
+      };
+      for (let i2 = 0, l2 = objs.length; i2 < l2; i2++) {
+        const source = objs[i2];
+        if (!source || isBuffer(source)) {
+          continue;
+        }
+        forEach(source, assignValue);
+        if (typeof source !== "object" || isArray(source) || !Object.getOwnPropertySymbols) {
+          continue;
+        }
+        const symbols = Object.getOwnPropertySymbols(source);
+        for (let j = 0; j < symbols.length; j++) {
+          const symbol = symbols[j];
+          if (propertyIsEnumerable.call(source, symbol)) {
+            assignValue(source[symbol], symbol);
+          }
+        }
+      }
+      return result;
+    }
+    var extend = (a2, b, thisArg, { allOwnKeys } = {}) => {
+      forEach(
+        b,
+        (val, key) => {
+          if (thisArg && isFunction$1(val)) {
+            Object.defineProperty(a2, key, {
+              // Null-proto descriptor so a polluted Object.prototype.get cannot
+              // hijack defineProperty's accessor-vs-data resolution.
+              __proto__: null,
+              value: bind(val, thisArg),
+              writable: true,
+              enumerable: true,
+              configurable: true
+            });
+          } else {
+            Object.defineProperty(a2, key, {
+              __proto__: null,
+              value: val,
+              writable: true,
+              enumerable: true,
+              configurable: true
+            });
+          }
+        },
+        { allOwnKeys }
+      );
+      return a2;
+    };
+    var stripBOM = (content) => {
+      if (content.charCodeAt(0) === 65279) {
+        content = content.slice(1);
+      }
+      return content;
+    };
+    var inherits = (constructor, superConstructor, props, descriptors) => {
+      constructor.prototype = Object.create(superConstructor.prototype, descriptors);
+      Object.defineProperty(constructor.prototype, "constructor", {
+        __proto__: null,
+        value: constructor,
+        writable: true,
+        enumerable: false,
+        configurable: true
+      });
+      Object.defineProperty(constructor, "super", {
+        __proto__: null,
+        value: superConstructor.prototype
+      });
+      props && Object.assign(constructor.prototype, props);
+    };
+    var toFlatObject = (sourceObj, destObj, filter, propFilter) => {
+      let props;
+      let i2;
+      let prop;
+      const merged = {};
+      destObj = destObj || {};
+      if (sourceObj == null) return destObj;
+      do {
+        props = Object.getOwnPropertyNames(sourceObj);
+        i2 = props.length;
+        while (i2-- > 0) {
+          prop = props[i2];
+          if ((!propFilter || propFilter(prop, sourceObj, destObj)) && !merged[prop]) {
+            destObj[prop] = sourceObj[prop];
+            merged[prop] = true;
+          }
+        }
+        sourceObj = filter !== false && getPrototypeOf(sourceObj);
+      } while (sourceObj && (!filter || filter(sourceObj, destObj)) && sourceObj !== Object.prototype);
+      return destObj;
+    };
+    var endsWith = (str, searchString, position) => {
+      str = String(str);
+      if (position === void 0 || position > str.length) {
+        position = str.length;
+      }
+      position -= searchString.length;
+      const lastIndex = str.indexOf(searchString, position);
+      return lastIndex !== -1 && lastIndex === position;
+    };
+    var toArray = (thing) => {
+      if (!thing) return null;
+      if (isArray(thing)) return thing;
+      let i2 = thing.length;
+      if (!Number.isSafeInteger(i2) || i2 < 0 || i2 > 4294967295) return null;
+      const indexes = /* @__PURE__ */ new Set();
+      const seen = /* @__PURE__ */ new Set();
+      let source = thing;
+      while (source != null && indexes.size < i2) {
+        if (seen.has(source)) return null;
+        seen.add(source);
+        const prototype2 = getPrototypeOf(source);
+        if (isPrototypeBoundary(source, prototype2, source === thing)) break;
+        Object.getOwnPropertyNames(source).forEach((key) => {
+          const index = +key;
+          if (Number.isInteger(index) && index >= 0 && index < i2 && String(index) === key && hasOwnProperty(source, key)) {
+            indexes.add(index);
+          }
+        });
+        source = prototype2;
+      }
+      if (indexes.size !== i2) return null;
+      const arr = new Array(i2);
+      while (i2-- > 0) {
+        arr[i2] = thing[i2];
+      }
+      return arr;
+    };
+    var isTypedArray = /* @__PURE__ */ ((TypedArray) => {
+      return (thing) => {
+        return TypedArray && thing instanceof TypedArray;
+      };
+    })(typeof Uint8Array !== "undefined" && getPrototypeOf(Uint8Array));
+    var forEachEntry = (obj, fn) => {
+      const generator = obj && obj[iterator];
+      const _iterator = generator.call(obj);
+      let result;
+      while ((result = _iterator.next()) && !result.done) {
+        const pair = result.value;
+        fn.call(obj, pair[0], pair[1]);
+      }
+    };
+    var matchAll = (regExp, str) => {
+      let matches;
+      const arr = [];
+      while ((matches = regExp.exec(str)) !== null) {
+        arr.push(matches);
+      }
+      return arr;
+    };
+    var isHTMLForm = kindOfTest("HTMLFormElement");
+    var toCamelCase = (str) => {
+      return str.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function replacer(m, p1, p2) {
+        return p1.toUpperCase() + p2;
+      });
+    };
+    var { propertyIsEnumerable } = Object.prototype;
+    var isRegExp = kindOfTest("RegExp");
+    var reduceDescriptors = (obj, reducer) => {
+      const descriptors = Object.getOwnPropertyDescriptors(obj);
+      const reducedDescriptors = {};
+      forEach(descriptors, (descriptor, name) => {
+        let ret;
+        if ((ret = reducer(descriptor, name, obj)) !== false) {
+          reducedDescriptors[name] = ret || descriptor;
+        }
+      });
+      Object.defineProperties(obj, reducedDescriptors);
+    };
+    var freezeMethods = (obj) => {
+      reduceDescriptors(obj, (descriptor, name) => {
+        if (isFunction$1(obj) && ["arguments", "caller", "callee"].includes(name)) {
+          return false;
+        }
+        const value = obj[name];
+        if (!isFunction$1(value)) return;
+        descriptor.enumerable = false;
+        if ("writable" in descriptor) {
+          descriptor.writable = false;
+          return;
+        }
+        if (!descriptor.set) {
+          descriptor.set = () => {
+            throw Error("Can not rewrite read-only method '" + name + "'");
+          };
+        }
+      });
+    };
+    var toObjectSet = (arrayOrString, delimiter) => {
+      const obj = {};
+      const define2 = (arr) => {
+        arr.forEach((value) => {
+          obj[value] = true;
+        });
+      };
+      isArray(arrayOrString) ? define2(arrayOrString) : define2(String(arrayOrString).split(delimiter));
+      return obj;
+    };
+    var noop2 = () => {
+    };
+    var toFiniteNumber = (value, defaultValue) => {
+      return value != null && Number.isFinite(value = +value) ? value : defaultValue;
+    };
+    function isSpecCompliantForm(thing) {
+      return !!(thing && isFunction$1(thing.append) && thing[toStringTag] === "FormData" && thing[iterator]);
+    }
+    var toJSONObject = (obj) => {
+      const visited = /* @__PURE__ */ new WeakSet();
+      const visit = (source) => {
+        if (isObject2(source)) {
+          if (visited.has(source)) {
+            return;
+          }
+          if (isBuffer(source)) {
+            return source;
+          }
+          if (!("toJSON" in source)) {
+            visited.add(source);
+            let target;
+            if (isSet(source)) {
+              target = [];
+              for (const value of source) {
+                const reducedValue = visit(value);
+                !isUndefined(reducedValue) && target.push(reducedValue);
+              }
+            } else {
+              target = isArray(source) ? [] : {};
+              forEach(source, (value, key) => {
+                const reducedValue = visit(value);
+                !isUndefined(reducedValue) && (target[key] = reducedValue);
+              });
+            }
+            visited.delete(source);
+            return target;
+          }
+        }
+        return source;
+      };
+      return visit(obj);
+    };
+    var isAsyncFn = kindOfTest("AsyncFunction");
+    var isThenable = (thing) => thing && (isObject2(thing) || isFunction$1(thing)) && isFunction$1(thing.then) && isFunction$1(thing.catch);
+    var _setImmediate = ((setImmediateSupported, postMessageSupported) => {
+      if (setImmediateSupported) {
+        return setImmediate;
+      }
+      return postMessageSupported ? ((token, callbacks) => {
+        _global.addEventListener(
+          "message",
+          ({ source, data }) => {
+            if (source === _global && data === token) {
+              callbacks.length && callbacks.shift()();
+            }
+          },
+          false
+        );
+        return (cb) => {
+          callbacks.push(cb);
+          _global.postMessage(token, "*");
+        };
+      })(`axios@${Math.random()}`, []) : (cb) => setTimeout(cb);
+    })(typeof setImmediate === "function", isFunction$1(_global.postMessage));
+    var asap = typeof queueMicrotask !== "undefined" ? queueMicrotask.bind(_global) : typeof process !== "undefined" && process.nextTick || _setImmediate;
+    var isIterable = (thing) => thing != null && isFunction$1(thing[iterator]);
+    var isSafeIterable = (thing) => thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing);
+    var utils$1 = {
+      isArray,
+      isArrayBuffer,
+      isBuffer,
+      isFormData,
+      isArrayBufferView,
+      isString,
+      isNumber,
+      isBoolean,
+      isObject: isObject2,
+      isPlainObject: isPlainObject2,
+      isEmptyObject,
+      isReadableStream,
+      isRequest,
+      isResponse,
+      isHeaders,
+      isUndefined,
+      isDate,
+      isFile,
+      isReactNativeBlob,
+      isReactNative,
+      isBlob,
+      isRegExp,
+      isFunction: isFunction$1,
+      isStream,
+      isURLSearchParams,
+      isTypedArray,
+      isFileList,
+      forEach,
+      merge,
+      extend,
+      trim,
+      stripBOM,
+      inherits,
+      toFlatObject,
+      kindOf,
+      kindOfTest,
+      endsWith,
+      toArray,
+      forEachEntry,
+      matchAll,
+      isHTMLForm,
+      hasOwnProperty,
+      hasOwnProp: hasOwnProperty,
+      // an alias to avoid ESLint no-prototype-builtins detection
+      hasOwnInPrototypeChain,
+      getSafeProp,
+      toSafeFlatObject,
+      reduceDescriptors,
+      freezeMethods,
+      toObjectSet,
+      toCamelCase,
+      noop: noop2,
+      toFiniteNumber,
+      findKey,
+      global: _global,
+      isContextDefined,
+      isSpecCompliantForm,
+      toJSONObject,
+      isAsyncFn,
+      isThenable,
+      setImmediate: _setImmediate,
+      asap,
+      isIterable,
+      isSafeIterable
+    };
+    var ignoreDuplicateOf = utils$1.toObjectSet([
+      "age",
+      "authorization",
+      "content-length",
+      "content-type",
+      "etag",
+      "expires",
+      "from",
+      "host",
+      "if-modified-since",
+      "if-unmodified-since",
+      "last-modified",
+      "location",
+      "max-forwards",
+      "proxy-authorization",
+      "referer",
+      "retry-after",
+      "user-agent"
+    ]);
+    var parseHeaders = (rawHeaders) => {
+      const parsed = /* @__PURE__ */ Object.create(null);
+      let key;
+      let val;
+      let i2;
+      rawHeaders && rawHeaders.split("\n").forEach(function parser(line) {
+        i2 = line.indexOf(":");
+        key = line.substring(0, i2).trim().toLowerCase();
+        val = line.substring(i2 + 1).trim();
+        const hasKey = utils$1.hasOwnProp(parsed, key);
+        if (!key || hasKey && utils$1.hasOwnProp(ignoreDuplicateOf, key)) {
+          return;
+        }
+        if (key === "set-cookie") {
+          if (hasKey) {
+            parsed[key].push(val);
+          } else {
+            parsed[key] = [val];
+          }
+        } else {
+          parsed[key] = hasKey ? parsed[key] + ", " + val : val;
+        }
+      });
+      return parsed;
+    };
+    function trimSPorHTAB(str) {
+      let start = 0;
+      let end = str.length;
+      while (start < end) {
+        const code = str.charCodeAt(start);
+        if (code !== 9 && code !== 32) {
+          break;
+        }
+        start += 1;
+      }
+      while (end > start) {
+        const code = str.charCodeAt(end - 1);
+        if (code !== 9 && code !== 32) {
+          break;
+        }
+        end -= 1;
+      }
+      return start === 0 && end === str.length ? str : str.slice(start, end);
+    }
+    var INVALID_UNICODE_HEADER_VALUE_CHARS = new RegExp("[\\u0000-\\u0008\\u000a-\\u001f\\u007f]+", "g");
+    var INVALID_BYTE_STRING_HEADER_VALUE_CHARS = new RegExp("[^\\u0009\\u0020-\\u007e\\u0080-\\u00ff]+", "g");
+    function sanitizeValue(value, invalidChars) {
+      if (utils$1.isArray(value)) {
+        return value.map((item) => sanitizeValue(item, invalidChars));
+      }
+      return trimSPorHTAB(String(value).replace(invalidChars, ""));
+    }
+    var sanitizeHeaderValue = (value) => sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS);
+    var sanitizeByteStringHeaderValue = (value) => sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS);
+    function toByteStringHeaderObject(headers) {
+      const byteStringHeaders = /* @__PURE__ */ Object.create(null);
+      utils$1.forEach(headers.toJSON(), (value, header) => {
+        byteStringHeaders[header] = sanitizeByteStringHeaderValue(value);
+      });
+      return byteStringHeaders;
+    }
+    var $internals$1 = /* @__PURE__ */ Symbol("internals");
+    function normalizeHeader(header) {
+      return header && String(header).trim().toLowerCase();
+    }
+    function normalizeValue(value) {
+      if (value === false || value == null) {
+        return value;
+      }
+      return utils$1.isArray(value) ? value.map(normalizeValue) : sanitizeHeaderValue(String(value));
+    }
+    function parseTokens(str) {
+      const tokens = /* @__PURE__ */ Object.create(null);
+      const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
+      let match;
+      while (match = tokensRE.exec(str)) {
+        tokens[match[1]] = match[2];
+      }
+      return tokens;
+    }
+    var parameterNameRE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+    function trimOWS(value) {
+      let start = 0;
+      let end = value.length;
+      while (start < end) {
+        const code = value.charCodeAt(start);
+        if (code !== 9 && code !== 32) {
+          break;
+        }
+        start += 1;
+      }
+      while (end > start) {
+        const code = value.charCodeAt(end - 1);
+        if (code !== 9 && code !== 32) {
+          break;
+        }
+        end -= 1;
+      }
+      return start === 0 && end === value.length ? value : value.slice(start, end);
+    }
+    function decodeQuotedString(value) {
+      const last = value.length - 1;
+      if (last < 1 || value.charCodeAt(0) !== 34 || value.charCodeAt(last) !== 34) {
+        return value;
+      }
+      let decoded = "";
+      for (let i2 = 1; i2 < last; i2++) {
+        const code = value.charCodeAt(i2);
+        if (code === 34) {
+          return value;
+        }
+        if (code === 92) {
+          i2 += 1;
+          if (i2 >= last) {
+            return value;
+          }
+        }
+        decoded += value[i2];
+      }
+      return decoded;
+    }
+    function parseParameters(value) {
+      const parameters = /* @__PURE__ */ Object.create(null);
+      const str = String(value);
+      let start = 0;
+      let quoted = false;
+      let escaped = false;
+      function parseParameter(end) {
+        const part = trimOWS(str.slice(start, end));
+        const equals = part.indexOf("=");
+        if (equals < 1) {
+          return;
+        }
+        const name = trimOWS(part.slice(0, equals));
+        if (!parameterNameRE.test(name)) {
+          return;
+        }
+        const normalizedName = name.toLowerCase();
+        if (normalizedName === "__proto__" || normalizedName === "constructor" || normalizedName === "prototype") {
+          return;
+        }
+        const parameterValue = trimOWS(part.slice(equals + 1));
+        parameters[normalizedName] = decodeQuotedString(parameterValue);
+      }
+      for (let i2 = 0; i2 < str.length; i2++) {
+        const code = str.charCodeAt(i2);
+        if (quoted) {
+          if (escaped) {
+            escaped = false;
+          } else if (code === 92) {
+            escaped = true;
+          } else if (code === 34) {
+            quoted = false;
+          }
+        } else if (code === 34) {
+          quoted = true;
+        } else if (code === 44 || code === 59) {
+          parseParameter(i2);
+          start = i2 + 1;
+        }
+      }
+      parseParameter(str.length);
+      return parameters;
+    }
+    var isValidHeaderName = (str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
+    var PROTO_HEADER_SLOT = "__Proto__";
+    var headerSlot = (name) => name === "__proto__" ? PROTO_HEADER_SLOT : name;
+    function matchHeaderValue(context, value, header, filter, isHeaderNameFilter) {
+      if (utils$1.isFunction(filter)) {
+        return filter.call(context, value, header);
+      }
+      if (isHeaderNameFilter) {
+        value = header;
+      }
+      if (!utils$1.isString(value)) return;
+      if (utils$1.isString(filter)) {
+        return value.indexOf(filter) !== -1;
+      }
+      if (utils$1.isRegExp(filter)) {
+        return filter.test(value);
+      }
+    }
+    function formatHeader(header) {
+      return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str) => {
+        return char.toUpperCase() + str;
+      });
+    }
+    function buildAccessors(obj, header) {
+      const accessorName = utils$1.toCamelCase(" " + header);
+      ["get", "set", "has"].forEach((methodName) => {
+        Object.defineProperty(obj, methodName + accessorName, {
+          // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+          // this data descriptor into an accessor descriptor on the way in.
+          __proto__: null,
+          value: function(arg1, arg2, arg3) {
+            return this[methodName].call(this, header, arg1, arg2, arg3);
+          },
+          configurable: true
+        });
+      });
+    }
+    var AxiosHeaders = class {
+      constructor(headers) {
+        headers && this.set(headers);
+      }
+      set(header, valueOrRewrite, rewrite) {
+        const self2 = this;
+        function setHeader(_value, _header, _rewrite) {
+          const lHeader = normalizeHeader(_header);
+          if (!lHeader) {
+            return;
+          }
+          const key = utils$1.findKey(self2, lHeader);
+          if (!key || self2[key] === void 0 || _rewrite === true || _rewrite === void 0 && self2[key] !== false) {
+            self2[headerSlot(key || _header)] = normalizeValue(_value);
+          }
+        }
+        const setHeaders = (headers, _rewrite) => utils$1.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
+        if (utils$1.isPlainObject(header) || header instanceof this.constructor) {
+          setHeaders(header, valueOrRewrite);
+        } else if (utils$1.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
+          setHeaders(parseHeaders(header), valueOrRewrite);
+        } else if (utils$1.isObject(header) && utils$1.isSafeIterable(header)) {
+          let obj = /* @__PURE__ */ Object.create(null), dest, key;
+          for (const entry of header) {
+            if (!utils$1.isArray(entry)) {
+              throw new TypeError("Object iterator must return a key-value pair");
+            }
+            key = entry[0];
+            if (utils$1.hasOwnProp(obj, key)) {
+              dest = obj[key];
+              obj[key] = utils$1.isArray(dest) ? [...dest, entry[1]] : [dest, entry[1]];
+            } else {
+              obj[key] = entry[1];
+            }
+          }
+          setHeaders(obj, valueOrRewrite);
+        } else {
+          header != null && setHeader(valueOrRewrite, header, rewrite);
+        }
+        return this;
+      }
+      get(header, parser) {
+        header = normalizeHeader(header);
+        if (header) {
+          const key = utils$1.findKey(this, header);
+          if (key) {
+            const value = this[key];
+            if (!parser) {
+              return value;
+            }
+            if (parser === true) {
+              return parseTokens(value);
+            }
+            if (utils$1.isFunction(parser)) {
+              return parser.call(this, value, key);
+            }
+            if (utils$1.isRegExp(parser)) {
+              return parser.exec(value);
+            }
+            throw new TypeError("parser must be boolean|regexp|function");
+          }
+        }
+      }
+      has(header, matcher) {
+        header = normalizeHeader(header);
+        if (header) {
+          const key = utils$1.findKey(this, header);
+          return !!(key && this[key] !== void 0 && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
+        }
+        return false;
+      }
+      delete(header, matcher) {
+        const self2 = this;
+        let deleted = false;
+        function deleteHeader(_header) {
+          _header = normalizeHeader(_header);
+          if (_header) {
+            const key = utils$1.findKey(self2, _header);
+            if (key && (!matcher || matchHeaderValue(self2, self2[key], key, matcher))) {
+              delete self2[key];
+              deleted = true;
+            }
+          }
+        }
+        if (utils$1.isArray(header)) {
+          header.forEach(deleteHeader);
+        } else {
+          deleteHeader(header);
+        }
+        return deleted;
+      }
+      clear(matcher) {
+        const keys = Object.keys(this);
+        let i2 = keys.length;
+        let deleted = false;
+        while (i2--) {
+          const key = keys[i2];
+          if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
+            delete this[key];
+            deleted = true;
+          }
+        }
+        return deleted;
+      }
+      normalize(format2) {
+        const self2 = this;
+        const headers = /* @__PURE__ */ Object.create(null);
+        utils$1.forEach(this, (value, header) => {
+          const key = utils$1.findKey(headers, header);
+          if (key) {
+            self2[key] = normalizeValue(value);
+            delete self2[header];
+            return;
+          }
+          const normalized = headerSlot(format2 ? formatHeader(header) : String(header).trim());
+          if (normalized !== header) {
+            delete self2[header];
+          }
+          self2[normalized] = normalizeValue(value);
+          headers[normalized] = true;
+        });
+        return this;
+      }
+      concat(...targets) {
+        return this.constructor.concat(this, ...targets);
+      }
+      toJSON(asStrings) {
+        const obj = /* @__PURE__ */ Object.create(null);
+        utils$1.forEach(this, (value, header) => {
+          value != null && value !== false && (obj[header] = asStrings && utils$1.isArray(value) ? value.join(", ") : value);
+        });
+        return obj;
+      }
+      [Symbol.iterator]() {
+        return Object.entries(this.toJSON())[Symbol.iterator]();
+      }
+      toString() {
+        return Object.entries(this.toJSON()).map(([header, value]) => header + ": " + value).join("\n");
+      }
+      getSetCookie() {
+        const value = this.get("set-cookie");
+        return utils$1.isArray(value) ? value : value == null || value === false ? [] : [value];
+      }
+      get [Symbol.toStringTag]() {
+        return "AxiosHeaders";
+      }
+      static from(thing) {
+        return thing instanceof this ? thing : new this(thing);
+      }
+      static parseParameters(value) {
+        return parseParameters(value);
+      }
+      static concat(first, ...targets) {
+        const computed = new this(first);
+        targets.forEach((target) => computed.set(target));
+        return computed;
+      }
+      static accessor(header) {
+        const internals = this[$internals$1] = this[$internals$1] = {
+          accessors: {}
+        };
+        const accessors = internals.accessors;
+        const prototype2 = this.prototype;
+        function defineAccessor(_header) {
+          const lHeader = normalizeHeader(_header);
+          if (!accessors[lHeader]) {
+            buildAccessors(prototype2, _header);
+            accessors[lHeader] = true;
+          }
+        }
+        utils$1.isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
+        return this;
+      }
+    };
+    AxiosHeaders.accessor([
+      "Content-Type",
+      "Content-Length",
+      "Accept",
+      "Accept-Encoding",
+      "User-Agent",
+      "Authorization"
+    ]);
+    utils$1.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
+      let mapped = key[0].toUpperCase() + key.slice(1);
+      return {
+        get: () => value,
+        set(headerValue) {
+          this[mapped] = headerValue;
+        }
+      };
+    });
+    utils$1.freezeMethods(AxiosHeaders);
+    var REDACTED = "[REDACTED ****]";
+    function hasOwnOrPrototypeToJSON(source) {
+      if (utils$1.hasOwnProp(source, "toJSON")) {
+        return true;
+      }
+      let prototype2 = Object.getPrototypeOf(source);
+      while (prototype2 && prototype2 !== Object.prototype) {
+        if (utils$1.hasOwnProp(prototype2, "toJSON")) {
+          return true;
+        }
+        prototype2 = Object.getPrototypeOf(prototype2);
+      }
+      return false;
+    }
+    function redactConfig(config, redactKeys) {
+      const lowerKeys = new Set(redactKeys.map((k) => String(k).toLowerCase()));
+      const seen = [];
+      const visit = (source) => {
+        if (source === null || typeof source !== "object") return source;
+        if (utils$1.isBuffer(source)) return source;
+        if (seen.indexOf(source) !== -1) return void 0;
+        if (source instanceof AxiosHeaders) {
+          source = source.toJSON();
+        }
+        seen.push(source);
+        let result;
+        if (utils$1.isArray(source)) {
+          result = [];
+          source.forEach((v, i2) => {
+            const reducedValue = visit(v);
+            if (!utils$1.isUndefined(reducedValue)) {
+              result[i2] = reducedValue;
+            }
+          });
+        } else {
+          if (!utils$1.isPlainObject(source) && hasOwnOrPrototypeToJSON(source)) {
+            seen.pop();
+            return source;
+          }
+          result = /* @__PURE__ */ Object.create(null);
+          for (const [key, value] of Object.entries(source)) {
+            const reducedValue = lowerKeys.has(key.toLowerCase()) ? REDACTED : visit(value);
+            if (!utils$1.isUndefined(reducedValue)) {
+              result[key] = reducedValue;
+            }
+          }
+        }
+        seen.pop();
+        return result;
+      };
+      return visit(config);
+    }
+    function stringifySafely$1(value) {
+      try {
+        return String(value);
+      } catch (err) {
+        return "";
+      }
+    }
+    function aggregateErrorMessage(error) {
+      const message = error.errors.map((entry) => {
+        try {
+          return entry && entry.message ? stringifySafely$1(entry.message) : stringifySafely$1(entry);
+        } catch (err) {
+          return "";
+        }
+      }).filter(Boolean).join("; ");
+      return message || error.name || "AggregateError";
+    }
+    var CAUSED_BY_SEPARATOR = "\nCaused by: ";
+    var $causeStack = /* @__PURE__ */ Symbol("causeStack");
+    function getCauseStackIndex(error, stack) {
+      const causeStack = utils$1.hasOwnProp(error, $causeStack) && error[$causeStack];
+      return causeStack && stack.endsWith(causeStack) ? stack.length - causeStack.length : -1;
+    }
+    function appendCauseStack(target, source) {
+      try {
+        const sourceStack = source && source.stack;
+        if (typeof sourceStack !== "string" || !sourceStack) {
+          return;
+        }
+        const targetStack = target.stack;
+        if (typeof targetStack !== "string" || !targetStack) {
+          return;
+        }
+        const causeStack = CAUSED_BY_SEPARATOR + sourceStack;
+        target.stack = targetStack + causeStack;
+        Object.defineProperty(target, $causeStack, { __proto__: null, value: causeStack });
+      } catch (e2) {
+      }
+    }
+    var AxiosError = class _AxiosError extends Error {
+      static from(error, code, config, request, response, customProps) {
+        let message = error.message;
+        if (!message && utils$1.isArray(error.errors) && error.errors.length) {
+          message = aggregateErrorMessage(error);
+        }
+        const axiosError = new _AxiosError(message, code || error.code, config, request, response);
+        Object.defineProperty(axiosError, "cause", {
+          __proto__: null,
+          value: error,
+          writable: true,
+          enumerable: false,
+          configurable: true
+        });
+        axiosError.name = error.name;
+        appendCauseStack(axiosError, error);
+        if (error.status != null && axiosError.status == null) {
+          axiosError.status = error.status;
+        }
+        customProps && Object.assign(axiosError, customProps);
+        return axiosError;
+      }
+      /**
+       * Create an Error with the specified message, config, error code, request and response.
+       *
+       * @param {string} message The error message.
+       * @param {string} [code] The error code (for example, 'ECONNABORTED').
+       * @param {Object} [config] The config.
+       * @param {Object} [request] The request.
+       * @param {Object} [response] The response.
+       *
+       * @returns {Error} The created error.
+       */
+      constructor(message, code, config, request, response) {
+        super(message);
+        Object.defineProperty(this, "message", {
+          // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+          // this data descriptor into an accessor descriptor on the way in.
+          __proto__: null,
+          value: message,
+          enumerable: true,
+          writable: true,
+          configurable: true
+        });
+        this.name = "AxiosError";
+        this.isAxiosError = true;
+        code && (this.code = code);
+        config && (this.config = config);
+        request && (this.request = request);
+        if (response) {
+          this.response = response;
+          this.status = response.status;
+        }
+      }
+      toJSON() {
+        const config = this.config;
+        const redactKeys = config && utils$1.hasOwnProp(config, "redact") ? config.redact : void 0;
+        const serializedConfig = utils$1.isArray(redactKeys) && redactKeys.length > 0 ? redactConfig(config, redactKeys) : utils$1.toJSONObject(config);
+        return {
+          // Standard
+          message: this.message,
+          name: this.name,
+          // Microsoft
+          description: this.description,
+          number: this.number,
+          // Mozilla
+          fileName: this.fileName,
+          lineNumber: this.lineNumber,
+          columnNumber: this.columnNumber,
+          stack: this.stack,
+          // Axios
+          config: serializedConfig,
+          code: this.code,
+          status: this.status
+        };
+      }
+    };
+    AxiosError.ERR_BAD_OPTION_VALUE = "ERR_BAD_OPTION_VALUE";
+    AxiosError.ERR_BAD_OPTION = "ERR_BAD_OPTION";
+    AxiosError.ECONNABORTED = "ECONNABORTED";
+    AxiosError.ETIMEDOUT = "ETIMEDOUT";
+    AxiosError.ECONNREFUSED = "ECONNREFUSED";
+    AxiosError.ERR_NETWORK = "ERR_NETWORK";
+    AxiosError.ERR_FR_TOO_MANY_REDIRECTS = "ERR_FR_TOO_MANY_REDIRECTS";
+    AxiosError.ERR_DEPRECATED = "ERR_DEPRECATED";
+    AxiosError.ERR_BAD_RESPONSE = "ERR_BAD_RESPONSE";
+    AxiosError.ERR_BAD_REQUEST = "ERR_BAD_REQUEST";
+    AxiosError.ERR_CANCELED = "ERR_CANCELED";
+    AxiosError.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
+    AxiosError.ERR_INVALID_URL = "ERR_INVALID_URL";
+    AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED = "ERR_FORM_DATA_DEPTH_EXCEEDED";
+    var httpAdapter = null;
+    var DEFAULT_FORM_DATA_MAX_DEPTH = 100;
+    function isVisitable(thing) {
+      return utils$1.isPlainObject(thing) || utils$1.isArray(thing);
+    }
+    function removeBrackets(key) {
+      return utils$1.endsWith(key, "[]") ? key.slice(0, -2) : key;
+    }
+    function renderKey(path, key, dots) {
+      if (!path) return key;
+      return path.concat(key).map(function each(token, i2) {
+        token = removeBrackets(token);
+        return !dots && i2 ? "[" + token + "]" : token;
+      }).join(dots ? "." : "");
+    }
+    function isFlatArray(arr) {
+      return utils$1.isArray(arr) && !arr.some(isVisitable);
+    }
+    var predicates = utils$1.toFlatObject(utils$1, {}, null, function filter(prop) {
+      return /^is[A-Z]/.test(prop);
+    });
+    function toFormData(obj, formData, options) {
+      if (!utils$1.isObject(obj)) {
+        throw new TypeError("target must be an object");
+      }
+      formData = formData || new FormData();
+      const option = (name, fallback) => {
+        const value = utils$1.getSafeProp(options, name);
+        return utils$1.isUndefined(value) ? fallback : value;
+      };
+      const metaTokens = option("metaTokens", true);
+      const visitor = option("visitor") || defaultVisitor;
+      const dots = option("dots", false);
+      const indexes = option("indexes", false);
+      const _Blob = option("Blob") || typeof Blob !== "undefined" && Blob;
+      const maxDepth = option("maxDepth", DEFAULT_FORM_DATA_MAX_DEPTH);
+      const useBlob = _Blob && utils$1.isSpecCompliantForm(formData);
+      const stack = [];
+      if (!utils$1.isFunction(visitor)) {
+        throw new TypeError("visitor must be a function");
+      }
+      function convertValue(value) {
+        if (value === null) return "";
+        if (utils$1.isDate(value)) {
+          return value.toISOString();
+        }
+        if (utils$1.isBoolean(value)) {
+          return value.toString();
+        }
+        if (!useBlob && utils$1.isBlob(value)) {
+          throw new AxiosError("Blob is not supported. Use a Buffer instead.");
+        }
+        if (utils$1.isArrayBuffer(value) || utils$1.isTypedArray(value)) {
+          if (useBlob && typeof _Blob === "function") {
+            return new _Blob([value]);
+          }
+          throw new AxiosError(
+            "Blob is not supported. Use a Buffer instead.",
+            AxiosError.ERR_NOT_SUPPORT
+          );
+        }
+        return value;
+      }
+      function throwIfMaxDepthExceeded(depth) {
+        if (depth > maxDepth) {
+          throw new AxiosError(
+            "Object is too deeply nested (" + depth + " levels). Max depth: " + maxDepth,
+            AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED
+          );
+        }
+      }
+      function stringifyWithDepthLimit(value, depth) {
+        if (maxDepth === Infinity) {
+          return JSON.stringify(value);
+        }
+        const ancestors = [];
+        return JSON.stringify(value, function limitDepth(_key, currentValue) {
+          if (!utils$1.isObject(currentValue)) {
+            return currentValue;
+          }
+          while (ancestors.length && ancestors[ancestors.length - 1] !== this) {
+            ancestors.pop();
+          }
+          ancestors.push(currentValue);
+          throwIfMaxDepthExceeded(depth + ancestors.length - 1);
+          return currentValue;
+        });
+      }
+      function defaultVisitor(value, key, path) {
+        let arr = value;
+        if (utils$1.isReactNative(formData) && utils$1.isReactNativeBlob(value)) {
+          formData.append(renderKey(path, key, dots), convertValue(value));
+          return false;
+        }
+        if (value && !path && typeof value === "object") {
+          if (utils$1.endsWith(key, "{}")) {
+            key = metaTokens ? key : key.slice(0, -2);
+            value = stringifyWithDepthLimit(value, 1);
+          } else if (utils$1.isArray(value) && isFlatArray(value) || (utils$1.isFileList(value) || utils$1.endsWith(key, "[]")) && (arr = utils$1.toArray(value))) {
+            key = removeBrackets(key);
+            arr.forEach(function each(el, index) {
+              !(utils$1.isUndefined(el) || el === null) && formData.append(
+                // eslint-disable-next-line no-nested-ternary
+                indexes === true ? renderKey([key], index, dots) : indexes === null ? key : key + "[]",
+                convertValue(el)
+              );
+            });
+            return false;
+          }
+        }
+        if (isVisitable(value)) {
+          return true;
+        }
+        formData.append(renderKey(path, key, dots), convertValue(value));
+        return false;
+      }
+      const exposedHelpers = Object.assign(predicates, {
+        defaultVisitor,
+        convertValue,
+        isVisitable
+      });
+      function build(value, path, depth = 0) {
+        if (utils$1.isUndefined(value)) return;
+        throwIfMaxDepthExceeded(depth);
+        if (stack.indexOf(value) !== -1) {
+          throw new Error("Circular reference detected in " + path.join("."));
+        }
+        stack.push(value);
+        utils$1.forEach(value, function each(el, key) {
+          const result = !(utils$1.isUndefined(el) || el === null) && visitor.call(formData, el, utils$1.isString(key) ? key.trim() : key, path, exposedHelpers);
+          if (result === true) {
+            build(el, path ? path.concat(key) : [key], depth + 1);
+          }
+        });
+        stack.pop();
+      }
+      if (!utils$1.isObject(obj)) {
+        throw new TypeError("data must be an object");
+      }
+      build(obj);
+      return formData;
+    }
+    function encode$1(str) {
+      const charMap = {
+        "!": "%21",
+        "'": "%27",
+        "(": "%28",
+        ")": "%29",
+        "~": "%7E",
+        "%20": "+"
+      };
+      return encodeURIComponent(str).replace(/[!'()~]|%20/g, function replacer(match) {
+        return charMap[match];
+      });
+    }
+    function AxiosURLSearchParams(params, options) {
+      this._pairs = [];
+      params && toFormData(params, this, options);
+    }
+    var prototype = AxiosURLSearchParams.prototype;
+    prototype.append = function append(name, value) {
+      this._pairs.push([name, value]);
+    };
+    prototype.toString = function toString2(encoder) {
+      const _encode = encoder ? (value) => encoder.call(this, value, encode$1) : encode$1;
+      return this._pairs.map(function each(pair) {
+        return _encode(pair[0]) + "=" + _encode(pair[1]);
+      }, "").join("&");
+    };
+    function encode2(val) {
+      return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
+    }
+    function buildURL(url, params, options) {
+      if (!params) {
+        return url;
+      }
+      url = url || "";
+      const _options = utils$1.isFunction(options) ? {
+        serialize: options
+      } : options;
+      const _encode = utils$1.getSafeProp(_options, "encode") || encode2;
+      const serializeFn = utils$1.getSafeProp(_options, "serialize");
+      let serializedParams;
+      if (serializeFn) {
+        serializedParams = serializeFn(params, _options);
+      } else {
+        serializedParams = utils$1.isURLSearchParams(params) ? params.toString() : new AxiosURLSearchParams(params, _options).toString(_encode);
+      }
+      if (serializedParams) {
+        const hashmarkIndex = url.indexOf("#");
+        if (hashmarkIndex !== -1) {
+          url = url.slice(0, hashmarkIndex);
+        }
+        url += (url.indexOf("?") === -1 ? "?" : "&") + serializedParams;
+      }
+      return url;
+    }
+    var $internals = /* @__PURE__ */ Symbol("internals");
+    function countHandlers(handlers) {
+      return handlers ? handlers.length : 0;
+    }
+    function trimHandlers(handlers) {
+      if (!handlers) {
+        return;
+      }
+      while (handlers.length && handlers[handlers.length - 1] === null) {
+        handlers.pop();
+      }
+    }
+    function normalizeHandlerId(id) {
+      if (typeof id === "string" && id !== "" && String(Number(id)) === id) {
+        return Number(id);
+      }
+      return id;
+    }
+    function syncHandlerEntries(manager, internals) {
+      const handlers = manager.handlers;
+      const length = countHandlers(handlers);
+      if (handlers !== internals.handlersRef) {
+        internals.handlersRef = handlers;
+        internals.handlerEntries.clear();
+      } else if (length !== internals.handlersLength) {
+        if (!length) {
+          internals.handlerEntries.clear();
+        } else {
+          internals.handlerEntries.forEach(function removeStaleEntry(entry, id) {
+            if (handlers[entry.index] !== entry.handler) {
+              internals.handlerEntries.delete(id);
+            }
+          });
+        }
+      }
+      internals.handlersLength = length;
+    }
+    var InterceptorManager = class {
+      constructor() {
+        this.handlers = [];
+        this[$internals] = {
+          handlersRef: this.handlers,
+          handlersLength: this.handlers.length,
+          handlerEntries: /* @__PURE__ */ new Map(),
+          iterationDepth: 0,
+          nextId: 0
+        };
+      }
+      /**
+       * Add a new interceptor to the stack
+       *
+       * @param {Function} fulfilled The function to handle `then` for a `Promise`
+       * @param {Function} rejected The function to handle `reject` for a `Promise`
+       * @param {Object} options The options for the interceptor, synchronous and runWhen
+       *
+       * @return {Number} An ID used to remove interceptor later
+       */
+      use(fulfilled, rejected, options) {
+        const handler = {
+          fulfilled,
+          rejected,
+          synchronous: options ? options.synchronous : false,
+          runWhen: options ? options.runWhen : null
+        };
+        const internals = this[$internals];
+        if (this.handlers == null) {
+          this.handlers = [];
+        }
+        syncHandlerEntries(this, internals);
+        const id = internals.nextId++;
+        this.handlers.push(handler);
+        internals.handlerEntries.set(id, {
+          handler,
+          index: this.handlers.length - 1
+        });
+        internals.handlersLength = this.handlers.length;
+        return id;
+      }
+      /**
+       * Remove an interceptor from the stack
+       *
+       * @param {Number} id The ID that was returned by `use`
+       *
+       * @returns {void}
+       */
+      eject(id) {
+        const internals = this[$internals];
+        syncHandlerEntries(this, internals);
+        const handlerId = normalizeHandlerId(id);
+        const entry = internals.handlerEntries.get(handlerId);
+        if (entry) {
+          internals.handlerEntries.delete(handlerId);
+          if (this.handlers[entry.index] !== entry.handler) {
+            return;
+          }
+          this.handlers[entry.index] = null;
+          if (!internals.iterationDepth) {
+            trimHandlers(this.handlers);
+            internals.handlersLength = this.handlers.length;
+          }
+        }
+      }
+      /**
+       * Clear all interceptors from the stack
+       *
+       * @returns {void}
+       */
+      clear() {
+        if (this.handlers) {
+          this.handlers = [];
+          syncHandlerEntries(this, this[$internals]);
+        }
+      }
+      /**
+       * Iterate over all the registered interceptors
+       *
+       * This method is particularly useful for skipping over any
+       * interceptors that may have become `null` calling `eject`.
+       *
+       * @param {Function} fn The function to call for each interceptor
+       *
+       * @returns {void}
+       */
+      forEach(fn) {
+        const internals = this[$internals];
+        syncHandlerEntries(this, internals);
+        internals.iterationDepth++;
+        try {
+          utils$1.forEach(this.handlers, function forEachHandler(h2) {
+            if (h2 !== null) {
+              fn(h2);
+            }
+          });
+        } finally {
+          if (!--internals.iterationDepth) {
+            syncHandlerEntries(this, internals);
+            trimHandlers(this.handlers);
+            internals.handlersLength = countHandlers(this.handlers);
+          }
+        }
+      }
+    };
+    var transitionalDefaults = {
+      silentJSONParsing: true,
+      forcedJSONParsing: true,
+      clarifyTimeoutError: false,
+      legacyInterceptorReqResOrdering: true,
+      advertiseZstdAcceptEncoding: false,
+      validateStatusUndefinedResolves: true,
+      encodeBasicAuthUsername: false
+    };
+    var URLSearchParams$1 = typeof URLSearchParams !== "undefined" ? URLSearchParams : AxiosURLSearchParams;
+    var FormData$1 = typeof FormData !== "undefined" ? FormData : null;
+    var Blob$1 = typeof Blob !== "undefined" ? Blob : null;
+    var platform$1 = {
+      isBrowser: true,
+      classes: {
+        URLSearchParams: URLSearchParams$1,
+        FormData: FormData$1,
+        Blob: Blob$1
+      },
+      protocols: ["http", "https", "file", "blob", "url", "data"]
+    };
+    var hasBrowserEnv = typeof window !== "undefined" && typeof document !== "undefined";
+    var _navigator = typeof navigator === "object" && navigator || void 0;
+    var hasStandardBrowserEnv = hasBrowserEnv && (!_navigator || ["ReactNative", "NativeScript", "NS"].indexOf(_navigator.product) < 0);
+    var hasStandardBrowserWebWorkerEnv = (() => {
+      return typeof WorkerGlobalScope !== "undefined" && // eslint-disable-next-line no-undef
+      self instanceof WorkerGlobalScope && typeof self.importScripts === "function";
+    })();
+    var origin = hasBrowserEnv && window.location.href || "http://localhost";
+    var utils = /* @__PURE__ */ Object.freeze({
+      __proto__: null,
+      hasBrowserEnv,
+      hasStandardBrowserEnv,
+      hasStandardBrowserWebWorkerEnv,
+      navigator: _navigator,
+      origin
+    });
+    var platform2 = {
+      ...utils,
+      ...platform$1
+    };
+    function toURLEncodedForm(data, options) {
+      return toFormData(data, new platform2.classes.URLSearchParams(), {
+        visitor: function(value, key, path, helpers) {
+          if (platform2.isNode && utils$1.isBuffer(value)) {
+            this.append(key, value.toString("base64"));
+            return false;
+          }
+          return helpers.defaultVisitor.apply(this, arguments);
+        },
+        ...options
+      });
+    }
+    var MAX_DEPTH = DEFAULT_FORM_DATA_MAX_DEPTH;
+    function throwIfDepthExceeded(index) {
+      if (index > MAX_DEPTH) {
+        throw new AxiosError(
+          "FormData field is too deeply nested (" + index + " levels). Max depth: " + MAX_DEPTH,
+          AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED
+        );
+      }
+    }
+    function parsePropPath(name) {
+      const path = [];
+      const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
+      let match;
+      while ((match = pattern.exec(name)) !== null) {
+        throwIfDepthExceeded(path.length);
+        path.push(match[0] === "[]" ? "" : match[1] || match[0]);
+      }
+      return path;
+    }
+    function arrayToObject(arr) {
+      const obj = {};
+      const keys = Object.keys(arr);
+      let i2;
+      const len = keys.length;
+      let key;
+      for (i2 = 0; i2 < len; i2++) {
+        key = keys[i2];
+        obj[key] = arr[key];
+      }
+      return obj;
+    }
+    function normalizeArray(value) {
+      if (!utils$1.isArray(value)) return value;
+      const keys = Object.keys(value);
+      return keys.length !== value.length || keys.some((key, index) => key !== String(index)) ? arrayToObject(value) : value;
+    }
+    function normalizeArrays(obj) {
+      const pending = [obj];
+      while (pending.length) {
+        const target = pending.pop();
+        Object.keys(target).forEach((key) => {
+          const value = target[key] = normalizeArray(target[key]);
+          if (utils$1.isArray(value) || utils$1.isPlainObject(value)) {
+            pending.push(value);
+          }
+        });
+      }
+      return obj;
+    }
+    function formDataToJSON(formData) {
+      function buildPath(path, value, target, index) {
+        throwIfDepthExceeded(index);
+        let name = path[index++];
+        if (name === "__proto__") return true;
+        const isNumericKey = Number.isFinite(+name);
+        const isLast = index >= path.length;
+        name = !name && utils$1.isArray(target) ? target.length : name;
+        if (isLast) {
+          if (utils$1.hasOwnProp(target, name)) {
+            target[name] = normalizeArray(target[name]);
+            target[name] = utils$1.isArray(target[name]) ? target[name].concat(value) : [target[name], value];
+          } else {
+            target[name] = value;
+          }
+          return !isNumericKey;
+        }
+        if (!utils$1.hasOwnProp(target, name) || !utils$1.isObject(target[name])) {
+          target[name] = [];
+        }
+        const result = buildPath(path, value, target[name], index);
+        if (result && utils$1.isArray(target[name])) {
+          target[name] = arrayToObject(target[name]);
+        }
+        return !isNumericKey;
+      }
+      if (utils$1.isFormData(formData) && utils$1.isFunction(formData.entries)) {
+        const obj = {};
+        utils$1.forEachEntry(formData, (name, value) => {
+          buildPath(parsePropPath(name), value, obj, 0);
+        });
+        return normalizeArrays(obj);
+      }
+      return null;
+    }
+    var methodList = Object.freeze([
+      "get",
+      "delete",
+      "head",
+      "options",
+      "post",
+      "put",
+      "patch",
+      "purge",
+      "link",
+      "unlink",
+      "query"
+    ]);
+    var own = (obj, key) => obj != null && utils$1.hasOwnProp(obj, key) ? obj[key] : void 0;
+    function stringifySafely(rawValue, parser, encoder) {
+      if (utils$1.isString(rawValue)) {
+        try {
+          (parser || JSON.parse)(rawValue);
+          return utils$1.trim(rawValue);
+        } catch (e2) {
+          if (e2.name !== "SyntaxError") {
+            throw e2;
+          }
+        }
+      }
+      return (encoder || JSON.stringify)(rawValue);
+    }
+    var defaults = {
+      transitional: transitionalDefaults,
+      adapter: ["xhr", "http", "fetch"],
+      transformRequest: [
+        function transformRequest(data, headers) {
+          const contentType = headers.getContentType() || "";
+          const hasJSONContentType = contentType.indexOf("application/json") > -1;
+          const isObjectPayload = utils$1.isObject(data);
+          if (isObjectPayload && utils$1.isHTMLForm(data)) {
+            data = new FormData(data);
+          }
+          const isFormData2 = utils$1.isFormData(data);
+          if (isFormData2) {
+            return hasJSONContentType ? JSON.stringify(formDataToJSON(data)) : data;
+          }
+          if (utils$1.isArrayBuffer(data) || utils$1.isBuffer(data) || utils$1.isStream(data) || utils$1.isFile(data) || utils$1.isBlob(data) || utils$1.isReadableStream(data)) {
+            return data;
+          }
+          if (utils$1.isArrayBufferView(data)) {
+            return data.buffer;
+          }
+          if (utils$1.isURLSearchParams(data)) {
+            headers.setContentType("application/x-www-form-urlencoded;charset=utf-8", false);
+            return data.toString();
+          }
+          let isFileList2;
+          if (isObjectPayload) {
+            const formSerializer = own(this, "formSerializer");
+            if (contentType.indexOf("application/x-www-form-urlencoded") > -1) {
+              return toURLEncodedForm(data, formSerializer).toString();
+            }
+            if ((isFileList2 = utils$1.isFileList(data)) || contentType.indexOf("multipart/form-data") > -1) {
+              const env = own(this, "env");
+              const _FormData = env && env.FormData;
+              return toFormData(
+                isFileList2 ? { "files[]": data } : data,
+                _FormData && new _FormData(),
+                formSerializer
+              );
+            }
+          }
+          if (isObjectPayload || hasJSONContentType) {
+            headers.setContentType("application/json", false);
+            return stringifySafely(data);
+          }
+          return data;
+        }
+      ],
+      transformResponse: [
+        function transformResponse(data) {
+          const transitional = own(this, "transitional") || defaults.transitional;
+          const forcedJSONParsing = transitional && transitional.forcedJSONParsing;
+          const responseType = own(this, "responseType");
+          const JSONRequested = responseType === "json";
+          if (utils$1.isResponse(data) || utils$1.isReadableStream(data)) {
+            return data;
+          }
+          if (data && utils$1.isString(data) && (forcedJSONParsing && !responseType || JSONRequested)) {
+            const silentJSONParsing = transitional && transitional.silentJSONParsing;
+            const strictJSONParsing = !silentJSONParsing && JSONRequested;
+            try {
+              return JSON.parse(data, own(this, "parseReviver"));
+            } catch (e2) {
+              if (strictJSONParsing) {
+                if (e2.name === "SyntaxError") {
+                  throw AxiosError.from(e2, AxiosError.ERR_BAD_RESPONSE, this, null, own(this, "response"));
+                }
+                throw e2;
+              }
+            }
+          }
+          return data;
+        }
+      ],
+      /**
+       * A timeout in milliseconds to abort a request. If set to 0 (default) a
+       * timeout is not created.
+       */
+      timeout: 0,
+      xsrfCookieName: "XSRF-TOKEN",
+      xsrfHeaderName: "X-XSRF-TOKEN",
+      maxContentLength: -1,
+      maxBodyLength: -1,
+      env: {
+        FormData: platform2.classes.FormData,
+        Blob: platform2.classes.Blob
+      },
+      validateStatus: function validateStatus(status) {
+        return status >= 200 && status < 300;
+      },
+      headers: {
+        common: {
+          Accept: "application/json, text/plain, */*",
+          "Content-Type": void 0
+        }
+      }
+    };
+    utils$1.forEach(methodList, (method) => {
+      defaults.headers[method] = {};
+    });
+    function transformData(fns, response) {
+      const config = this || defaults;
+      const context = response || config;
+      const headers = AxiosHeaders.from(context.headers);
+      let data = context.data;
+      utils$1.forEach(fns, function transform(fn) {
+        data = fn.call(config, data, headers.normalize(), response ? response.status : void 0);
+      });
+      headers.normalize();
+      return data;
+    }
+    function isCancel(value) {
+      return !!(value && value.__CANCEL__);
+    }
+    var CanceledError = class extends AxiosError {
+      /**
+       * A `CanceledError` is an object that is thrown when an operation is canceled.
+       *
+       * @param {string=} message The message.
+       * @param {Object=} config The config.
+       * @param {Object=} request The request.
+       *
+       * @returns {CanceledError} The created error.
+       */
+      constructor(message, config, request) {
+        super(message == null ? "canceled" : message, AxiosError.ERR_CANCELED, config, request);
+        this.name = "CanceledError";
+        this.__CANCEL__ = true;
+      }
+    };
+    function settle(resolve, reject, response) {
+      const validateStatus = response.config.validateStatus;
+      if (!response.status || !validateStatus || validateStatus(response.status)) {
+        resolve(response);
+      } else {
+        reject(new AxiosError(
+          "Request failed with status code " + response.status,
+          response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,
+          response.config,
+          response.request,
+          response
+        ));
+      }
+    }
+    var urlParserControlCharacters = /[\t\n\r]/g;
+    function normalizeURLForProtocolCheck(url) {
+      if (typeof url !== "string") {
+        return url;
+      }
+      let start = 0;
+      while (start < url.length && url.charCodeAt(start) <= 32) {
+        start++;
+      }
+      return url.slice(start).replace(urlParserControlCharacters, "");
+    }
+    function parseProtocol(url) {
+      const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
+      return match && match[1].toLowerCase() || "";
+    }
+    var decodeCookieValue = (value) => {
+      try {
+        return decodeURIComponent(value);
+      } catch (e2) {
+        return value;
+      }
+    };
+    var cookies = platform2.hasStandardBrowserEnv ? (
+      // Standard browser envs support document.cookie
+      {
+        write(name, value, expires, path, domain, secure, sameSite) {
+          if (typeof document === "undefined") return;
+          const cookie = [`${name}=${encodeURIComponent(value)}`];
+          if (utils$1.isNumber(expires)) {
+            cookie.push(`expires=${new Date(expires).toUTCString()}`);
+          }
+          if (utils$1.isString(path)) {
+            cookie.push(`path=${path}`);
+          }
+          if (utils$1.isString(domain)) {
+            cookie.push(`domain=${domain}`);
+          }
+          if (secure === true) {
+            cookie.push("secure");
+          }
+          if (utils$1.isString(sameSite)) {
+            cookie.push(`SameSite=${sameSite}`);
+          }
+          document.cookie = cookie.join("; ");
+        },
+        read(name) {
+          if (typeof document === "undefined") return null;
+          const cookieString = document.cookie;
+          if (!cookieString) return null;
+          const cookies2 = cookieString.split(";");
+          for (let i2 = 0; i2 < cookies2.length; i2++) {
+            const cookie = cookies2[i2].replace(/^\s+/, "");
+            const eq = cookie.indexOf("=");
+            if (eq !== -1 && cookie.slice(0, eq) === name) {
+              return decodeCookieValue(cookie.slice(eq + 1));
+            }
+          }
+          return null;
+        },
+        async readAsync(name) {
+          try {
+            const store = typeof window !== "undefined" && window.cookieStore;
+            if (store && utils$1.isFunction(store.get)) {
+              const cookie = await store.get(name);
+              return cookie ? decodeCookieValue(cookie.value) : null;
+            }
+          } catch (e2) {
+          }
+          return this.read(name);
+        },
+        remove(name) {
+          this.write(name, "", Date.now() - 864e5, "/");
+        }
+      }
+    ) : (
+      // Non-standard browser env (web workers, react-native) lack needed support.
+      {
+        write() {
+        },
+        read() {
+          return null;
+        },
+        async readAsync() {
+          return null;
+        },
+        remove() {
+        }
+      }
+    );
+    function speedometer(samplesCount, min2) {
+      samplesCount = samplesCount || 10;
+      const bytes = new Array(samplesCount);
+      const timestamps = new Array(samplesCount);
+      let head = 0;
+      let tail = 0;
+      let firstSampleTS;
+      min2 = min2 !== void 0 ? min2 : 1e3;
+      return function push(chunkLength) {
+        const now = Date.now();
+        const startedAt = timestamps[tail];
+        if (!firstSampleTS) {
+          firstSampleTS = now;
+        }
+        bytes[head] = chunkLength;
+        timestamps[head] = now;
+        let i2 = tail;
+        let bytesCount = 0;
+        while (i2 !== head) {
+          bytesCount += bytes[i2++];
+          i2 = i2 % samplesCount;
+        }
+        head = (head + 1) % samplesCount;
+        if (head === tail) {
+          tail = (tail + 1) % samplesCount;
+        }
+        if (now - firstSampleTS < min2) {
+          return;
+        }
+        const passed = startedAt && now - startedAt;
+        return passed ? Math.round(bytesCount * 1e3 / passed) : void 0;
+      };
+    }
+    function throttle(fn, freq) {
+      let timestamp = 0;
+      let threshold = 1e3 / freq;
+      let lastArgs;
+      let timer;
+      const invoke = (args, now = Date.now()) => {
+        timestamp = now;
+        lastArgs = null;
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        fn(...args);
+      };
+      const throttled = (...args) => {
+        const now = Date.now();
+        const passed = now - timestamp;
+        if (passed >= threshold) {
+          invoke(args, now);
+        } else {
+          lastArgs = args;
+          if (!timer) {
+            timer = setTimeout(() => {
+              timer = null;
+              invoke(lastArgs);
+            }, threshold - passed);
+          }
+        }
+      };
+      const flush = () => lastArgs && invoke(lastArgs);
+      const flushWith = (...args) => invoke(args);
+      return [throttled, flush, flushWith];
+    }
+    var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+      let bytesNotified = 0;
+      const _speedometer = speedometer(50, 250);
+      return throttle((e2) => {
+        if (!e2 || !utils$1.isNumber(e2.loaded)) {
+          return;
+        }
+        const rawLoaded = e2.loaded;
+        const total = e2.lengthComputable ? e2.total : void 0;
+        const loaded = Math.max(0, total != null ? Math.min(rawLoaded, total) : rawLoaded);
+        const progressBytes = Math.max(0, loaded - bytesNotified);
+        const rate = _speedometer(progressBytes);
+        bytesNotified = Math.max(bytesNotified, loaded);
+        const data = {
+          loaded,
+          total,
+          progress: total ? loaded / total : void 0,
+          bytes: progressBytes,
+          rate: rate ? rate : void 0,
+          estimated: rate && total ? (total - loaded) / rate : void 0,
+          event: e2,
+          lengthComputable: total != null,
+          [isDownloadStream ? "download" : "upload"]: true
+        };
+        listener(data);
+      }, freq);
+    };
+    var progressEventDecorator = (total, throttled) => {
+      const lengthComputable = total != null;
+      return [
+        (loaded) => throttled[0]({
+          lengthComputable,
+          total,
+          loaded
+        }),
+        throttled[1]
+      ];
+    };
+    var asyncDecorator = (fn, scheduler = utils$1.asap) => (...args) => scheduler(() => fn(...args));
+    var isURLSameOrigin = platform2.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2) => (url) => {
+      url = new URL(url, document.baseURI || platform2.origin);
+      return origin2.protocol === url.protocol && origin2.host === url.host && origin2.port === url.port;
+    })(new URL(platform2.origin)) : () => true;
+    function isAbsoluteURL(url) {
+      if (typeof url !== "string") {
+        return false;
+      }
+      return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
+    }
+    function combineURLs(baseURL, relativeURL) {
+      if (!relativeURL) {
+        return baseURL;
+      }
+      let end = baseURL.length;
+      while (end > 0 && baseURL.charCodeAt(end - 1) === 47) {
+        end--;
+      }
+      return baseURL.slice(0, end) + "/" + relativeURL.replace(/^\/+/, "");
+    }
+    var malformedHttpProtocol = /^https?:(?!\/\/)/i;
+    function redactFragment(fragment) {
+      if (!fragment) {
+        return fragment;
+      }
+      return fragment.replace(/(^|&)([^=&]*=)?[^&]+/g, (match, separator, parameterName = "") => {
+        return `${separator}${parameterName}${REDACTED}`;
+      });
+    }
+    function redactSensitiveURLParts(url) {
+      const redactedURL = url.replace(/^(https?:\/{0,2})[^/?#]*@/i, `$1${REDACTED}@`);
+      const fragmentIndex = redactedURL.indexOf("#");
+      const urlWithoutFragment = fragmentIndex === -1 ? redactedURL : redactedURL.slice(0, fragmentIndex);
+      const redactedURLWithoutFragment = urlWithoutFragment.replace(
+        /([?&][^=&#]*=)[^&#]*/g,
+        `$1${REDACTED}`
+      );
+      if (fragmentIndex === -1) {
+        return redactedURLWithoutFragment;
+      }
+      return `${redactedURLWithoutFragment}#${redactFragment(redactedURL.slice(fragmentIndex + 1))}`;
+    }
+    function assertValidHttpProtocolURL(url, config) {
+      if (typeof url === "string") {
+        const normalizedURL = normalizeURLForProtocolCheck(url);
+        if (malformedHttpProtocol.test(normalizedURL)) {
+          throw new AxiosError(
+            `Invalid URL ${JSON.stringify(redactSensitiveURLParts(normalizedURL))}: missing "//" after protocol`,
+            AxiosError.ERR_INVALID_URL,
+            config
+          );
+        }
+      }
+    }
+    function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
+      assertValidHttpProtocolURL(requestedURL, config);
+      let isRelativeUrl = !isAbsoluteURL(requestedURL);
+      if (baseURL && (isRelativeUrl || allowAbsoluteUrls === false)) {
+        assertValidHttpProtocolURL(baseURL, config);
+        return combineURLs(baseURL, requestedURL);
+      }
+      return requestedURL;
+    }
+    function assertParamsAcyclic(params) {
+      const pending = [{ value: params }];
+      const active = /* @__PURE__ */ new WeakSet();
+      const visited = /* @__PURE__ */ new WeakSet();
+      while (pending.length) {
+        const { value, done } = pending.pop();
+        if (!utils$1.isPlainObject(value) && !utils$1.isArray(value)) continue;
+        if (done) {
+          active.delete(value);
+          continue;
+        }
+        if (active.has(value)) {
+          throw new AxiosError(
+            "Circular reference detected in params",
+            AxiosError.ERR_BAD_OPTION_VALUE
+          );
+        }
+        if (visited.has(value)) continue;
+        visited.add(value);
+        active.add(value);
+        pending.push({ value, done: true });
+        const keys = Object.keys(value);
+        if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
+          Object.getOwnPropertySymbols(value).forEach((key) => {
+            const descriptor = Object.getOwnPropertyDescriptor(value, key);
+            if (descriptor && descriptor.enumerable) keys.push(key);
+          });
+        }
+        keys.forEach((key) => {
+          if (key === "__proto__" || key === "constructor" || key === "prototype") {
+            const descriptor = Object.getOwnPropertyDescriptor(value, key);
+            if (descriptor && utils$1.hasOwnProp(descriptor, "value")) {
+              pending.push({ value: descriptor.value });
+            }
+          } else {
+            pending.push({ value: value[key] });
+          }
+        });
+      }
+    }
+    var headersToObject = (thing) => thing instanceof AxiosHeaders ? { ...thing } : thing;
+    var ownEnumerableKeys = (thing) => {
+      if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
+        return Object.keys(thing).concat(
+          Object.getOwnPropertySymbols(thing).filter((symbol) => {
+            const descriptor = Object.getOwnPropertyDescriptor(thing, symbol);
+            return descriptor && descriptor.enumerable;
+          })
+        );
+      }
+      return Object.keys(thing);
+    };
+    function mergeParams(a2, b) {
+      const pending = [];
+      const copies = /* @__PURE__ */ new WeakMap();
+      const empty = {};
+      function copy(target, source) {
+        if (!utils$1.isPlainObject(source)) {
+          return utils$1.isArray(source) ? source.slice() : source;
+        }
+        const base = utils$1.isPlainObject(target) ? target : empty;
+        let bases = copies.get(source);
+        if (!bases) {
+          bases = /* @__PURE__ */ new WeakMap();
+          copies.set(source, bases);
+        }
+        if (bases.has(base)) return bases.get(base);
+        const result2 = {};
+        bases.set(base, result2);
+        pending.push({ base, source, result: result2 });
+        return result2;
+      }
+      const result = utils$1.isUndefined(b) ? copy(void 0, a2) : copy(a2, b);
+      while (pending.length) {
+        const { base, source, result: target } = pending.pop();
+        const baseKeys = new Set(ownEnumerableKeys(base));
+        const sourceKeys = new Set(ownEnumerableKeys(source));
+        const keys = /* @__PURE__ */ new Set([...baseKeys, ...sourceKeys]);
+        keys.forEach((key) => {
+          if (key === "__proto__" || key === "constructor" || key === "prototype") return;
+          const hasSource = sourceKeys.has(key);
+          const value = hasSource ? source[key] : void 0;
+          const previous = (!hasSource || utils$1.isPlainObject(value)) && baseKeys.has(key) ? base[key] : void 0;
+          target[key] = hasSource ? copy(previous, value) : copy(void 0, previous);
+        });
+      }
+      assertParamsAcyclic(result);
+      return result;
+    }
+    function getMergedValue(target, source, prop, caseless) {
+      if (utils$1.isPlainObject(target) && utils$1.isPlainObject(source)) {
+        return utils$1.merge.call({ caseless }, target, source);
+      } else if (utils$1.isPlainObject(source)) {
+        return utils$1.merge({}, source);
+      } else if (utils$1.isArray(source)) {
+        return source.slice();
+      }
+      return source;
+    }
+    function mergeDeepProperties(a2, b, prop, caseless) {
+      if (!utils$1.isUndefined(b)) {
+        return getMergedValue(a2, b, prop, caseless);
+      } else if (!utils$1.isUndefined(a2)) {
+        return getMergedValue(void 0, a2, prop, caseless);
+      }
+    }
+    function valueFromConfig2(a2, b) {
+      if (!utils$1.isUndefined(b)) {
+        return getMergedValue(void 0, b);
+      }
+    }
+    function defaultToConfig2(a2, b) {
+      if (!utils$1.isUndefined(b)) {
+        return getMergedValue(void 0, b);
+      } else if (!utils$1.isUndefined(a2)) {
+        return getMergedValue(void 0, a2);
+      }
+    }
+    function getMergedTransitionalOption(config1, config2, prop) {
+      const transitional2 = utils$1.hasOwnProp(config2, "transitional") ? config2.transitional : void 0;
+      if (!utils$1.isUndefined(transitional2)) {
+        if (utils$1.isPlainObject(transitional2)) {
+          if (utils$1.hasOwnProp(transitional2, prop)) {
+            return transitional2[prop];
+          }
+        } else {
+          return void 0;
+        }
+      }
+      const transitional1 = utils$1.hasOwnProp(config1, "transitional") ? config1.transitional : void 0;
+      if (utils$1.isPlainObject(transitional1) && utils$1.hasOwnProp(transitional1, prop)) {
+        return transitional1[prop];
+      }
+      return void 0;
+    }
+    function mergeDirectKeys(a2, b, prop, config1, config2) {
+      if (utils$1.hasOwnProp(config2, prop)) {
+        return getMergedValue(a2, b);
+      } else if (utils$1.hasOwnProp(config1, prop)) {
+        return getMergedValue(void 0, a2);
+      }
+    }
+    function mergeHeaders(a2, b, prop) {
+      return mergeDeepProperties(headersToObject(a2), headersToObject(b), prop, true);
+    }
+    var hasOwnPropertyDescriptor = Object.freeze({
+      __proto__: null,
+      value: Object.prototype.hasOwnProperty,
+      enumerable: false,
+      writable: true,
+      configurable: true
+    });
+    var mergeMap = {
+      url: valueFromConfig2,
+      method: valueFromConfig2,
+      data: valueFromConfig2,
+      baseURL: defaultToConfig2,
+      transformRequest: defaultToConfig2,
+      transformResponse: defaultToConfig2,
+      params: mergeParams,
+      paramsSerializer: defaultToConfig2,
+      timeout: defaultToConfig2,
+      timeoutErrorMessage: defaultToConfig2,
+      withCredentials: defaultToConfig2,
+      withXSRFToken: defaultToConfig2,
+      adapter: defaultToConfig2,
+      responseType: defaultToConfig2,
+      xsrfCookieName: defaultToConfig2,
+      xsrfHeaderName: defaultToConfig2,
+      onUploadProgress: defaultToConfig2,
+      onDownloadProgress: defaultToConfig2,
+      decompress: defaultToConfig2,
+      maxContentLength: defaultToConfig2,
+      maxBodyLength: defaultToConfig2,
+      beforeRedirect: defaultToConfig2,
+      transport: defaultToConfig2,
+      httpAgent: defaultToConfig2,
+      httpsAgent: defaultToConfig2,
+      cancelToken: defaultToConfig2,
+      socketPath: defaultToConfig2,
+      allowedSocketPaths: defaultToConfig2,
+      responseEncoding: defaultToConfig2,
+      validateStatus: mergeDirectKeys,
+      headers: mergeHeaders
+    };
+    function mergeConfig(config1, config2) {
+      config1 = config1 || {};
+      config2 = config2 || {};
+      const config = /* @__PURE__ */ Object.create(null);
+      Object.defineProperty(config, "hasOwnProperty", hasOwnPropertyDescriptor);
+      const keys = ownEnumerableKeys({ ...config1, ...config2 });
+      for (let i2 = 0, len = keys.length; i2 < len; i2++) {
+        const prop = keys[i2];
+        if (prop === "__proto__" || prop === "constructor" || prop === "prototype") continue;
+        const merge2 = utils$1.hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
+        const a2 = utils$1.hasOwnProp(config1, prop) ? config1[prop] : void 0;
+        const b = utils$1.hasOwnProp(config2, prop) ? config2[prop] : void 0;
+        const configValue = merge2 === mergeDirectKeys ? merge2(a2, b, prop, config1, config2) : merge2(a2, b, prop);
+        utils$1.isUndefined(configValue) && merge2 !== mergeDirectKeys || (config[prop] = configValue);
+      }
+      if (utils$1.hasOwnProp(config2, "validateStatus") && utils$1.isUndefined(config2.validateStatus) && getMergedTransitionalOption(config1, config2, "validateStatusUndefinedResolves") === false) {
+        if (utils$1.hasOwnProp(config1, "validateStatus")) {
+          config.validateStatus = getMergedValue(void 0, config1.validateStatus);
+        } else {
+          delete config.validateStatus;
+        }
+      }
+      return config;
+    }
+    var FORM_DATA_CONTENT_HEADERS = ["content-type", "content-length"];
+    function setFormDataHeaders(headers, formHeaders, policy) {
+      if (policy !== "content-only") {
+        headers.set(formHeaders);
+        return;
+      }
+      Object.entries(formHeaders || {}).forEach(([key, val]) => {
+        if (FORM_DATA_CONTENT_HEADERS.includes(key.toLowerCase())) {
+          headers.set(key, val);
+        }
+      });
+    }
+    var encodeUTF8$1 = (str) => encodeURIComponent(str).replace(
+      /%([0-9A-F]{2})/gi,
+      (_, hex) => String.fromCharCode(parseInt(hex, 16))
+    );
+    var readCookie = (name) => cookies.read(name);
+    function resolveConfig(config, readXsrfCookie = readCookie) {
+      const newConfig = mergeConfig({}, config);
+      const own2 = (key) => utils$1.hasOwnProp(newConfig, key) ? newConfig[key] : void 0;
+      const data = own2("data");
+      let withXSRFToken = own2("withXSRFToken");
+      const xsrfHeaderName = own2("xsrfHeaderName");
+      const xsrfCookieName = own2("xsrfCookieName");
+      let headers = own2("headers");
+      const auth = own2("auth");
+      const baseURL = own2("baseURL");
+      const allowAbsoluteUrls = own2("allowAbsoluteUrls");
+      const url = own2("url");
+      newConfig.headers = headers = AxiosHeaders.from(headers);
+      newConfig.url = buildURL(
+        buildFullPath(baseURL, url, allowAbsoluteUrls, newConfig),
+        own2("params"),
+        own2("paramsSerializer")
+      );
+      if (auth) {
+        const username = utils$1.getSafeProp(auth, "username") || "";
+        const password = utils$1.getSafeProp(auth, "password") || "";
+        const transitional = own2("transitional");
+        const encodeUsername = transitional && utils$1.hasOwnProp(transitional, "encodeBasicAuthUsername") && transitional.encodeBasicAuthUsername === true;
+        try {
+          headers.set(
+            "Authorization",
+            // Preserve legacy username bytes unless the caller opts in to UTF-8.
+            "Basic " + btoa(
+              (encodeUsername ? encodeUTF8$1(username) : username) + ":" + (password ? encodeUTF8$1(password) : "")
+            )
+          );
+        } catch (e2) {
+          throw AxiosError.from(e2, AxiosError.ERR_BAD_OPTION_VALUE, config);
+        }
+      }
+      if (utils$1.isFormData(data)) {
+        const getHeaders = utils$1.getSafeProp(data, "getHeaders");
+        if (platform2.hasStandardBrowserEnv || platform2.hasStandardBrowserWebWorkerEnv || utils$1.isReactNative(data)) {
+          headers.setContentType(void 0);
+        } else if (utils$1.isFunction(getHeaders)) {
+          setFormDataHeaders(headers, getHeaders.call(data), own2("formDataHeaderPolicy"));
+        }
+      }
+      if (platform2.hasStandardBrowserEnv) {
+        if (utils$1.isFunction(withXSRFToken)) {
+          withXSRFToken = withXSRFToken(newConfig);
+        }
+        const shouldSendXSRF = withXSRFToken === true || withXSRFToken == null && isURLSameOrigin(newConfig.url);
+        if (shouldSendXSRF) {
+          const xsrfValue = xsrfHeaderName && xsrfCookieName && readXsrfCookie(xsrfCookieName);
+          if (xsrfValue) {
+            headers.set(xsrfHeaderName, xsrfValue);
+          }
+        }
+      }
+      return newConfig;
+    }
+    var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
+    var xhrAdapter = isXHRAdapterSupported && function(config) {
+      return new Promise(function dispatchXhrRequest(resolve, reject) {
+        let useAsyncXsrf;
+        try {
+          const store = platform2.hasStandardBrowserEnv && typeof window !== "undefined" && window.cookieStore;
+          useAsyncXsrf = store && utils$1.isFunction(store.get);
+        } catch (e2) {
+        }
+        let xsrfCookieName;
+        const _config = resolveConfig(
+          config,
+          useAsyncXsrf ? (name) => {
+            xsrfCookieName = name;
+            return null;
+          } : void 0
+        );
+        let requestData = _config.data;
+        const requestHeaders = AxiosHeaders.from(_config.headers).normalize();
+        let { responseType, onUploadProgress, onDownloadProgress } = _config;
+        let onCanceled;
+        let timeoutId;
+        let uploadThrottled, downloadThrottled;
+        let flushUpload, flushDownload, flushDownloadWithEvent;
+        function done() {
+          clearTimeout(timeoutId);
+          try {
+            flushUpload && flushUpload();
+          } catch (err) {
+            setTimeout(() => {
+              throw err;
+            });
+          }
+          try {
+            flushDownload && flushDownload();
+          } catch (err) {
+            setTimeout(() => {
+              throw err;
+            });
+          }
+          if (request) {
+            downloadThrottled && request.removeEventListener("progress", downloadThrottled);
+            if (request.upload) {
+              uploadThrottled && request.upload.removeEventListener("progress", uploadThrottled);
+              flushUpload && request.upload.removeEventListener("loadend", flushUpload);
+            }
+          }
+          _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
+          _config.signal && _config.signal.removeEventListener("abort", onCanceled);
+        }
+        let request = new XMLHttpRequest();
+        request.open(_config.method.toUpperCase(), _config.url, true);
+        request.timeout = _config.timeout;
+        function onloadend(event) {
+          if (!request) {
+            return;
+          }
+          if (request.status === 0 && (parseProtocol(normalizeURLForProtocolCheck(_config.url)) || parseProtocol(platform2.origin)) !== "file" && !(request.responseURL && request.responseURL.startsWith("file:"))) {
+            reject(new AxiosError("Request aborted", AxiosError.ECONNABORTED, config, request));
+            done();
+            request = null;
+            return;
+          }
+          try {
+            if (event) {
+              flushDownloadWithEvent && flushDownloadWithEvent(event);
+            } else {
+              flushDownload && flushDownload();
+            }
+          } catch (err) {
+            setTimeout(() => {
+              throw err;
+            });
+          }
+          if (!request) {
+            return;
+          }
+          const responseHeaders = AxiosHeaders.from(
+            "getAllResponseHeaders" in request && request.getAllResponseHeaders()
+          );
+          const responseData = !responseType || responseType === "text" || responseType === "json" ? request.responseText : request.response;
+          const response = {
+            data: responseData,
+            status: request.status,
+            statusText: request.statusText,
+            headers: responseHeaders,
+            config,
+            request
+          };
+          settle(
+            function _resolve(value) {
+              resolve(value);
+              done();
+            },
+            function _reject(err) {
+              reject(err);
+              done();
+            },
+            response
+          );
+          request = null;
+        }
+        if ("onloadend" in request) {
+          request.onloadend = onloadend;
+        } else {
+          request.onreadystatechange = function handleLoad() {
+            if (!request || request.readyState !== 4) {
+              return;
+            }
+            if (request.status === 0 && !(request.responseURL && request.responseURL.startsWith("file:"))) {
+              return;
+            }
+            setTimeout(onloadend);
+          };
+        }
+        request.onabort = function handleAbort() {
+          if (!request) {
+            return;
+          }
+          reject(new AxiosError("Request aborted", AxiosError.ECONNABORTED, config, request));
+          done();
+          request = null;
+        };
+        request.onerror = function handleError2(event) {
+          const msg = event && event.message ? event.message : "Network Error";
+          const err = new AxiosError(msg, AxiosError.ERR_NETWORK, config, request);
+          err.event = event || null;
+          reject(err);
+          done();
+          request = null;
+        };
+        request.ontimeout = function handleTimeout() {
+          if (!request) return;
+          let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
+          const transitional = _config.transitional || transitionalDefaults;
+          if (_config.timeoutErrorMessage) {
+            timeoutErrorMessage = _config.timeoutErrorMessage;
+          }
+          reject(
+            new AxiosError(
+              timeoutErrorMessage,
+              transitional.clarifyTimeoutError ? AxiosError.ETIMEDOUT : AxiosError.ECONNABORTED,
+              config,
+              request
+            )
+          );
+          done();
+          request = null;
+        };
+        requestData === void 0 && requestHeaders.setContentType(null);
+        if (!utils$1.isUndefined(_config.withCredentials)) {
+          request.withCredentials = !!_config.withCredentials;
+        }
+        if (responseType && responseType !== "json") {
+          request.responseType = _config.responseType;
+        }
+        if (onDownloadProgress) {
+          [downloadThrottled, flushDownload, flushDownloadWithEvent] = progressEventReducer(
+            onDownloadProgress,
+            true
+          );
+          request.addEventListener("progress", downloadThrottled);
+        }
+        if (onUploadProgress && request.upload) {
+          [uploadThrottled, flushUpload] = progressEventReducer(onUploadProgress);
+          request.upload.addEventListener("progress", uploadThrottled);
+          request.upload.addEventListener("loadend", flushUpload);
+        }
+        if (_config.cancelToken || _config.signal) {
+          onCanceled = (cancel) => {
+            if (!request) {
+              return;
+            }
+            reject(!cancel || cancel.type ? new CanceledError(null, config, request) : cancel);
+            const xhr = request;
+            done();
+            request = null;
+            xhr.abort();
+          };
+          _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
+          if (!request) return;
+          if (_config.signal) {
+            _config.signal.aborted ? onCanceled() : _config.signal.addEventListener("abort", onCanceled);
+          }
+        }
+        if (!request) return;
+        const protocol = parseProtocol(_config.url);
+        if (protocol && !platform2.protocols.includes(protocol)) {
+          reject(
+            new AxiosError(
+              "Unsupported protocol " + protocol + ":",
+              AxiosError.ERR_BAD_REQUEST,
+              config
+            )
+          );
+          done();
+          return;
+        }
+        const sendRequest = () => {
+          if (!request) return;
+          if ("setRequestHeader" in request) {
+            utils$1.forEach(
+              toByteStringHeaderObject(requestHeaders),
+              function setRequestHeader(val, key) {
+                request.setRequestHeader(key, val);
+              }
+            );
+          }
+          request.send(requestData || null);
+        };
+        if (xsrfCookieName) {
+          const now = typeof performance !== "undefined" && utils$1.isFunction(performance.now) ? () => performance.now() : Date.now;
+          const deadline = request.timeout > 0 ? now() + Number(request.timeout) : void 0;
+          const abortOnTimeout = () => {
+            if (!request) return;
+            const xhr = request;
+            xhr.ontimeout();
+            xhr.abort();
+          };
+          if (deadline !== void 0) {
+            const scheduleTimeout = () => {
+              const remaining = deadline - now();
+              if (remaining > 0) {
+                timeoutId = setTimeout(scheduleTimeout, Math.min(remaining, 2147483647));
+              } else {
+                abortOnTimeout();
+              }
+            };
+            scheduleTimeout();
+          }
+          cookies.readAsync(xsrfCookieName).then((value) => {
+            if (!request) return;
+            if (deadline !== void 0 && now() >= deadline) {
+              abortOnTimeout();
+              return;
+            }
+            if (value) {
+              const headerName = utils$1.hasOwnProp(_config, "xsrfHeaderName") && _config.xsrfHeaderName;
+              requestHeaders.set(headerName, value);
+            }
+            sendRequest();
+          }).catch((error) => {
+            if (!request) return;
+            reject(AxiosError.from(error, null, config, request));
+            done();
+            request = null;
+          });
+        } else {
+          sendRequest();
+        }
+      });
+    };
+    var composeSignals = (signals, timeout2) => {
+      signals = signals ? signals.filter(Boolean) : [];
+      if (!timeout2 && !signals.length) {
+        return;
+      }
+      const controller = new AbortController();
+      let aborted = false;
+      const onabort = function(reason) {
+        if (!aborted) {
+          aborted = true;
+          unsubscribe();
+          const err = reason instanceof Error ? reason : this.reason;
+          controller.abort(
+            err instanceof AxiosError ? err : new CanceledError(err instanceof Error ? err.message : err)
+          );
+        }
+      };
+      let timer = timeout2 && setTimeout(() => {
+        timer = null;
+        onabort(new AxiosError(`timeout of ${timeout2}ms exceeded`, AxiosError.ETIMEDOUT));
+      }, timeout2);
+      const unsubscribe = () => {
+        if (!signals) {
+          return;
+        }
+        timer && clearTimeout(timer);
+        timer = null;
+        signals.forEach((signal2) => {
+          const unsubscribeSignal = utils$1.getSafeProp(signal2, "unsubscribe");
+          utils$1.isFunction(unsubscribeSignal) ? unsubscribeSignal.call(signal2, onabort) : signal2.removeEventListener("abort", onabort);
+        });
+        signals = null;
+      };
+      signals.forEach((signal2) => {
+        if (aborted) {
+          return;
+        }
+        if (signal2.aborted) {
+          onabort.call(signal2);
+          return;
+        }
+        signal2.addEventListener("abort", onabort, { once: true });
+      });
+      const { signal } = controller;
+      signal.unsubscribe = () => utils$1.asap(unsubscribe);
+      return signal;
+    };
+    var streamChunk = function* (chunk, chunkSize) {
+      let len = chunk.byteLength;
+      if (len < chunkSize) {
+        yield chunk;
+        return;
+      }
+      let pos = 0;
+      let end;
+      while (pos < len) {
+        end = pos + chunkSize;
+        yield chunk.slice(pos, end);
+        pos = end;
+      }
+    };
+    var readBytes = async function* (iterable, chunkSize) {
+      for await (const chunk of readStream(iterable)) {
+        yield* streamChunk(chunk, chunkSize);
+      }
+    };
+    var readStream = async function* (stream) {
+      if (stream[Symbol.asyncIterator]) {
+        yield* stream;
+        return;
+      }
+      const reader = stream.getReader();
+      try {
+        for (; ; ) {
+          const { done, value } = await reader.read();
+          if (done) {
+            break;
+          }
+          yield value;
+        }
+      } finally {
+        await reader.cancel();
+      }
+    };
+    var trackStream = (stream, chunkSize, onProgress, onFinish) => {
+      const iterator2 = readBytes(stream, chunkSize);
+      let bytes = 0;
+      let done;
+      let _onFinish = (e2) => {
+        if (!done) {
+          done = true;
+          onFinish && onFinish(e2);
+        }
+      };
+      return new ReadableStream(
+        {
+          async pull(controller) {
+            try {
+              const { done: done2, value } = await iterator2.next();
+              if (done2) {
+                _onFinish();
+                controller.close();
+                return;
+              }
+              let len = value.byteLength;
+              if (onProgress) {
+                let loadedBytes = bytes += len;
+                onProgress(loadedBytes);
+              }
+              controller.enqueue(new Uint8Array(value));
+            } catch (err) {
+              _onFinish(err);
+              throw err;
+            }
+          },
+          cancel(reason) {
+            _onFinish(reason);
+            return iterator2.return();
+          }
+        },
+        {
+          highWaterMark: 2
+        }
+      );
+    };
+    var CRLF = "\r\n";
+    var normalizeLines = (value) => String(value).replace(/\r\n|\r|\n/g, CRLF);
+    var escapeName = (value) => String(value).replace(
+      /[\r\n"]/g,
+      (char) => char === "\r" ? "%0D" : char === "\n" ? "%0A" : "%22"
+    );
+    var stringBytes = (value, normalize) => {
+      let length = 0;
+      for (let i2 = 0; i2 < value.length; i2++) {
+        const code = value.charCodeAt(i2);
+        if (normalize && (code === 13 || code === 10)) {
+          if (code === 13 && value.charCodeAt(i2 + 1) === 10) i2++;
+          length += 2;
+        } else if (code < 128) {
+          length++;
+        } else if (code < 2048) {
+          length += 2;
+        } else if (code >= 55296 && code <= 56319 && value.charCodeAt(i2 + 1) >= 56320 && value.charCodeAt(i2 + 1) <= 57343) {
+          length += 4;
+          i2++;
+        } else {
+          length += 3;
+        }
+      }
+      return length;
+    };
+    var FormDataError = class extends TypeError {
+      constructor(message, reason) {
+        super(message);
+        this.name = "FormDataError";
+        this.reason = reason;
+      }
+    };
+    function formDataToBlob(form, Blob2, limit, limitError, boundary) {
+      if (!utils$1.isFunction(Blob2)) {
+        throw new FormDataError("Blob is not supported", "blob");
+      }
+      if (!utils$1.isString(boundary) || !/^[A-Za-z0-9'()+_,./:=? -]{1,70}$/.test(boundary) || / $/.test(boundary)) {
+        throw new FormDataError("Invalid multipart boundary", "boundary");
+      }
+      const footer = "--" + boundary + "--" + CRLF;
+      let length = footer.length;
+      const parts = [];
+      const checkLength = (extra) => {
+        if (length + extra > limit) throw limitError();
+      };
+      checkLength(0);
+      for (const [name, value] of form) {
+        const isString2 = utils$1.isString(value);
+        const valueLength = isString2 ? stringBytes(value, true) : value.size;
+        if (!Number.isFinite(valueLength) || valueLength < 0) {
+          throw new FormDataError("Unsupported FormData part size", "part");
+        }
+        checkLength(
+          valueLength + stringBytes(name, true) + (!isString2 && value.name ? stringBytes(value.name, false) : 0) + (!isString2 && value.type ? stringBytes(value.type, false) : 0)
+        );
+        let header = "--" + boundary + CRLF + 'Content-Disposition: form-data; name="' + escapeName(normalizeLines(name)) + '"';
+        if (!isString2) {
+          header += '; filename="' + escapeName(utils$1.isString(value.name) ? value.name : "blob") + '"' + CRLF + "Content-Type: " + String(value.type || "application/octet-stream").replace(/[\r\n]/g, "");
+        }
+        header += CRLF + CRLF;
+        const partLength = stringBytes(header, false) + valueLength + CRLF.length;
+        checkLength(partLength);
+        length += partLength;
+        parts.push({ header, value, isString: isString2 });
+      }
+      const blobParts = [];
+      for (const part of parts) {
+        blobParts.push(part.header, part.isString ? normalizeLines(part.value) : part.value, CRLF);
+      }
+      blobParts.push(footer);
+      return new Blob2(blobParts, { type: "multipart/form-data; boundary=" + boundary });
+    }
+    function createMultipartBody(form, Blob2, limit, limitError, boundary) {
+      if (!utils$1.isFunction(Blob2)) {
+        throw new AxiosError("Blob is not supported", AxiosError.ERR_NOT_SUPPORT);
+      }
+      if (boundary === void 0) {
+        if (utils$1.isFunction(platform2.generateString)) {
+          boundary = "axios-" + platform2.generateString(36, "0123456789abcdef");
+        } else {
+          const crypto2 = utils$1.global.crypto;
+          if (!crypto2 || !utils$1.isFunction(crypto2.getRandomValues)) {
+            throw new AxiosError("Random byte generation is not supported", AxiosError.ERR_NOT_SUPPORT);
+          }
+          const random = new Uint8Array(18);
+          crypto2.getRandomValues(random);
+          boundary = "axios-" + Array.from(random, (value) => ("0" + value.toString(16)).slice(-2)).join("");
+        }
+      }
+      try {
+        return formDataToBlob(form, Blob2, limit, limitError, boundary);
+      } catch (error) {
+        if (error instanceof FormDataError) {
+          const code = error.reason === "boundary" ? AxiosError.ERR_BAD_OPTION_VALUE : AxiosError.ERR_BAD_REQUEST;
+          throw new AxiosError(error.message, code);
+        }
+        throw error;
+      }
+    }
+    var isHexDigit = (charCode) => charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102;
+    var isPercentEncodedByte = (str, i2, len) => i2 + 2 < len && isHexDigit(str.charCodeAt(i2 + 1)) && isHexDigit(str.charCodeAt(i2 + 2));
+    var hexValue = (charCode) => charCode <= 57 ? charCode - 48 : (charCode & 223) - 55;
+    var isBase64Char = (charCode) => charCode >= 65 && charCode <= 90 || // A-Z
+    charCode >= 97 && charCode <= 122 || // a-z
+    charCode >= 48 && charCode <= 57 || // 0-9
+    charCode === 43 || // +
+    charCode === 47 || // /
+    charCode === 45 || // - (base64url)
+    charCode === 95;
+    var isBase64Whitespace = (charCode) => charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32;
+    var base64Bytes = (significant) => {
+      const groups = Math.floor(significant / 4);
+      const remainder = significant % 4;
+      return groups * 3 + (remainder === 2 ? 1 : remainder === 3 ? 2 : 0);
+    };
+    var estimateBase64BufferAllocation = (body) => {
+      const len = body.length;
+      let padding = 0;
+      if (len > 0 && body.charCodeAt(len - 1) === 61) {
+        padding++;
+        if (len > 1 && body.charCodeAt(len - 2) === 61) {
+          padding++;
+        }
+      }
+      return Math.floor((len - padding) * 3 / 4);
+    };
+    var estimatePercentDecodedBase64Bytes = (body) => {
+      const len = body.length;
+      let significant = 0;
+      let padding = 0;
+      let invalid = false;
+      for (let i2 = 0; i2 < len; i2++) {
+        let code = body.charCodeAt(i2);
+        if (code === 37 && isPercentEncodedByte(body, i2, len)) {
+          code = hexValue(body.charCodeAt(i2 + 1)) * 16 + hexValue(body.charCodeAt(i2 + 2));
+          i2 += 2;
+        }
+        if (isBase64Whitespace(code)) {
+          continue;
+        }
+        if (code === 61) {
+          padding++;
+          continue;
+        }
+        if (!isBase64Char(code) || padding > 0) {
+          invalid = true;
+          continue;
+        }
+        significant++;
+      }
+      if (invalid || padding > 2 || padding > 0 && (significant + padding) % 4 !== 0 || significant % 4 === 1) {
+        return estimateBase64BufferAllocation(body);
+      }
+      return base64Bytes(significant);
+    };
+    var estimateDataURLBytes = (url, estimateBase64, base64Pattern) => {
+      if (!url || typeof url !== "string") return 0;
+      if (!/^data:/i.test(url)) return 0;
+      const comma = url.indexOf(",");
+      if (comma < 0) return 0;
+      const meta = url.slice(5, comma);
+      const body = url.slice(comma + 1);
+      const isBase64 = base64Pattern.test(meta);
+      if (isBase64) {
+        return estimateBase64(body);
+      }
+      let bytes = 0;
+      for (let i2 = 0, len = body.length; i2 < len; i2++) {
+        const c2 = body.charCodeAt(i2);
+        if (c2 === 37 && isPercentEncodedByte(body, i2, len)) {
+          bytes += 1;
+          i2 += 2;
+        } else if (c2 < 128) {
+          bytes += 1;
+        } else if (c2 < 2048) {
+          bytes += 2;
+        } else if (c2 >= 55296 && c2 <= 56319 && i2 + 1 < len) {
+          const next = body.charCodeAt(i2 + 1);
+          if (next >= 56320 && next <= 57343) {
+            bytes += 4;
+            i2++;
+          } else {
+            bytes += 3;
+          }
+        } else {
+          bytes += 3;
+        }
+      }
+      return bytes;
+    };
+    function estimateDataURLDecodedBytes(url) {
+      const fragmentIndex = typeof url === "string" ? url.indexOf("#") : -1;
+      return estimateDataURLBytes(
+        fragmentIndex === -1 ? url : url.slice(0, fragmentIndex),
+        estimatePercentDecodedBase64Bytes,
+        /; *base64[\t\n\f\r ]*$/i
+      );
+    }
+    var VERSION = "1.21.1";
+    var DEFAULT_CHUNK_SIZE = 64 * 1024;
+    var DEFAULT_REQUEST_OPTIONS = {
+      cache: "default",
+      redirect: "follow",
+      referrer: "about:client",
+      referrerPolicy: "",
+      mode: "cors",
+      integrity: "",
+      keepalive: false,
+      priority: "auto",
+      window: null
+    };
+    var { isFunction } = utils$1;
+    var encodeUTF8 = (str) => encodeURIComponent(str).replace(
+      /%([0-9A-F]{2})/gi,
+      (_, hex) => String.fromCharCode(parseInt(hex, 16))
+    );
+    var decodeURIComponentSafe = (value) => {
+      if (!utils$1.isString(value)) {
+        return value;
+      }
+      try {
+        return decodeURIComponent(value);
+      } catch (error) {
+        return value;
+      }
+    };
+    var test = (fn, ...args) => {
+      try {
+        return !!fn(...args);
+      } catch (e2) {
+        return false;
+      }
+    };
+    var maybeWithAuthCredentials = (url) => {
+      const protocolIndex = url.indexOf("://");
+      let urlToCheck = url;
+      if (protocolIndex !== -1) {
+        urlToCheck = urlToCheck.slice(protocolIndex + 3);
+      }
+      return urlToCheck.includes("@") || urlToCheck.includes(":");
+    };
+    var factory = (env) => {
+      const globalObject = utils$1.global !== void 0 && utils$1.global !== null ? utils$1.global : globalThis;
+      const { ReadableStream: ReadableStream2, TextEncoder: TextEncoder2 } = globalObject;
+      env = utils$1.merge.call(
+        {
+          skipUndefined: true
+        },
+        {
+          Request: globalObject.Request,
+          Response: globalObject.Response,
+          Blob: globalObject.Blob
+        },
+        env
+      );
+      const envFetch = utils$1.hasOwnProp(env, "fetch") ? env.fetch : void 0;
+      const { Request, Response, Blob: Blob2 } = env;
+      const isFetchSupported = envFetch ? isFunction(envFetch) : typeof fetch === "function";
+      const isRequestSupported = isFunction(Request);
+      const isResponseSupported = isFunction(Response);
+      if (!isFetchSupported) {
+        return false;
+      }
+      const isReadableStreamSupported = isFetchSupported && isFunction(ReadableStream2);
+      const encodeText = isFetchSupported && (typeof TextEncoder2 === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder2()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
+      const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(() => {
+        let duplexAccessed = false;
+        const request = new Request(platform2.origin, {
+          body: new ReadableStream2(),
+          method: "POST",
+          get duplex() {
+            duplexAccessed = true;
+            return "half";
+          }
+        });
+        const hasContentType = request.headers.has("Content-Type");
+        if (request.body != null) {
+          request.body.cancel();
+        }
+        return duplexAccessed && !hasContentType;
+      });
+      const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(() => utils$1.isReadableStream(new Response("").body));
+      const requestDefaults = Object.assign(/* @__PURE__ */ Object.create(null), DEFAULT_REQUEST_OPTIONS);
+      if (isRequestSupported && !test(() => new Request(platform2.origin, requestDefaults))) {
+        delete requestDefaults.cache;
+        if (!test(() => new Request(platform2.origin, requestDefaults))) {
+          requestDefaults.cache = DEFAULT_REQUEST_OPTIONS.cache;
+        }
+      }
+      const resolvers = {
+        stream: supportsResponseStream && ((res) => res.body)
+      };
+      isFetchSupported && (() => {
+        ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((type) => {
+          !resolvers[type] && (resolvers[type] = (res, config) => {
+            let method = res && res[type];
+            if (method) {
+              return method.call(res);
+            }
+            throw new AxiosError(
+              `Response type '${type}' is not supported`,
+              AxiosError.ERR_NOT_SUPPORT,
+              config
+            );
+          });
+        });
+      })();
+      const getBodyLength = async (body) => {
+        if (body == null) {
+          return 0;
+        }
+        if (utils$1.isBlob(body)) {
+          return body.size;
+        }
+        if (utils$1.isArrayBufferView(body) || utils$1.isArrayBuffer(body)) {
+          return body.byteLength;
+        }
+        if (utils$1.isURLSearchParams(body)) {
+          body = body + "";
+        }
+        if (utils$1.isString(body)) {
+          return (await encodeText(body)).byteLength;
+        }
+      };
+      const resolveBodyLength = async (headers, body) => {
+        const length = utils$1.toFiniteNumber(headers.getContentLength());
+        return length == null ? getBodyLength(body) : length;
+      };
+      return async (config) => {
+        let {
+          url,
+          method,
+          data,
+          signal,
+          cancelToken,
+          timeout: timeout2,
+          onDownloadProgress,
+          onUploadProgress,
+          responseType,
+          headers,
+          withCredentials = "same-origin",
+          fetchOptions,
+          maxContentLength,
+          maxBodyLength,
+          maxRedirects
+        } = resolveConfig(config);
+        const hasMaxContentLength = utils$1.isNumber(maxContentLength) && maxContentLength > -1;
+        const hasMaxBodyLength = utils$1.isNumber(maxBodyLength) && maxBodyLength > -1;
+        const own2 = (key) => utils$1.hasOwnProp(config, key) ? config[key] : void 0;
+        let _fetch = envFetch || fetch;
+        responseType = responseType ? (responseType + "").toLowerCase() : "text";
+        let composedSignal = composeSignals(
+          [signal, cancelToken && cancelToken.toAbortSignal()],
+          timeout2
+        );
+        let request = null;
+        const unsubscribe = composedSignal && composedSignal.unsubscribe && (() => {
+          composedSignal.unsubscribe();
+        });
+        let requestContentLength;
+        let pendingBodyError = null;
+        let pendingResponseError = null;
+        const maxBodyLengthError = () => new AxiosError(
+          "Request body larger than maxBodyLength limit",
+          AxiosError.ERR_BAD_REQUEST,
+          config,
+          request
+        );
+        try {
+          let auth = void 0;
+          const configAuth = own2("auth");
+          if (configAuth) {
+            const username = utils$1.getSafeProp(configAuth, "username") || "";
+            const password = utils$1.getSafeProp(configAuth, "password") || "";
+            auth = {
+              username,
+              password
+            };
+          }
+          let parsedURL;
+          if (maybeWithAuthCredentials(url)) {
+            parsedURL = new URL(url, platform2.origin);
+            if (!auth && (parsedURL.username || parsedURL.password)) {
+              const urlUsername = decodeURIComponentSafe(parsedURL.username);
+              const urlPassword = decodeURIComponentSafe(parsedURL.password);
+              auth = {
+                username: urlUsername,
+                password: urlPassword
+              };
+            }
+            if (parsedURL.username || parsedURL.password) {
+              parsedURL.username = "";
+              parsedURL.password = "";
+              url = parsedURL.href;
+            }
+          }
+          if (auth) {
+            headers.delete("authorization");
+            headers.set(
+              "Authorization",
+              "Basic " + btoa(encodeUTF8((auth.username || "") + ":" + (auth.password || "")))
+            );
+          }
+          if (hasMaxContentLength && parsedURL && parsedURL.protocol === "data:") {
+            const estimated = estimateDataURLDecodedBytes(parsedURL.href);
+            if (estimated > maxContentLength) {
+              throw new AxiosError(
+                "maxContentLength size of " + maxContentLength + " exceeded",
+                AxiosError.ERR_BAD_RESPONSE,
+                config,
+                request
+              );
+            }
+          }
+          const formContentType = utils$1.isSpecCompliantForm(data) && AxiosHeaders.from(own2("headers")).getContentType();
+          let formBoundary;
+          if (utils$1.isString(formContentType) && /^multipart\/form-data(?:\s*;|$)/i.test(formContentType.trim())) {
+            const parameters = AxiosHeaders.parseParameters(formContentType);
+            if (utils$1.hasOwnProp(parameters, "boundary")) formBoundary = parameters.boundary;
+          }
+          if (utils$1.isSpecCompliantForm(data) && method !== "get" && method !== "head" && (hasMaxBodyLength || onUploadProgress && supportsRequestStream || formBoundary !== void 0)) {
+            data = createMultipartBody(
+              data,
+              Blob2,
+              hasMaxBodyLength ? maxBodyLength : Infinity,
+              maxBodyLengthError,
+              formBoundary
+            );
+            headers.setContentType(formBoundary === void 0 ? data.type : formContentType);
+            requestContentLength = data.size;
+          }
+          if (hasMaxBodyLength && method !== "get" && method !== "head") {
+            const outboundLength = await getBodyLength(data);
+            if (typeof outboundLength === "number" && isFinite(outboundLength)) {
+              requestContentLength = outboundLength;
+              if (outboundLength > maxBodyLength) {
+                throw maxBodyLengthError();
+              }
+            }
+          }
+          const mustEnforceStreamBody = hasMaxBodyLength && (utils$1.isReadableStream(data) || utils$1.isStream(data));
+          const trackRequestStream = (stream, onProgress, flush) => trackStream(
+            stream,
+            DEFAULT_CHUNK_SIZE,
+            (loadedBytes) => {
+              if (hasMaxBodyLength && loadedBytes > maxBodyLength) {
+                throw pendingBodyError = maxBodyLengthError();
+              }
+              onProgress && onProgress(loadedBytes);
+            },
+            flush
+          );
+          if (supportsRequestStream && method !== "get" && method !== "head" && (onUploadProgress || mustEnforceStreamBody)) {
+            requestContentLength = requestContentLength == null ? await resolveBodyLength(headers, data) : requestContentLength;
+            if (requestContentLength !== 0 || mustEnforceStreamBody) {
+              let _request = new Request(url, {
+                method: "POST",
+                body: data,
+                duplex: "half"
+              });
+              let contentTypeHeader;
+              if (utils$1.isFormData(data) && (contentTypeHeader = _request.headers.get("content-type"))) {
+                headers.setContentType(contentTypeHeader);
+              }
+              if (_request.body) {
+                const [onProgress, flush] = onUploadProgress && progressEventDecorator(
+                  requestContentLength,
+                  progressEventReducer(asyncDecorator(onUploadProgress))
+                ) || [];
+                data = trackRequestStream(_request.body, onProgress, flush);
+              }
+            }
+          } else if (mustEnforceStreamBody && !isRequestSupported && isReadableStreamSupported && method !== "get" && method !== "head") {
+            data = trackRequestStream(data);
+          } else if (mustEnforceStreamBody && isRequestSupported && !supportsRequestStream && method !== "get" && method !== "head") {
+            throw new AxiosError(
+              "Stream request bodies are not supported by the current fetch implementation",
+              AxiosError.ERR_NOT_SUPPORT,
+              config,
+              request
+            );
+          }
+          if (!utils$1.isString(withCredentials)) {
+            withCredentials = withCredentials ? "include" : "omit";
+          }
+          const isCredentialsSupported = isRequestSupported && "credentials" in Request.prototype;
+          if (utils$1.isFormData(data)) {
+            const contentType = headers.getContentType();
+            if (contentType && /^multipart\/form-data/i.test(contentType) && !/boundary=/i.test(contentType)) {
+              headers.delete("content-type");
+            }
+          }
+          headers.set("User-Agent", "axios/" + VERSION, false);
+          const safeFetchOptions = fetchOptions == null ? fetchOptions : Object.assign(/* @__PURE__ */ Object.create(null), fetchOptions);
+          if (safeFetchOptions) {
+            delete safeFetchOptions.body;
+            delete safeFetchOptions.headers;
+            delete safeFetchOptions.method;
+            delete safeFetchOptions.signal;
+            delete safeFetchOptions.duplex;
+            delete safeFetchOptions.credentials;
+          }
+          const resolvedOptions = Object.assign(/* @__PURE__ */ Object.create(null), safeFetchOptions, {
+            signal: composedSignal,
+            method: method.toUpperCase(),
+            headers: toByteStringHeaderObject(headers.normalize()),
+            body: data,
+            duplex: "half",
+            credentials: isCredentialsSupported ? withCredentials : void 0
+          });
+          if (isRequestSupported) {
+            utils$1.forEach(requestDefaults, (value, key) => {
+              if (resolvedOptions[key] === void 0) {
+                resolvedOptions[key] = value;
+              }
+            });
+            if (resolvedOptions.signal === void 0) {
+              resolvedOptions.signal = null;
+            }
+            if (resolvedOptions.body === void 0) {
+              resolvedOptions.body = null;
+            }
+          }
+          if (maxRedirects === 0) {
+            resolvedOptions.redirect = "manual";
+            if (safeFetchOptions) {
+              safeFetchOptions.redirect = "manual";
+            }
+          }
+          request = isRequestSupported && new Request(url, resolvedOptions);
+          let response = await (isRequestSupported ? _fetch(request, safeFetchOptions) : _fetch(url, resolvedOptions));
+          const responseHeaders = AxiosHeaders.from(response.headers);
+          if (hasMaxContentLength) {
+            const declaredLength = utils$1.toFiniteNumber(responseHeaders.getContentLength());
+            if (declaredLength != null && declaredLength > maxContentLength) {
+              throw new AxiosError(
+                "maxContentLength size of " + maxContentLength + " exceeded",
+                AxiosError.ERR_BAD_RESPONSE,
+                config,
+                request
+              );
+            }
+          }
+          const isStreamResponse = supportsResponseStream && (responseType === "stream" || responseType === "response");
+          if (supportsResponseStream && response.body && (onDownloadProgress || hasMaxContentLength || isStreamResponse && unsubscribe)) {
+            const options = {};
+            ["status", "statusText", "headers"].forEach((prop) => {
+              options[prop] = response[prop];
+            });
+            const responseContentLength = utils$1.toFiniteNumber(responseHeaders.getContentLength());
+            const [onProgress, flush] = onDownloadProgress && progressEventDecorator(
+              responseContentLength,
+              progressEventReducer(asyncDecorator(onDownloadProgress), true)
+            ) || [];
+            let bytesRead = 0;
+            const onChunkProgress = (loadedBytes) => {
+              if (hasMaxContentLength) {
+                bytesRead = loadedBytes;
+                if (bytesRead > maxContentLength) {
+                  throw pendingResponseError = new AxiosError(
+                    "maxContentLength size of " + maxContentLength + " exceeded",
+                    AxiosError.ERR_BAD_RESPONSE,
+                    config,
+                    request
+                  );
+                }
+              }
+              onProgress && onProgress(loadedBytes);
+            };
+            response = new Response(
+              trackStream(response.body, DEFAULT_CHUNK_SIZE, onChunkProgress, () => {
+                flush && flush();
+                unsubscribe && unsubscribe();
+              }),
+              options
+            );
+          }
+          responseType = responseType || "text";
+          let responseData = await resolvers[utils$1.findKey(resolvers, responseType) || "text"](
+            response,
+            config
+          );
+          if (hasMaxContentLength && !supportsResponseStream && !isStreamResponse) {
+            let materializedSize;
+            if (responseData != null) {
+              if (typeof responseData.byteLength === "number") {
+                materializedSize = responseData.byteLength;
+              } else if (typeof responseData.size === "number") {
+                materializedSize = responseData.size;
+              } else if (typeof responseData === "string") {
+                materializedSize = typeof TextEncoder2 === "function" ? new TextEncoder2().encode(responseData).byteLength : responseData.length;
+              }
+            }
+            if (typeof materializedSize === "number" && materializedSize > maxContentLength) {
+              throw new AxiosError(
+                "maxContentLength size of " + maxContentLength + " exceeded",
+                AxiosError.ERR_BAD_RESPONSE,
+                config,
+                request
+              );
+            }
+          }
+          !isStreamResponse && unsubscribe && unsubscribe();
+          return await new Promise((resolve, reject) => {
+            settle(resolve, reject, {
+              data: responseData,
+              headers: AxiosHeaders.from(response.headers),
+              status: response.status,
+              statusText: response.statusText,
+              config,
+              request
+            });
+          });
+        } catch (err) {
+          unsubscribe && unsubscribe();
+          if (composedSignal && composedSignal.aborted && composedSignal.reason instanceof AxiosError) {
+            const canceledError = composedSignal.reason;
+            canceledError.config = config;
+            request && (canceledError.request = request);
+            if (err !== canceledError) {
+              Object.defineProperty(canceledError, "cause", {
+                __proto__: null,
+                value: err,
+                writable: true,
+                enumerable: false,
+                configurable: true
+              });
+            }
+            throw canceledError;
+          }
+          if (pendingBodyError) {
+            request && !pendingBodyError.request && (pendingBodyError.request = request);
+            throw pendingBodyError;
+          }
+          if (pendingResponseError) {
+            throw pendingResponseError;
+          }
+          if (err instanceof AxiosError) {
+            request && !err.request && (err.request = request);
+            throw err;
+          }
+          if (err && err.name === "TypeError" && /Load failed|fetch/i.test(err.message)) {
+            const networkError = new AxiosError(
+              "Network Error",
+              AxiosError.ERR_NETWORK,
+              config,
+              request,
+              err && err.response
+            );
+            Object.defineProperty(networkError, "cause", {
+              __proto__: null,
+              value: err.cause || err,
+              writable: true,
+              enumerable: false,
+              configurable: true
+            });
+            throw networkError;
+          }
+          throw AxiosError.from(err, err && err.code, config, request, err && err.response);
+        }
+      };
+    };
+    var seedCache = /* @__PURE__ */ new Map();
+    var getFetch = (config) => {
+      const env = /* @__PURE__ */ Object.create(null);
+      const configuredEnv = config && utils$1.hasOwnProp(config, "env") && config.env;
+      ["fetch", "Request", "Response", "Blob"].forEach((key) => {
+        if (configuredEnv && utils$1.hasOwnProp(configuredEnv, key)) {
+          env[key] = configuredEnv[key];
+        }
+      });
+      const { fetch: fetch2, Request, Response, Blob: Blob2 } = env;
+      const seeds = [Request, Response, fetch2, Blob2];
+      let len = seeds.length, i2 = len, seed, target, map = seedCache;
+      while (i2--) {
+        seed = seeds[i2];
+        target = map.get(seed);
+        target === void 0 && map.set(seed, target = i2 ? /* @__PURE__ */ new Map() : factory(env));
+        map = target;
+      }
+      return target;
+    };
+    getFetch();
+    var knownAdapters = {
+      http: httpAdapter,
+      xhr: xhrAdapter,
+      fetch: {
+        get: getFetch
+      }
+    };
+    utils$1.forEach(knownAdapters, (fn, value) => {
+      if (fn) {
+        try {
+          Object.defineProperty(fn, "name", { __proto__: null, value });
+        } catch (e2) {
+        }
+        Object.defineProperty(fn, "adapterName", { __proto__: null, value });
+      }
+    });
+    var renderReason = (reason) => `- ${reason}`;
+    var isResolvedHandle = (adapter) => utils$1.isFunction(adapter) || adapter === null || adapter === false;
+    function getAdapter(adapters2, config) {
+      adapters2 = utils$1.isArray(adapters2) ? adapters2 : [adapters2];
+      const { length } = adapters2;
+      let nameOrAdapter;
+      let adapter;
+      const rejectedReasons = {};
+      for (let i2 = 0; i2 < length; i2++) {
+        nameOrAdapter = adapters2[i2];
+        let id;
+        adapter = nameOrAdapter;
+        if (!isResolvedHandle(nameOrAdapter)) {
+          adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
+          if (adapter === void 0) {
+            throw new AxiosError(`Unknown adapter '${id}'`);
+          }
+        }
+        if (adapter && (utils$1.isFunction(adapter) || (adapter = adapter.get(config)))) {
+          break;
+        }
+        rejectedReasons[id || "#" + i2] = adapter;
+      }
+      if (!adapter) {
+        const reasons = Object.entries(rejectedReasons).map(
+          ([id, state2]) => `adapter ${id} ` + (state2 === false ? "is not supported by the environment" : "is not available in the build")
+        );
+        let s2 = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
+        throw new AxiosError(
+          `There is no suitable adapter to dispatch the request ` + s2,
+          AxiosError.ERR_NOT_SUPPORT
+        );
+      }
+      return adapter;
+    }
+    var adapters = {
+      /**
+       * Resolve an adapter from a list of adapter names or functions.
+       * @type {Function}
+       */
+      getAdapter,
+      /**
+       * Exposes all known adapters
+       * @type {Object<string, Function|Object>}
+       */
+      adapters: knownAdapters
+    };
+    function throwIfCancellationRequested(config) {
+      if (config.cancelToken) {
+        config.cancelToken.throwIfRequested();
+      }
+      if (config.signal && config.signal.aborted) {
+        throw new CanceledError(null, config);
+      }
+    }
+    function resolveClock() {
+      return typeof performance !== "undefined" && utils$1.isFunction(performance.now) ? () => performance.now() : Date.now;
+    }
+    function elapsedSince(now, start) {
+      return Math.max(0, Math.round(now() - start));
+    }
+    function dispatchRequest(_config) {
+      const config = utils$1.toSafeFlatObject(_config);
+      throwIfCancellationRequested(config);
+      config.headers = AxiosHeaders.from(utils$1.getSafeProp(config, "headers"));
+      config.data = transformData.call(config, config.transformRequest);
+      if (["post", "put", "patch"].indexOf(config.method) !== -1) {
+        config.headers.setContentType("application/x-www-form-urlencoded", false);
+      }
+      const adapter = adapters.getAdapter(config.adapter || defaults.adapter, config);
+      const now = resolveClock();
+      const start = now();
+      return adapter(config).then(
+        function onAdapterResolution(response) {
+          throwIfCancellationRequested(config);
+          response.duration = elapsedSince(now, start);
+          config.response = response;
+          try {
+            response.data = transformData.call(config, config.transformResponse, response);
+          } finally {
+            delete config.response;
+          }
+          response.headers = AxiosHeaders.from(response.headers);
+          return response;
+        },
+        function onAdapterRejection(reason) {
+          if (!isCancel(reason)) {
+            throwIfCancellationRequested(config);
+            if (reason && reason.response) {
+              reason.response.duration = elapsedSince(now, start);
+              config.response = reason.response;
+              try {
+                reason.response.data = transformData.call(
+                  config,
+                  config.transformResponse,
+                  reason.response
+                );
+              } finally {
+                delete config.response;
+              }
+              reason.response.headers = AxiosHeaders.from(reason.response.headers);
+            }
+          }
+          return Promise.reject(reason);
+        }
+      );
+    }
+    var validators$1 = {};
+    ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i2) => {
+      validators$1[type] = function validator2(thing) {
+        return typeof thing === type || "a" + (i2 < 1 ? "n " : " ") + type;
+      };
+    });
+    var deprecatedWarnings = {};
+    validators$1.transitional = function transitional(validator2, version, message) {
+      function formatMessage(opt, desc) {
+        return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
+      }
+      return (value, opt, opts) => {
+        if (validator2 === false) {
+          throw new AxiosError(
+            formatMessage(opt, " has been removed" + (version ? " in " + version : "")),
+            AxiosError.ERR_DEPRECATED
+          );
+        }
+        if (version && !deprecatedWarnings[opt]) {
+          deprecatedWarnings[opt] = true;
+          console.warn(
+            formatMessage(
+              opt,
+              " has been deprecated since v" + version + " and will be removed in the near future"
+            )
+          );
+        }
+        return validator2 ? validator2(value, opt, opts) : true;
+      };
+    };
+    validators$1.spelling = function spelling(correctSpelling) {
+      return (value, opt) => {
+        console.warn(`${opt} is likely a misspelling of ${correctSpelling}`);
+        return true;
+      };
+    };
+    function assertOptions(options, schema, allowUnknown) {
+      if (typeof options !== "object" || options === null) {
+        throw new AxiosError("options must be an object", AxiosError.ERR_BAD_OPTION_VALUE);
+      }
+      const keys = Object.keys(options);
+      let i2 = keys.length;
+      while (i2-- > 0) {
+        const opt = keys[i2];
+        const validator2 = Object.prototype.hasOwnProperty.call(schema, opt) ? schema[opt] : void 0;
+        if (validator2) {
+          const value = options[opt];
+          const result = value === void 0 || validator2(value, opt, options);
+          if (result !== true) {
+            throw new AxiosError(
+              "option " + opt + " must be " + result,
+              AxiosError.ERR_BAD_OPTION_VALUE
+            );
+          }
+          continue;
+        }
+        if (allowUnknown !== true) {
+          throw new AxiosError("Unknown option " + opt, AxiosError.ERR_BAD_OPTION);
+        }
+      }
+    }
+    var validator = {
+      assertOptions,
+      validators: validators$1
+    };
+    var validators = validator.validators;
+    var isHeadersBucket = (value) => {
+      if (value == null || utils$1.isPlainObject(value) || value instanceof AxiosHeaders) {
+        return true;
+      }
+      try {
+        return utils$1.isObject(value) && utils$1.getSafeProp(value, Symbol.toStringTag) === "AxiosHeaders" && [
+          "toJSON",
+          "set",
+          "get",
+          "has",
+          "delete",
+          "clear",
+          "normalize",
+          "concat",
+          "toString",
+          Symbol.iterator
+        ].every((method) => utils$1.isFunction(utils$1.getSafeProp(value, method)));
+      } catch (e2) {
+        return false;
+      }
+    };
+    var Axios = class {
+      constructor(instanceConfig) {
+        this.defaults = instanceConfig || {};
+        this.interceptors = {
+          request: new InterceptorManager(),
+          response: new InterceptorManager()
+        };
+      }
+      /**
+       * Dispatch a request
+       *
+       * @param {String|Object} configOrUrl The config specific for this request (merged with this.defaults)
+       * @param {?Object} config
+       *
+       * @returns {Promise} The Promise to be fulfilled
+       */
+      async request(configOrUrl, config) {
+        try {
+          return await this._request(configOrUrl, config);
+        } catch (err) {
+          if (err instanceof Error) {
+            try {
+              let dummy = {};
+              Error.captureStackTrace ? Error.captureStackTrace(dummy) : dummy = new Error();
+              const dummyStack = dummy.stack;
+              let stack = "";
+              if (typeof dummyStack === "string") {
+                const firstNewlineIndex = dummyStack.indexOf("\n");
+                stack = firstNewlineIndex === -1 ? "" : dummyStack.slice(firstNewlineIndex + 1);
+              }
+              if (!err.stack) {
+                err.stack = stack;
+              } else if (stack) {
+                const firstNewlineIndex = stack.indexOf("\n");
+                const secondNewlineIndex = firstNewlineIndex === -1 ? -1 : stack.indexOf("\n", firstNewlineIndex + 1);
+                const duplicateCheckSuffix = secondNewlineIndex === -1 ? stack : stack.slice(secondNewlineIndex + 1);
+                const currentStack = String(err.stack);
+                const causeIndex = getCauseStackIndex(err, currentStack);
+                const stackHead = causeIndex === -1 ? currentStack : currentStack.slice(0, causeIndex);
+                const causeSection = causeIndex === -1 ? "" : currentStack.slice(causeIndex);
+                if (!stackHead.endsWith(duplicateCheckSuffix)) {
+                  err.stack = stackHead + "\n" + stack + causeSection;
+                }
+              }
+            } catch (e2) {
+            }
+          }
+          throw err;
+        }
+      }
+      _request(configOrUrl, config) {
+        if (typeof configOrUrl === "string") {
+          config = config || {};
+          config.url = configOrUrl;
+        } else {
+          config = configOrUrl || {};
+        }
+        config = mergeConfig(this.defaults, config);
+        const { transitional, paramsSerializer, headers } = config;
+        if (transitional !== void 0) {
+          validator.assertOptions(
+            transitional,
+            {
+              silentJSONParsing: validators.transitional(validators.boolean),
+              forcedJSONParsing: validators.transitional(validators.boolean),
+              clarifyTimeoutError: validators.transitional(validators.boolean),
+              legacyInterceptorReqResOrdering: validators.transitional(validators.boolean),
+              advertiseZstdAcceptEncoding: validators.transitional(validators.boolean),
+              validateStatusUndefinedResolves: validators.transitional(validators.boolean),
+              encodeBasicAuthUsername: validators.transitional(validators.boolean)
+            },
+            false
+          );
+        }
+        if (paramsSerializer != null) {
+          if (utils$1.isFunction(paramsSerializer)) {
+            config.paramsSerializer = {
+              serialize: paramsSerializer
+            };
+          } else {
+            validator.assertOptions(
+              paramsSerializer,
+              {
+                encode: validators.function,
+                serialize: validators.function
+              },
+              true
+            );
+          }
+        }
+        if (config.allowAbsoluteUrls !== void 0) ;
+        else if (utils$1.hasOwnProp(this.defaults, "allowAbsoluteUrls") && this.defaults.allowAbsoluteUrls !== void 0) {
+          config.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls;
+        } else {
+          config.allowAbsoluteUrls = true;
+        }
+        validator.assertOptions(
+          config,
+          {
+            baseUrl: validators.spelling("baseURL"),
+            withXsrfToken: validators.spelling("withXSRFToken")
+          },
+          true
+        );
+        config.method = (utils$1.getSafeProp(config, "method") || utils$1.getSafeProp(this.defaults, "method") || "get").toLowerCase();
+        const commonHeaders = utils$1.getSafeProp(headers, "common");
+        const methodHeaders = utils$1.getSafeProp(headers, config.method);
+        const contextHeaders = headers && utils$1.merge(
+          isHeadersBucket(commonHeaders) ? commonHeaders : void 0,
+          isHeadersBucket(methodHeaders) ? methodHeaders : void 0
+        );
+        headers && utils$1.forEach(methodList.concat("common"), (method) => {
+          if (isHeadersBucket(utils$1.getSafeProp(headers, method))) {
+            delete headers[method];
+          }
+        });
+        config.headers = AxiosHeaders.concat(contextHeaders, headers);
+        const requestInterceptorChain = [];
+        let synchronousRequestInterceptors = true;
+        this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
+          if (typeof interceptor.runWhen === "function" && interceptor.runWhen(config) === false) {
+            return;
+          }
+          synchronousRequestInterceptors = synchronousRequestInterceptors && interceptor.synchronous;
+          const transitional2 = config.transitional || transitionalDefaults;
+          const legacyInterceptorReqResOrdering = transitional2 && transitional2.legacyInterceptorReqResOrdering;
+          if (legacyInterceptorReqResOrdering) {
+            requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
+          } else {
+            requestInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
+          }
+        });
+        const responseInterceptorChain = [];
+        this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
+          responseInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
+        });
+        let promise;
+        let i2 = 0;
+        let len;
+        if (!synchronousRequestInterceptors) {
+          const chain = [dispatchRequest.bind(this), void 0];
+          chain.unshift(...requestInterceptorChain);
+          chain.push(...responseInterceptorChain);
+          len = chain.length;
+          promise = Promise.resolve(config);
+          while (i2 < len) {
+            promise = promise.then(chain[i2++], chain[i2++]);
+          }
+          return promise;
+        }
+        len = requestInterceptorChain.length;
+        let newConfig = config;
+        while (i2 < len) {
+          const onFulfilled = requestInterceptorChain[i2++];
+          const onRejected = requestInterceptorChain[i2++];
+          try {
+            newConfig = onFulfilled ? onFulfilled(newConfig) : newConfig;
+          } catch (error) {
+            if (!onRejected) {
+              promise = Promise.reject(error);
+              break;
+            }
+            try {
+              const rejectedResult = onRejected.call(this, error);
+              if (utils$1.isThenable(rejectedResult)) {
+                promise = Promise.resolve(rejectedResult).then(
+                  () => dispatchRequest.call(this, newConfig)
+                );
+              }
+            } catch (rejectedError) {
+              promise = Promise.reject(rejectedError);
+            }
+            break;
+          }
+        }
+        if (!promise) {
+          try {
+            promise = dispatchRequest.call(this, newConfig);
+          } catch (error) {
+            promise = Promise.reject(error);
+          }
+        }
+        i2 = 0;
+        len = responseInterceptorChain.length;
+        while (i2 < len) {
+          promise = promise.then(responseInterceptorChain[i2++], responseInterceptorChain[i2++]);
+        }
+        return promise;
+      }
+      getUri(config) {
+        config = mergeConfig(this.defaults, config);
+        const fullPath = buildFullPath(config.baseURL, config.url, config.allowAbsoluteUrls, config);
+        return buildURL(fullPath, config.params, config.paramsSerializer);
+      }
+    };
+    utils$1.forEach(["delete", "get", "head", "options"], function forEachMethodNoData(method) {
+      Axios.prototype[method] = async function(url, config) {
+        return this.request(
+          mergeConfig(config || {}, {
+            method,
+            url,
+            data: config && utils$1.hasOwnProp(config, "data") ? config.data : void 0
+          })
+        );
+      };
+    });
+    utils$1.forEach(["post", "put", "patch", "query"], function forEachMethodWithData(method) {
+      function generateHTTPMethod(isForm) {
+        return async function httpMethod(url, data, config) {
+          return this.request(
+            mergeConfig(config || {}, {
+              method,
+              headers: isForm ? {
+                "Content-Type": "multipart/form-data"
+              } : {},
+              url,
+              data
+            })
+          );
+        };
+      }
+      Axios.prototype[method] = generateHTTPMethod();
+      if (method !== "query") {
+        Axios.prototype[method + "Form"] = generateHTTPMethod(true);
+      }
+    });
+    var CancelToken = class _CancelToken {
+      constructor(executor) {
+        if (typeof executor !== "function") {
+          throw new TypeError("executor must be a function.");
+        }
+        let resolvePromise;
+        this.promise = new Promise(function promiseExecutor(resolve) {
+          resolvePromise = resolve;
+        });
+        const token = this;
+        this.promise.then((cancel) => {
+          if (!token._listeners) return;
+          let i2 = token._listeners.length;
+          while (i2-- > 0) {
+            token._listeners[i2](cancel);
+          }
+          token._listeners = null;
+        });
+        this.promise.then = (onfulfilled) => {
+          let _resolve;
+          const promise = new Promise((resolve) => {
+            token.subscribe(resolve);
+            _resolve = resolve;
+          }).then(onfulfilled);
+          promise.cancel = function reject() {
+            token.unsubscribe(_resolve);
+          };
+          return promise;
+        };
+        executor(function cancel(message, config, request) {
+          if (token.reason) {
+            return;
+          }
+          token.reason = new CanceledError(message, config, request);
+          resolvePromise(token.reason);
+        });
+      }
+      /**
+       * Throws a `CanceledError` if cancellation has been requested.
+       */
+      throwIfRequested() {
+        if (this.reason) {
+          throw this.reason;
+        }
+      }
+      /**
+       * Subscribe to the cancel signal
+       */
+      subscribe(listener) {
+        if (this.reason) {
+          listener(this.reason);
+          return;
+        }
+        if (this._listeners) {
+          this._listeners.push(listener);
+        } else {
+          this._listeners = [listener];
+        }
+      }
+      /**
+       * Unsubscribe from the cancel signal
+       */
+      unsubscribe(listener) {
+        if (!this._listeners) {
+          return;
+        }
+        const index = this._listeners.indexOf(listener);
+        if (index !== -1) {
+          this._listeners.splice(index, 1);
+        }
+      }
+      toAbortSignal() {
+        const controller = new AbortController();
+        const abort = (err) => {
+          controller.abort(err);
+        };
+        this.subscribe(abort);
+        controller.signal.unsubscribe = () => this.unsubscribe(abort);
+        return controller.signal;
+      }
+      /**
+       * Returns an object that contains a new `CancelToken` and a function that, when called,
+       * cancels the `CancelToken`.
+       */
+      static source() {
+        let cancel;
+        const token = new _CancelToken(function executor(c2) {
+          cancel = c2;
+        });
+        return {
+          token,
+          cancel
+        };
+      }
+    };
+    function spread2(callback) {
+      return function wrap(arr) {
+        return callback.apply(null, arr);
+      };
+    }
+    function isAxiosError(payload) {
+      return utils$1.isObject(payload) && payload.isAxiosError === true;
+    }
+    var HttpStatusCode = {
+      Continue: 100,
+      SwitchingProtocols: 101,
+      Processing: 102,
+      EarlyHints: 103,
+      Ok: 200,
+      Created: 201,
+      Accepted: 202,
+      NonAuthoritativeInformation: 203,
+      NoContent: 204,
+      ResetContent: 205,
+      PartialContent: 206,
+      MultiStatus: 207,
+      AlreadyReported: 208,
+      ImUsed: 226,
+      MultipleChoices: 300,
+      MovedPermanently: 301,
+      Found: 302,
+      SeeOther: 303,
+      NotModified: 304,
+      UseProxy: 305,
+      Unused: 306,
+      TemporaryRedirect: 307,
+      PermanentRedirect: 308,
+      BadRequest: 400,
+      Unauthorized: 401,
+      PaymentRequired: 402,
+      Forbidden: 403,
+      NotFound: 404,
+      MethodNotAllowed: 405,
+      NotAcceptable: 406,
+      ProxyAuthenticationRequired: 407,
+      RequestTimeout: 408,
+      Conflict: 409,
+      Gone: 410,
+      LengthRequired: 411,
+      PreconditionFailed: 412,
+      /**
+       * @deprecated Use `ContentTooLarge` instead.
+       */
+      PayloadTooLarge: 413,
+      ContentTooLarge: 413,
+      UriTooLong: 414,
+      UnsupportedMediaType: 415,
+      RangeNotSatisfiable: 416,
+      ExpectationFailed: 417,
+      ImATeapot: 418,
+      MisdirectedRequest: 421,
+      /**
+       * @deprecated Use `UnprocessableContent` instead.
+       */
+      UnprocessableEntity: 422,
+      UnprocessableContent: 422,
+      Locked: 423,
+      FailedDependency: 424,
+      TooEarly: 425,
+      UpgradeRequired: 426,
+      PreconditionRequired: 428,
+      TooManyRequests: 429,
+      RequestHeaderFieldsTooLarge: 431,
+      UnavailableForLegalReasons: 451,
+      InternalServerError: 500,
+      NotImplemented: 501,
+      BadGateway: 502,
+      ServiceUnavailable: 503,
+      GatewayTimeout: 504,
+      HttpVersionNotSupported: 505,
+      VariantAlsoNegotiates: 506,
+      InsufficientStorage: 507,
+      LoopDetected: 508,
+      NotExtended: 510,
+      NetworkAuthenticationRequired: 511,
+      WebServerReturnsAnUnknownError: 520,
+      WebServerIsDown: 521,
+      ConnectionTimedOut: 522,
+      OriginIsUnreachable: 523,
+      TimeoutOccurred: 524,
+      SslHandshakeFailed: 525,
+      InvalidSslCertificate: 526
+    };
+    Object.entries(HttpStatusCode).forEach(([key, value]) => {
+      if (HttpStatusCode[value] === void 0) {
+        HttpStatusCode[value] = key;
+      }
+    });
+    function createInstance(defaultConfig2) {
+      const context = new Axios(defaultConfig2);
+      const instance = bind(Axios.prototype.request, context);
+      utils$1.extend(instance, Axios.prototype, context, { allOwnKeys: true });
+      utils$1.extend(instance, context, null, { allOwnKeys: true });
+      instance.create = function create(instanceConfig) {
+        return createInstance(mergeConfig(defaultConfig2, instanceConfig));
+      };
+      return instance;
+    }
+    var axios = createInstance(defaults);
+    axios.Axios = Axios;
+    axios.CanceledError = CanceledError;
+    axios.CancelToken = CancelToken;
+    axios.isCancel = isCancel;
+    axios.VERSION = VERSION;
+    axios.toFormData = toFormData;
+    axios.AxiosError = AxiosError;
+    axios.Cancel = axios.CanceledError;
+    axios.all = function all(promises) {
+      return Promise.all(promises);
+    };
+    axios.spread = spread2;
+    axios.isAxiosError = isAxiosError;
+    axios.mergeConfig = mergeConfig;
+    axios.AxiosHeaders = AxiosHeaders;
+    axios.formToJSON = (thing) => formDataToJSON(utils$1.isHTMLForm(thing) ? new FormData(thing) : thing);
+    axios.getAdapter = adapters.getAdapter;
+    axios.HttpStatusCode = HttpStatusCode;
+    axios.default = axios;
+    module.exports = axios;
+  }
+});
+
+// node_modules/zod/v3/helpers/util.cjs
+var require_util = __commonJS({
+  "node_modules/zod/v3/helpers/util.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.getParsedType = exports.ZodParsedType = exports.objectUtil = exports.util = void 0;
+    var util;
+    (function(util2) {
+      util2.assertEqual = (_) => {
+      };
+      function assertIs(_arg) {
+      }
+      util2.assertIs = assertIs;
+      function assertNever(_x) {
+        throw new Error();
+      }
+      util2.assertNever = assertNever;
+      util2.arrayToEnum = (items) => {
+        const obj = {};
+        for (const item of items) {
+          obj[item] = item;
+        }
+        return obj;
+      };
+      util2.getValidEnumValues = (obj) => {
+        const validKeys = util2.objectKeys(obj).filter((k) => typeof obj[obj[k]] !== "number");
+        const filtered = {};
+        for (const k of validKeys) {
+          filtered[k] = obj[k];
+        }
+        return util2.objectValues(filtered);
+      };
+      util2.objectValues = (obj) => {
+        return util2.objectKeys(obj).map(function(e2) {
+          return obj[e2];
+        });
+      };
+      util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object) => {
+        const keys = [];
+        for (const key in object) {
+          if (Object.prototype.hasOwnProperty.call(object, key)) {
+            keys.push(key);
+          }
+        }
+        return keys;
+      };
+      util2.find = (arr, checker) => {
+        for (const item of arr) {
+          if (checker(item))
+            return item;
+        }
+        return void 0;
+      };
+      util2.isInteger = typeof Number.isInteger === "function" ? (val) => Number.isInteger(val) : (val) => typeof val === "number" && Number.isFinite(val) && Math.floor(val) === val;
+      function joinValues(array, separator = " | ") {
+        return array.map((val) => typeof val === "string" ? `'${val}'` : val).join(separator);
+      }
+      util2.joinValues = joinValues;
+      util2.jsonStringifyReplacer = (_, value) => {
+        if (typeof value === "bigint") {
+          return value.toString();
+        }
+        return value;
+      };
+    })(util || (exports.util = util = {}));
+    var objectUtil;
+    (function(objectUtil2) {
+      objectUtil2.mergeShapes = (first, second) => {
+        return {
+          ...first,
+          ...second
+          // second overwrites first
+        };
+      };
+    })(objectUtil || (exports.objectUtil = objectUtil = {}));
+    exports.ZodParsedType = util.arrayToEnum([
+      "string",
+      "nan",
+      "number",
+      "integer",
+      "float",
+      "boolean",
+      "date",
+      "bigint",
+      "symbol",
+      "function",
+      "undefined",
+      "null",
+      "array",
+      "object",
+      "unknown",
+      "promise",
+      "void",
+      "never",
+      "map",
+      "set"
+    ]);
+    var getParsedType = (data) => {
+      const t2 = typeof data;
+      switch (t2) {
+        case "undefined":
+          return exports.ZodParsedType.undefined;
+        case "string":
+          return exports.ZodParsedType.string;
+        case "number":
+          return Number.isNaN(data) ? exports.ZodParsedType.nan : exports.ZodParsedType.number;
+        case "boolean":
+          return exports.ZodParsedType.boolean;
+        case "function":
+          return exports.ZodParsedType.function;
+        case "bigint":
+          return exports.ZodParsedType.bigint;
+        case "symbol":
+          return exports.ZodParsedType.symbol;
+        case "object":
+          if (Array.isArray(data)) {
+            return exports.ZodParsedType.array;
+          }
+          if (data === null) {
+            return exports.ZodParsedType.null;
+          }
+          if (data.then && typeof data.then === "function" && data.catch && typeof data.catch === "function") {
+            return exports.ZodParsedType.promise;
+          }
+          if (typeof Map !== "undefined" && data instanceof Map) {
+            return exports.ZodParsedType.map;
+          }
+          if (typeof Set !== "undefined" && data instanceof Set) {
+            return exports.ZodParsedType.set;
+          }
+          if (typeof Date !== "undefined" && data instanceof Date) {
+            return exports.ZodParsedType.date;
+          }
+          return exports.ZodParsedType.object;
+        default:
+          return exports.ZodParsedType.unknown;
+      }
+    };
+    exports.getParsedType = getParsedType;
+  }
+});
+
+// node_modules/zod/v3/ZodError.cjs
+var require_ZodError = __commonJS({
+  "node_modules/zod/v3/ZodError.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.ZodError = exports.quotelessJson = exports.ZodIssueCode = void 0;
+    var util_js_1 = require_util();
+    exports.ZodIssueCode = util_js_1.util.arrayToEnum([
+      "invalid_type",
+      "invalid_literal",
+      "custom",
+      "invalid_union",
+      "invalid_union_discriminator",
+      "invalid_enum_value",
+      "unrecognized_keys",
+      "invalid_arguments",
+      "invalid_return_type",
+      "invalid_date",
+      "invalid_string",
+      "too_small",
+      "too_big",
+      "invalid_intersection_types",
+      "not_multiple_of",
+      "not_finite"
+    ]);
+    var quotelessJson = (obj) => {
+      const json = JSON.stringify(obj, null, 2);
+      return json.replace(/"([^"]+)":/g, "$1:");
+    };
+    exports.quotelessJson = quotelessJson;
+    var ZodError = class _ZodError extends Error {
+      get errors() {
+        return this.issues;
+      }
+      constructor(issues) {
+        super();
+        this.issues = [];
+        this.addIssue = (sub) => {
+          this.issues = [...this.issues, sub];
+        };
+        this.addIssues = (subs = []) => {
+          this.issues = [...this.issues, ...subs];
+        };
+        const actualProto = new.target.prototype;
+        if (Object.setPrototypeOf) {
+          Object.setPrototypeOf(this, actualProto);
+        } else {
+          this.__proto__ = actualProto;
+        }
+        this.name = "ZodError";
+        this.issues = issues;
+      }
+      format(_mapper) {
+        const mapper = _mapper || function(issue) {
+          return issue.message;
+        };
+        const fieldErrors = { _errors: [] };
+        const processError = (error) => {
+          for (const issue of error.issues) {
+            if (issue.code === "invalid_union") {
+              issue.unionErrors.map(processError);
+            } else if (issue.code === "invalid_return_type") {
+              processError(issue.returnTypeError);
+            } else if (issue.code === "invalid_arguments") {
+              processError(issue.argumentsError);
+            } else if (issue.path.length === 0) {
+              fieldErrors._errors.push(mapper(issue));
+            } else {
+              let curr = fieldErrors;
+              let i2 = 0;
+              while (i2 < issue.path.length) {
+                const el = issue.path[i2];
+                const terminal = i2 === issue.path.length - 1;
+                if (!terminal) {
+                  curr[el] = curr[el] || { _errors: [] };
+                } else {
+                  curr[el] = curr[el] || { _errors: [] };
+                  curr[el]._errors.push(mapper(issue));
+                }
+                curr = curr[el];
+                i2++;
+              }
+            }
+          }
+        };
+        processError(this);
+        return fieldErrors;
+      }
+      static assert(value) {
+        if (!(value instanceof _ZodError)) {
+          throw new Error(`Not a ZodError: ${value}`);
+        }
+      }
+      toString() {
+        return this.message;
+      }
+      get message() {
+        return JSON.stringify(this.issues, util_js_1.util.jsonStringifyReplacer, 2);
+      }
+      get isEmpty() {
+        return this.issues.length === 0;
+      }
+      flatten(mapper = (issue) => issue.message) {
+        const fieldErrors = {};
+        const formErrors = [];
+        for (const sub of this.issues) {
+          if (sub.path.length > 0) {
+            const firstEl = sub.path[0];
+            fieldErrors[firstEl] = fieldErrors[firstEl] || [];
+            fieldErrors[firstEl].push(mapper(sub));
+          } else {
+            formErrors.push(mapper(sub));
+          }
+        }
+        return { formErrors, fieldErrors };
+      }
+      get formErrors() {
+        return this.flatten();
+      }
+    };
+    exports.ZodError = ZodError;
+    ZodError.create = (issues) => {
+      const error = new ZodError(issues);
+      return error;
+    };
+  }
+});
+
+// node_modules/zod/v3/locales/en.cjs
+var require_en = __commonJS({
+  "node_modules/zod/v3/locales/en.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var ZodError_js_1 = require_ZodError();
+    var util_js_1 = require_util();
+    var errorMap = (issue, _ctx) => {
+      let message;
+      switch (issue.code) {
+        case ZodError_js_1.ZodIssueCode.invalid_type:
+          if (issue.received === util_js_1.ZodParsedType.undefined) {
+            message = "Required";
+          } else {
+            message = `Expected ${issue.expected}, received ${issue.received}`;
+          }
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_literal:
+          message = `Invalid literal value, expected ${JSON.stringify(issue.expected, util_js_1.util.jsonStringifyReplacer)}`;
+          break;
+        case ZodError_js_1.ZodIssueCode.unrecognized_keys:
+          message = `Unrecognized key(s) in object: ${util_js_1.util.joinValues(issue.keys, ", ")}`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_union:
+          message = `Invalid input`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_union_discriminator:
+          message = `Invalid discriminator value. Expected ${util_js_1.util.joinValues(issue.options)}`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_enum_value:
+          message = `Invalid enum value. Expected ${util_js_1.util.joinValues(issue.options)}, received '${issue.received}'`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_arguments:
+          message = `Invalid function arguments`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_return_type:
+          message = `Invalid function return type`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_date:
+          message = `Invalid date`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_string:
+          if (typeof issue.validation === "object") {
+            if ("includes" in issue.validation) {
+              message = `Invalid input: must include "${issue.validation.includes}"`;
+              if (typeof issue.validation.position === "number") {
+                message = `${message} at one or more positions greater than or equal to ${issue.validation.position}`;
+              }
+            } else if ("startsWith" in issue.validation) {
+              message = `Invalid input: must start with "${issue.validation.startsWith}"`;
+            } else if ("endsWith" in issue.validation) {
+              message = `Invalid input: must end with "${issue.validation.endsWith}"`;
+            } else {
+              util_js_1.util.assertNever(issue.validation);
+            }
+          } else if (issue.validation !== "regex") {
+            message = `Invalid ${issue.validation}`;
+          } else {
+            message = "Invalid";
+          }
+          break;
+        case ZodError_js_1.ZodIssueCode.too_small:
+          if (issue.type === "array")
+            message = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
+          else if (issue.type === "string")
+            message = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
+          else if (issue.type === "number")
+            message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+          else if (issue.type === "bigint")
+            message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+          else if (issue.type === "date")
+            message = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
+          else
+            message = "Invalid input";
+          break;
+        case ZodError_js_1.ZodIssueCode.too_big:
+          if (issue.type === "array")
+            message = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
+          else if (issue.type === "string")
+            message = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
+          else if (issue.type === "number")
+            message = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+          else if (issue.type === "bigint")
+            message = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+          else if (issue.type === "date")
+            message = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
+          else
+            message = "Invalid input";
+          break;
+        case ZodError_js_1.ZodIssueCode.custom:
+          message = `Invalid input`;
+          break;
+        case ZodError_js_1.ZodIssueCode.invalid_intersection_types:
+          message = `Intersection results could not be merged`;
+          break;
+        case ZodError_js_1.ZodIssueCode.not_multiple_of:
+          message = `Number must be a multiple of ${issue.multipleOf}`;
+          break;
+        case ZodError_js_1.ZodIssueCode.not_finite:
+          message = "Number must be finite";
+          break;
+        default:
+          message = _ctx.defaultError;
+          util_js_1.util.assertNever(issue);
+      }
+      return { message };
+    };
+    exports.default = errorMap;
+  }
+});
+
+// node_modules/zod/v3/errors.cjs
+var require_errors = __commonJS({
+  "node_modules/zod/v3/errors.cjs"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.defaultErrorMap = void 0;
+    exports.setErrorMap = setErrorMap;
+    exports.getErrorMap = getErrorMap;
+    var en_js_1 = __importDefault(require_en());
+    exports.defaultErrorMap = en_js_1.default;
+    var overrideErrorMap = en_js_1.default;
+    function setErrorMap(map) {
+      overrideErrorMap = map;
+    }
+    function getErrorMap() {
+      return overrideErrorMap;
+    }
+  }
+});
+
+// node_modules/zod/v3/helpers/parseUtil.cjs
+var require_parseUtil = __commonJS({
+  "node_modules/zod/v3/helpers/parseUtil.cjs"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.isAsync = exports.isValid = exports.isDirty = exports.isAborted = exports.OK = exports.DIRTY = exports.INVALID = exports.ParseStatus = exports.EMPTY_PATH = exports.makeIssue = void 0;
+    exports.addIssueToContext = addIssueToContext;
+    var errors_js_1 = require_errors();
+    var en_js_1 = __importDefault(require_en());
+    var makeIssue = (params) => {
+      const { data, path, errorMaps, issueData } = params;
+      const fullPath = [...path, ...issueData.path || []];
+      const fullIssue = {
+        ...issueData,
+        path: fullPath
+      };
+      if (issueData.message !== void 0) {
+        return {
+          ...issueData,
+          path: fullPath,
+          message: issueData.message
+        };
+      }
+      let errorMessage = "";
+      const maps = errorMaps.filter((m) => !!m).slice().reverse();
+      for (const map of maps) {
+        errorMessage = map(fullIssue, { data, defaultError: errorMessage }).message;
+      }
+      return {
+        ...issueData,
+        path: fullPath,
+        message: errorMessage
+      };
+    };
+    exports.makeIssue = makeIssue;
+    exports.EMPTY_PATH = [];
+    function addIssueToContext(ctx, issueData) {
+      const overrideMap = (0, errors_js_1.getErrorMap)();
+      const issue = (0, exports.makeIssue)({
+        issueData,
+        data: ctx.data,
+        path: ctx.path,
+        errorMaps: [
+          ctx.common.contextualErrorMap,
+          // contextual error map is first priority
+          ctx.schemaErrorMap,
+          // then schema-bound map if available
+          overrideMap,
+          // then global override map
+          overrideMap === en_js_1.default ? void 0 : en_js_1.default
+          // then global default map
+        ].filter((x) => !!x)
+      });
+      ctx.common.issues.push(issue);
+    }
+    var ParseStatus = class _ParseStatus {
+      constructor() {
+        this.value = "valid";
+      }
+      dirty() {
+        if (this.value === "valid")
+          this.value = "dirty";
+      }
+      abort() {
+        if (this.value !== "aborted")
+          this.value = "aborted";
+      }
+      static mergeArray(status, results) {
+        const arrayValue = [];
+        for (const s2 of results) {
+          if (s2.status === "aborted")
+            return exports.INVALID;
+          if (s2.status === "dirty")
+            status.dirty();
+          arrayValue.push(s2.value);
+        }
+        return { status: status.value, value: arrayValue };
+      }
+      static async mergeObjectAsync(status, pairs) {
+        const syncPairs = [];
+        for (const pair of pairs) {
+          const key = await pair.key;
+          const value = await pair.value;
+          syncPairs.push({
+            key,
+            value
+          });
+        }
+        return _ParseStatus.mergeObjectSync(status, syncPairs);
+      }
+      static mergeObjectSync(status, pairs) {
+        const finalObject = {};
+        for (const pair of pairs) {
+          const { key, value } = pair;
+          if (key.status === "aborted")
+            return exports.INVALID;
+          if (value.status === "aborted")
+            return exports.INVALID;
+          if (key.status === "dirty")
+            status.dirty();
+          if (value.status === "dirty")
+            status.dirty();
+          if (key.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+            finalObject[key.value] = value.value;
+          }
+        }
+        return { status: status.value, value: finalObject };
+      }
+    };
+    exports.ParseStatus = ParseStatus;
+    exports.INVALID = Object.freeze({
+      status: "aborted"
+    });
+    var DIRTY = (value) => ({ status: "dirty", value });
+    exports.DIRTY = DIRTY;
+    var OK = (value) => ({ status: "valid", value });
+    exports.OK = OK;
+    var isAborted = (x) => x.status === "aborted";
+    exports.isAborted = isAborted;
+    var isDirty = (x) => x.status === "dirty";
+    exports.isDirty = isDirty;
+    var isValid = (x) => x.status === "valid";
+    exports.isValid = isValid;
+    var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
+    exports.isAsync = isAsync;
+  }
+});
+
+// node_modules/zod/v3/helpers/typeAliases.cjs
+var require_typeAliases = __commonJS({
+  "node_modules/zod/v3/helpers/typeAliases.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+  }
+});
+
+// node_modules/zod/v3/helpers/errorUtil.cjs
+var require_errorUtil = __commonJS({
+  "node_modules/zod/v3/helpers/errorUtil.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.errorUtil = void 0;
+    var errorUtil;
+    (function(errorUtil2) {
+      errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
+      errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
+    })(errorUtil || (exports.errorUtil = errorUtil = {}));
+  }
+});
+
+// node_modules/zod/v3/types.cjs
+var require_types = __commonJS({
+  "node_modules/zod/v3/types.cjs"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.discriminatedUnion = exports.date = exports.boolean = exports.bigint = exports.array = exports.any = exports.coerce = exports.ZodFirstPartyTypeKind = exports.late = exports.ZodSchema = exports.Schema = exports.ZodReadonly = exports.ZodPipeline = exports.ZodBranded = exports.BRAND = exports.ZodNaN = exports.ZodCatch = exports.ZodDefault = exports.ZodNullable = exports.ZodOptional = exports.ZodTransformer = exports.ZodEffects = exports.ZodPromise = exports.ZodNativeEnum = exports.ZodEnum = exports.ZodLiteral = exports.ZodLazy = exports.ZodFunction = exports.ZodSet = exports.ZodMap = exports.ZodRecord = exports.ZodTuple = exports.ZodIntersection = exports.ZodDiscriminatedUnion = exports.ZodUnion = exports.ZodObject = exports.ZodArray = exports.ZodVoid = exports.ZodNever = exports.ZodUnknown = exports.ZodAny = exports.ZodNull = exports.ZodUndefined = exports.ZodSymbol = exports.ZodDate = exports.ZodBoolean = exports.ZodBigInt = exports.ZodNumber = exports.ZodString = exports.ZodType = void 0;
+    exports.NEVER = exports.void = exports.unknown = exports.union = exports.undefined = exports.tuple = exports.transformer = exports.symbol = exports.string = exports.strictObject = exports.set = exports.record = exports.promise = exports.preprocess = exports.pipeline = exports.ostring = exports.optional = exports.onumber = exports.oboolean = exports.object = exports.number = exports.nullable = exports.null = exports.never = exports.nativeEnum = exports.nan = exports.map = exports.literal = exports.lazy = exports.intersection = exports.instanceof = exports.function = exports.enum = exports.effect = void 0;
+    exports.datetimeRegex = datetimeRegex;
+    exports.custom = custom;
+    var ZodError_js_1 = require_ZodError();
+    var errors_js_1 = require_errors();
+    var errorUtil_js_1 = require_errorUtil();
+    var parseUtil_js_1 = require_parseUtil();
+    var util_js_1 = require_util();
+    var ParseInputLazyPath = class {
+      constructor(parent, value, path, key) {
+        this._cachedPath = [];
+        this.parent = parent;
+        this.data = value;
+        this._path = path;
+        this._key = key;
+      }
+      get path() {
+        if (!this._cachedPath.length) {
+          if (Array.isArray(this._key)) {
+            this._cachedPath.push(...this._path, ...this._key);
+          } else {
+            this._cachedPath.push(...this._path, this._key);
+          }
+        }
+        return this._cachedPath;
+      }
+    };
+    var handleResult = (ctx, result) => {
+      if ((0, parseUtil_js_1.isValid)(result)) {
+        return { success: true, data: result.value };
+      } else {
+        if (!ctx.common.issues.length) {
+          throw new Error("Validation failed but no issues detected.");
+        }
+        return {
+          success: false,
+          get error() {
+            if (this._error)
+              return this._error;
+            const error = new ZodError_js_1.ZodError(ctx.common.issues);
+            this._error = error;
+            return this._error;
+          }
+        };
+      }
+    };
+    function processCreateParams(params) {
+      if (!params)
+        return {};
+      const { errorMap, invalid_type_error, required_error, description } = params;
+      if (errorMap && (invalid_type_error || required_error)) {
+        throw new Error(`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.`);
+      }
+      if (errorMap)
+        return { errorMap, description };
+      const customMap = (iss, ctx) => {
+        const { message } = params;
+        if (iss.code === "invalid_enum_value") {
+          return { message: message ?? ctx.defaultError };
+        }
+        if (typeof ctx.data === "undefined") {
+          return { message: message ?? required_error ?? ctx.defaultError };
+        }
+        if (iss.code !== "invalid_type")
+          return { message: ctx.defaultError };
+        return { message: message ?? invalid_type_error ?? ctx.defaultError };
+      };
+      return { errorMap: customMap, description };
+    }
+    var ZodType = class {
+      get description() {
+        return this._def.description;
+      }
+      _getType(input) {
+        return (0, util_js_1.getParsedType)(input.data);
+      }
+      _getOrReturnCtx(input, ctx) {
+        return ctx || {
+          common: input.parent.common,
+          data: input.data,
+          parsedType: (0, util_js_1.getParsedType)(input.data),
+          schemaErrorMap: this._def.errorMap,
+          path: input.path,
+          parent: input.parent
+        };
+      }
+      _processInputParams(input) {
+        return {
+          status: new parseUtil_js_1.ParseStatus(),
+          ctx: {
+            common: input.parent.common,
+            data: input.data,
+            parsedType: (0, util_js_1.getParsedType)(input.data),
+            schemaErrorMap: this._def.errorMap,
+            path: input.path,
+            parent: input.parent
+          }
+        };
+      }
+      _parseSync(input) {
+        const result = this._parse(input);
+        if ((0, parseUtil_js_1.isAsync)(result)) {
+          throw new Error("Synchronous parse encountered promise.");
+        }
+        return result;
+      }
+      _parseAsync(input) {
+        const result = this._parse(input);
+        return Promise.resolve(result);
+      }
+      parse(data, params) {
+        const result = this.safeParse(data, params);
+        if (result.success)
+          return result.data;
+        throw result.error;
+      }
+      safeParse(data, params) {
+        const ctx = {
+          common: {
+            issues: [],
+            async: params?.async ?? false,
+            contextualErrorMap: params?.errorMap
+          },
+          path: params?.path || [],
+          schemaErrorMap: this._def.errorMap,
+          parent: null,
+          data,
+          parsedType: (0, util_js_1.getParsedType)(data)
+        };
+        const result = this._parseSync({ data, path: ctx.path, parent: ctx });
+        return handleResult(ctx, result);
+      }
+      "~validate"(data) {
+        const ctx = {
+          common: {
+            issues: [],
+            async: !!this["~standard"].async
+          },
+          path: [],
+          schemaErrorMap: this._def.errorMap,
+          parent: null,
+          data,
+          parsedType: (0, util_js_1.getParsedType)(data)
+        };
+        if (!this["~standard"].async) {
+          try {
+            const result = this._parseSync({ data, path: [], parent: ctx });
+            return (0, parseUtil_js_1.isValid)(result) ? {
+              value: result.value
+            } : {
+              issues: ctx.common.issues
+            };
+          } catch (err) {
+            if (err?.message?.toLowerCase()?.includes("encountered")) {
+              this["~standard"].async = true;
+            }
+            ctx.common = {
+              issues: [],
+              async: true
+            };
+          }
+        }
+        return this._parseAsync({ data, path: [], parent: ctx }).then((result) => (0, parseUtil_js_1.isValid)(result) ? {
+          value: result.value
+        } : {
+          issues: ctx.common.issues
+        });
+      }
+      async parseAsync(data, params) {
+        const result = await this.safeParseAsync(data, params);
+        if (result.success)
+          return result.data;
+        throw result.error;
+      }
+      async safeParseAsync(data, params) {
+        const ctx = {
+          common: {
+            issues: [],
+            contextualErrorMap: params?.errorMap,
+            async: true
+          },
+          path: params?.path || [],
+          schemaErrorMap: this._def.errorMap,
+          parent: null,
+          data,
+          parsedType: (0, util_js_1.getParsedType)(data)
+        };
+        const maybeAsyncResult = this._parse({ data, path: ctx.path, parent: ctx });
+        const result = await ((0, parseUtil_js_1.isAsync)(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
+        return handleResult(ctx, result);
+      }
+      refine(check, message) {
+        const getIssueProperties = (val) => {
+          if (typeof message === "string" || typeof message === "undefined") {
+            return { message };
+          } else if (typeof message === "function") {
+            return message(val);
+          } else {
+            return message;
+          }
+        };
+        return this._refinement((val, ctx) => {
+          const result = check(val);
+          const setError = () => ctx.addIssue({
+            code: ZodError_js_1.ZodIssueCode.custom,
+            ...getIssueProperties(val)
+          });
+          if (typeof Promise !== "undefined" && result instanceof Promise) {
+            return result.then((data) => {
+              if (!data) {
+                setError();
+                return false;
+              } else {
+                return true;
+              }
+            });
+          }
+          if (!result) {
+            setError();
+            return false;
+          } else {
+            return true;
+          }
+        });
+      }
+      refinement(check, refinementData) {
+        return this._refinement((val, ctx) => {
+          if (!check(val)) {
+            ctx.addIssue(typeof refinementData === "function" ? refinementData(val, ctx) : refinementData);
+            return false;
+          } else {
+            return true;
+          }
+        });
+      }
+      _refinement(refinement) {
+        return new ZodEffects({
+          schema: this,
+          typeName: ZodFirstPartyTypeKind.ZodEffects,
+          effect: { type: "refinement", refinement }
+        });
+      }
+      superRefine(refinement) {
+        return this._refinement(refinement);
+      }
+      constructor(def) {
+        this.spa = this.safeParseAsync;
+        this._def = def;
+        this.parse = this.parse.bind(this);
+        this.safeParse = this.safeParse.bind(this);
+        this.parseAsync = this.parseAsync.bind(this);
+        this.safeParseAsync = this.safeParseAsync.bind(this);
+        this.spa = this.spa.bind(this);
+        this.refine = this.refine.bind(this);
+        this.refinement = this.refinement.bind(this);
+        this.superRefine = this.superRefine.bind(this);
+        this.optional = this.optional.bind(this);
+        this.nullable = this.nullable.bind(this);
+        this.nullish = this.nullish.bind(this);
+        this.array = this.array.bind(this);
+        this.promise = this.promise.bind(this);
+        this.or = this.or.bind(this);
+        this.and = this.and.bind(this);
+        this.transform = this.transform.bind(this);
+        this.brand = this.brand.bind(this);
+        this.default = this.default.bind(this);
+        this.catch = this.catch.bind(this);
+        this.describe = this.describe.bind(this);
+        this.pipe = this.pipe.bind(this);
+        this.readonly = this.readonly.bind(this);
+        this.isNullable = this.isNullable.bind(this);
+        this.isOptional = this.isOptional.bind(this);
+        this["~standard"] = {
+          version: 1,
+          vendor: "zod",
+          validate: (data) => this["~validate"](data)
+        };
+      }
+      optional() {
+        return ZodOptional.create(this, this._def);
+      }
+      nullable() {
+        return ZodNullable.create(this, this._def);
+      }
+      nullish() {
+        return this.nullable().optional();
+      }
+      array() {
+        return ZodArray.create(this);
+      }
+      promise() {
+        return ZodPromise.create(this, this._def);
+      }
+      or(option) {
+        return ZodUnion.create([this, option], this._def);
+      }
+      and(incoming) {
+        return ZodIntersection.create(this, incoming, this._def);
+      }
+      transform(transform) {
+        return new ZodEffects({
+          ...processCreateParams(this._def),
+          schema: this,
+          typeName: ZodFirstPartyTypeKind.ZodEffects,
+          effect: { type: "transform", transform }
+        });
+      }
+      default(def) {
+        const defaultValueFunc = typeof def === "function" ? def : () => def;
+        return new ZodDefault({
+          ...processCreateParams(this._def),
+          innerType: this,
+          defaultValue: defaultValueFunc,
+          typeName: ZodFirstPartyTypeKind.ZodDefault
+        });
+      }
+      brand() {
+        return new ZodBranded({
+          typeName: ZodFirstPartyTypeKind.ZodBranded,
+          type: this,
+          ...processCreateParams(this._def)
+        });
+      }
+      catch(def) {
+        const catchValueFunc = typeof def === "function" ? def : () => def;
+        return new ZodCatch({
+          ...processCreateParams(this._def),
+          innerType: this,
+          catchValue: catchValueFunc,
+          typeName: ZodFirstPartyTypeKind.ZodCatch
+        });
+      }
+      describe(description) {
+        const This = this.constructor;
+        return new This({
+          ...this._def,
+          description
+        });
+      }
+      pipe(target) {
+        return ZodPipeline.create(this, target);
+      }
+      readonly() {
+        return ZodReadonly.create(this);
+      }
+      isOptional() {
+        return this.safeParse(void 0).success;
+      }
+      isNullable() {
+        return this.safeParse(null).success;
+      }
+    };
+    exports.ZodType = ZodType;
+    exports.Schema = ZodType;
+    exports.ZodSchema = ZodType;
+    var cuidRegex = /^c[^\s-]{8,}$/i;
+    var cuid2Regex = /^[0-9a-z]+$/;
+    var ulidRegex = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
+    var uuidRegex = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i;
+    var nanoidRegex = /^[a-z0-9_-]{21}$/i;
+    var jwtRegex = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/;
+    var durationRegex = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
+    var emailRegex = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i;
+    var _emojiRegex = `^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$`;
+    var emojiRegex;
+    var ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
+    var ipv4CidrRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/;
+    var ipv6Regex = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/;
+    var ipv6CidrRegex = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/;
+    var base64Regex = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/;
+    var base64urlRegex = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/;
+    var dateRegexSource = `((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))`;
+    var dateRegex = new RegExp(`^${dateRegexSource}$`);
+    function timeRegexSource(args) {
+      let secondsRegexSource = `[0-5]\\d`;
+      if (args.precision) {
+        secondsRegexSource = `${secondsRegexSource}\\.\\d{${args.precision}}`;
+      } else if (args.precision == null) {
+        secondsRegexSource = `${secondsRegexSource}(\\.\\d+)?`;
+      }
+      const secondsQuantifier = args.precision ? "+" : "?";
+      return `([01]\\d|2[0-3]):[0-5]\\d(:${secondsRegexSource})${secondsQuantifier}`;
+    }
+    function timeRegex(args) {
+      return new RegExp(`^${timeRegexSource(args)}$`);
+    }
+    function datetimeRegex(args) {
+      let regex = `${dateRegexSource}T${timeRegexSource(args)}`;
+      const opts = [];
+      opts.push(args.local ? `Z?` : `Z`);
+      if (args.offset)
+        opts.push(`([+-]\\d{2}:?\\d{2})`);
+      regex = `${regex}(${opts.join("|")})`;
+      return new RegExp(`^${regex}$`);
+    }
+    function isValidIP(ip, version) {
+      if ((version === "v4" || !version) && ipv4Regex.test(ip)) {
+        return true;
+      }
+      if ((version === "v6" || !version) && ipv6Regex.test(ip)) {
+        return true;
+      }
+      return false;
+    }
+    function isValidJWT(jwt, alg) {
+      if (!jwtRegex.test(jwt))
+        return false;
+      try {
+        const [header] = jwt.split(".");
+        if (!header)
+          return false;
+        const base64 = header.replace(/-/g, "+").replace(/_/g, "/").padEnd(header.length + (4 - header.length % 4) % 4, "=");
+        const decoded = JSON.parse(atob(base64));
+        if (typeof decoded !== "object" || decoded === null)
+          return false;
+        if ("typ" in decoded && decoded?.typ !== "JWT")
+          return false;
+        if (!decoded.alg)
+          return false;
+        if (alg && decoded.alg !== alg)
+          return false;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    function isValidCidr(ip, version) {
+      if ((version === "v4" || !version) && ipv4CidrRegex.test(ip)) {
+        return true;
+      }
+      if ((version === "v6" || !version) && ipv6CidrRegex.test(ip)) {
+        return true;
+      }
+      return false;
+    }
+    var ZodString = class _ZodString extends ZodType {
+      _parse(input) {
+        if (this._def.coerce) {
+          input.data = String(input.data);
+        }
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.string) {
+          const ctx2 = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx2, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.string,
+            received: ctx2.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const status = new parseUtil_js_1.ParseStatus();
+        let ctx = void 0;
+        for (const check of this._def.checks) {
+          if (check.kind === "min") {
+            if (input.data.length < check.value) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_small,
+                minimum: check.value,
+                type: "string",
+                inclusive: true,
+                exact: false,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "max") {
+            if (input.data.length > check.value) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_big,
+                maximum: check.value,
+                type: "string",
+                inclusive: true,
+                exact: false,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "length") {
+            const tooBig = input.data.length > check.value;
+            const tooSmall = input.data.length < check.value;
+            if (tooBig || tooSmall) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              if (tooBig) {
+                (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                  code: ZodError_js_1.ZodIssueCode.too_big,
+                  maximum: check.value,
+                  type: "string",
+                  inclusive: true,
+                  exact: true,
+                  message: check.message
+                });
+              } else if (tooSmall) {
+                (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                  code: ZodError_js_1.ZodIssueCode.too_small,
+                  minimum: check.value,
+                  type: "string",
+                  inclusive: true,
+                  exact: true,
+                  message: check.message
+                });
+              }
+              status.dirty();
+            }
+          } else if (check.kind === "email") {
+            if (!emailRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "email",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "emoji") {
+            if (!emojiRegex) {
+              emojiRegex = new RegExp(_emojiRegex, "u");
+            }
+            if (!emojiRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "emoji",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "uuid") {
+            if (!uuidRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "uuid",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "nanoid") {
+            if (!nanoidRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "nanoid",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "cuid") {
+            if (!cuidRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "cuid",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "cuid2") {
+            if (!cuid2Regex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "cuid2",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "ulid") {
+            if (!ulidRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "ulid",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "url") {
+            try {
+              new URL(input.data);
+            } catch {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "url",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "regex") {
+            check.regex.lastIndex = 0;
+            const testResult = check.regex.test(input.data);
+            if (!testResult) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "regex",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "trim") {
+            input.data = input.data.trim();
+          } else if (check.kind === "includes") {
+            if (!input.data.includes(check.value, check.position)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: { includes: check.value, position: check.position },
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "toLowerCase") {
+            input.data = input.data.toLowerCase();
+          } else if (check.kind === "toUpperCase") {
+            input.data = input.data.toUpperCase();
+          } else if (check.kind === "startsWith") {
+            if (!input.data.startsWith(check.value)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: { startsWith: check.value },
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "endsWith") {
+            if (!input.data.endsWith(check.value)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: { endsWith: check.value },
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "datetime") {
+            const regex = datetimeRegex(check);
+            if (!regex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: "datetime",
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "date") {
+            const regex = dateRegex;
+            if (!regex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: "date",
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "time") {
+            const regex = timeRegex(check);
+            if (!regex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                validation: "time",
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "duration") {
+            if (!durationRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "duration",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "ip") {
+            if (!isValidIP(input.data, check.version)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "ip",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "jwt") {
+            if (!isValidJWT(input.data, check.alg)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "jwt",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "cidr") {
+            if (!isValidCidr(input.data, check.version)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "cidr",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "base64") {
+            if (!base64Regex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "base64",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "base64url") {
+            if (!base64urlRegex.test(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                validation: "base64url",
+                code: ZodError_js_1.ZodIssueCode.invalid_string,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else {
+            util_js_1.util.assertNever(check);
+          }
+        }
+        return { status: status.value, value: input.data };
+      }
+      _regex(regex, validation, message) {
+        return this.refinement((data) => regex.test(data), {
+          validation,
+          code: ZodError_js_1.ZodIssueCode.invalid_string,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      _addCheck(check) {
+        return new _ZodString({
+          ...this._def,
+          checks: [...this._def.checks, check]
+        });
+      }
+      email(message) {
+        return this._addCheck({ kind: "email", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      url(message) {
+        return this._addCheck({ kind: "url", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      emoji(message) {
+        return this._addCheck({ kind: "emoji", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      uuid(message) {
+        return this._addCheck({ kind: "uuid", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      nanoid(message) {
+        return this._addCheck({ kind: "nanoid", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      cuid(message) {
+        return this._addCheck({ kind: "cuid", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      cuid2(message) {
+        return this._addCheck({ kind: "cuid2", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      ulid(message) {
+        return this._addCheck({ kind: "ulid", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      base64(message) {
+        return this._addCheck({ kind: "base64", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      base64url(message) {
+        return this._addCheck({
+          kind: "base64url",
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      jwt(options) {
+        return this._addCheck({ kind: "jwt", ...errorUtil_js_1.errorUtil.errToObj(options) });
+      }
+      ip(options) {
+        return this._addCheck({ kind: "ip", ...errorUtil_js_1.errorUtil.errToObj(options) });
+      }
+      cidr(options) {
+        return this._addCheck({ kind: "cidr", ...errorUtil_js_1.errorUtil.errToObj(options) });
+      }
+      datetime(options) {
+        if (typeof options === "string") {
+          return this._addCheck({
+            kind: "datetime",
+            precision: null,
+            offset: false,
+            local: false,
+            message: options
+          });
+        }
+        return this._addCheck({
+          kind: "datetime",
+          precision: typeof options?.precision === "undefined" ? null : options?.precision,
+          offset: options?.offset ?? false,
+          local: options?.local ?? false,
+          ...errorUtil_js_1.errorUtil.errToObj(options?.message)
+        });
+      }
+      date(message) {
+        return this._addCheck({ kind: "date", message });
+      }
+      time(options) {
+        if (typeof options === "string") {
+          return this._addCheck({
+            kind: "time",
+            precision: null,
+            message: options
+          });
+        }
+        return this._addCheck({
+          kind: "time",
+          precision: typeof options?.precision === "undefined" ? null : options?.precision,
+          ...errorUtil_js_1.errorUtil.errToObj(options?.message)
+        });
+      }
+      duration(message) {
+        return this._addCheck({ kind: "duration", ...errorUtil_js_1.errorUtil.errToObj(message) });
+      }
+      regex(regex, message) {
+        return this._addCheck({
+          kind: "regex",
+          regex,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      includes(value, options) {
+        return this._addCheck({
+          kind: "includes",
+          value,
+          position: options?.position,
+          ...errorUtil_js_1.errorUtil.errToObj(options?.message)
+        });
+      }
+      startsWith(value, message) {
+        return this._addCheck({
+          kind: "startsWith",
+          value,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      endsWith(value, message) {
+        return this._addCheck({
+          kind: "endsWith",
+          value,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      min(minLength, message) {
+        return this._addCheck({
+          kind: "min",
+          value: minLength,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      max(maxLength, message) {
+        return this._addCheck({
+          kind: "max",
+          value: maxLength,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      length(len, message) {
+        return this._addCheck({
+          kind: "length",
+          value: len,
+          ...errorUtil_js_1.errorUtil.errToObj(message)
+        });
+      }
+      /**
+       * Equivalent to `.min(1)`
+       */
+      nonempty(message) {
+        return this.min(1, errorUtil_js_1.errorUtil.errToObj(message));
+      }
+      trim() {
+        return new _ZodString({
+          ...this._def,
+          checks: [...this._def.checks, { kind: "trim" }]
+        });
+      }
+      toLowerCase() {
+        return new _ZodString({
+          ...this._def,
+          checks: [...this._def.checks, { kind: "toLowerCase" }]
+        });
+      }
+      toUpperCase() {
+        return new _ZodString({
+          ...this._def,
+          checks: [...this._def.checks, { kind: "toUpperCase" }]
+        });
+      }
+      get isDatetime() {
+        return !!this._def.checks.find((ch) => ch.kind === "datetime");
+      }
+      get isDate() {
+        return !!this._def.checks.find((ch) => ch.kind === "date");
+      }
+      get isTime() {
+        return !!this._def.checks.find((ch) => ch.kind === "time");
+      }
+      get isDuration() {
+        return !!this._def.checks.find((ch) => ch.kind === "duration");
+      }
+      get isEmail() {
+        return !!this._def.checks.find((ch) => ch.kind === "email");
+      }
+      get isURL() {
+        return !!this._def.checks.find((ch) => ch.kind === "url");
+      }
+      get isEmoji() {
+        return !!this._def.checks.find((ch) => ch.kind === "emoji");
+      }
+      get isUUID() {
+        return !!this._def.checks.find((ch) => ch.kind === "uuid");
+      }
+      get isNANOID() {
+        return !!this._def.checks.find((ch) => ch.kind === "nanoid");
+      }
+      get isCUID() {
+        return !!this._def.checks.find((ch) => ch.kind === "cuid");
+      }
+      get isCUID2() {
+        return !!this._def.checks.find((ch) => ch.kind === "cuid2");
+      }
+      get isULID() {
+        return !!this._def.checks.find((ch) => ch.kind === "ulid");
+      }
+      get isIP() {
+        return !!this._def.checks.find((ch) => ch.kind === "ip");
+      }
+      get isCIDR() {
+        return !!this._def.checks.find((ch) => ch.kind === "cidr");
+      }
+      get isBase64() {
+        return !!this._def.checks.find((ch) => ch.kind === "base64");
+      }
+      get isBase64url() {
+        return !!this._def.checks.find((ch) => ch.kind === "base64url");
+      }
+      get minLength() {
+        let min2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "min") {
+            if (min2 === null || ch.value > min2)
+              min2 = ch.value;
+          }
+        }
+        return min2;
+      }
+      get maxLength() {
+        let max2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "max") {
+            if (max2 === null || ch.value < max2)
+              max2 = ch.value;
+          }
+        }
+        return max2;
+      }
+    };
+    exports.ZodString = ZodString;
+    ZodString.create = (params) => {
+      return new ZodString({
+        checks: [],
+        typeName: ZodFirstPartyTypeKind.ZodString,
+        coerce: params?.coerce ?? false,
+        ...processCreateParams(params)
+      });
+    };
+    function floatSafeRemainder(val, step) {
+      const valDecCount = (val.toString().split(".")[1] || "").length;
+      const stepDecCount = (step.toString().split(".")[1] || "").length;
+      const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
+      const valInt = Number.parseInt(val.toFixed(decCount).replace(".", ""));
+      const stepInt = Number.parseInt(step.toFixed(decCount).replace(".", ""));
+      return valInt % stepInt / 10 ** decCount;
+    }
+    var ZodNumber = class _ZodNumber extends ZodType {
+      constructor() {
+        super(...arguments);
+        this.min = this.gte;
+        this.max = this.lte;
+        this.step = this.multipleOf;
+      }
+      _parse(input) {
+        if (this._def.coerce) {
+          input.data = Number(input.data);
+        }
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.number) {
+          const ctx2 = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx2, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.number,
+            received: ctx2.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        let ctx = void 0;
+        const status = new parseUtil_js_1.ParseStatus();
+        for (const check of this._def.checks) {
+          if (check.kind === "int") {
+            if (!util_js_1.util.isInteger(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.invalid_type,
+                expected: "integer",
+                received: "float",
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "min") {
+            const tooSmall = check.inclusive ? input.data < check.value : input.data <= check.value;
+            if (tooSmall) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_small,
+                minimum: check.value,
+                type: "number",
+                inclusive: check.inclusive,
+                exact: false,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "max") {
+            const tooBig = check.inclusive ? input.data > check.value : input.data >= check.value;
+            if (tooBig) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_big,
+                maximum: check.value,
+                type: "number",
+                inclusive: check.inclusive,
+                exact: false,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "multipleOf") {
+            if (floatSafeRemainder(input.data, check.value) !== 0) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.not_multiple_of,
+                multipleOf: check.value,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "finite") {
+            if (!Number.isFinite(input.data)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.not_finite,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else {
+            util_js_1.util.assertNever(check);
+          }
+        }
+        return { status: status.value, value: input.data };
+      }
+      gte(value, message) {
+        return this.setLimit("min", value, true, errorUtil_js_1.errorUtil.toString(message));
+      }
+      gt(value, message) {
+        return this.setLimit("min", value, false, errorUtil_js_1.errorUtil.toString(message));
+      }
+      lte(value, message) {
+        return this.setLimit("max", value, true, errorUtil_js_1.errorUtil.toString(message));
+      }
+      lt(value, message) {
+        return this.setLimit("max", value, false, errorUtil_js_1.errorUtil.toString(message));
+      }
+      setLimit(kind, value, inclusive, message) {
+        return new _ZodNumber({
+          ...this._def,
+          checks: [
+            ...this._def.checks,
+            {
+              kind,
+              value,
+              inclusive,
+              message: errorUtil_js_1.errorUtil.toString(message)
+            }
+          ]
+        });
+      }
+      _addCheck(check) {
+        return new _ZodNumber({
+          ...this._def,
+          checks: [...this._def.checks, check]
+        });
+      }
+      int(message) {
+        return this._addCheck({
+          kind: "int",
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      positive(message) {
+        return this._addCheck({
+          kind: "min",
+          value: 0,
+          inclusive: false,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      negative(message) {
+        return this._addCheck({
+          kind: "max",
+          value: 0,
+          inclusive: false,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      nonpositive(message) {
+        return this._addCheck({
+          kind: "max",
+          value: 0,
+          inclusive: true,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      nonnegative(message) {
+        return this._addCheck({
+          kind: "min",
+          value: 0,
+          inclusive: true,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      multipleOf(value, message) {
+        return this._addCheck({
+          kind: "multipleOf",
+          value,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      finite(message) {
+        return this._addCheck({
+          kind: "finite",
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      safe(message) {
+        return this._addCheck({
+          kind: "min",
+          inclusive: true,
+          value: Number.MIN_SAFE_INTEGER,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        })._addCheck({
+          kind: "max",
+          inclusive: true,
+          value: Number.MAX_SAFE_INTEGER,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      get minValue() {
+        let min2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "min") {
+            if (min2 === null || ch.value > min2)
+              min2 = ch.value;
+          }
+        }
+        return min2;
+      }
+      get maxValue() {
+        let max2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "max") {
+            if (max2 === null || ch.value < max2)
+              max2 = ch.value;
+          }
+        }
+        return max2;
+      }
+      get isInt() {
+        return !!this._def.checks.find((ch) => ch.kind === "int" || ch.kind === "multipleOf" && util_js_1.util.isInteger(ch.value));
+      }
+      get isFinite() {
+        let max2 = null;
+        let min2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "finite" || ch.kind === "int" || ch.kind === "multipleOf") {
+            return true;
+          } else if (ch.kind === "min") {
+            if (min2 === null || ch.value > min2)
+              min2 = ch.value;
+          } else if (ch.kind === "max") {
+            if (max2 === null || ch.value < max2)
+              max2 = ch.value;
+          }
+        }
+        return Number.isFinite(min2) && Number.isFinite(max2);
+      }
+    };
+    exports.ZodNumber = ZodNumber;
+    ZodNumber.create = (params) => {
+      return new ZodNumber({
+        checks: [],
+        typeName: ZodFirstPartyTypeKind.ZodNumber,
+        coerce: params?.coerce || false,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodBigInt = class _ZodBigInt extends ZodType {
+      constructor() {
+        super(...arguments);
+        this.min = this.gte;
+        this.max = this.lte;
+      }
+      _parse(input) {
+        if (this._def.coerce) {
+          try {
+            input.data = BigInt(input.data);
+          } catch {
+            return this._getInvalidInput(input);
+          }
+        }
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.bigint) {
+          return this._getInvalidInput(input);
+        }
+        let ctx = void 0;
+        const status = new parseUtil_js_1.ParseStatus();
+        for (const check of this._def.checks) {
+          if (check.kind === "min") {
+            const tooSmall = check.inclusive ? input.data < check.value : input.data <= check.value;
+            if (tooSmall) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_small,
+                type: "bigint",
+                minimum: check.value,
+                inclusive: check.inclusive,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "max") {
+            const tooBig = check.inclusive ? input.data > check.value : input.data >= check.value;
+            if (tooBig) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_big,
+                type: "bigint",
+                maximum: check.value,
+                inclusive: check.inclusive,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "multipleOf") {
+            if (input.data % check.value !== BigInt(0)) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.not_multiple_of,
+                multipleOf: check.value,
+                message: check.message
+              });
+              status.dirty();
+            }
+          } else {
+            util_js_1.util.assertNever(check);
+          }
+        }
+        return { status: status.value, value: input.data };
+      }
+      _getInvalidInput(input) {
+        const ctx = this._getOrReturnCtx(input);
+        (0, parseUtil_js_1.addIssueToContext)(ctx, {
+          code: ZodError_js_1.ZodIssueCode.invalid_type,
+          expected: util_js_1.ZodParsedType.bigint,
+          received: ctx.parsedType
+        });
+        return parseUtil_js_1.INVALID;
+      }
+      gte(value, message) {
+        return this.setLimit("min", value, true, errorUtil_js_1.errorUtil.toString(message));
+      }
+      gt(value, message) {
+        return this.setLimit("min", value, false, errorUtil_js_1.errorUtil.toString(message));
+      }
+      lte(value, message) {
+        return this.setLimit("max", value, true, errorUtil_js_1.errorUtil.toString(message));
+      }
+      lt(value, message) {
+        return this.setLimit("max", value, false, errorUtil_js_1.errorUtil.toString(message));
+      }
+      setLimit(kind, value, inclusive, message) {
+        return new _ZodBigInt({
+          ...this._def,
+          checks: [
+            ...this._def.checks,
+            {
+              kind,
+              value,
+              inclusive,
+              message: errorUtil_js_1.errorUtil.toString(message)
+            }
+          ]
+        });
+      }
+      _addCheck(check) {
+        return new _ZodBigInt({
+          ...this._def,
+          checks: [...this._def.checks, check]
+        });
+      }
+      positive(message) {
+        return this._addCheck({
+          kind: "min",
+          value: BigInt(0),
+          inclusive: false,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      negative(message) {
+        return this._addCheck({
+          kind: "max",
+          value: BigInt(0),
+          inclusive: false,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      nonpositive(message) {
+        return this._addCheck({
+          kind: "max",
+          value: BigInt(0),
+          inclusive: true,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      nonnegative(message) {
+        return this._addCheck({
+          kind: "min",
+          value: BigInt(0),
+          inclusive: true,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      multipleOf(value, message) {
+        return this._addCheck({
+          kind: "multipleOf",
+          value,
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      get minValue() {
+        let min2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "min") {
+            if (min2 === null || ch.value > min2)
+              min2 = ch.value;
+          }
+        }
+        return min2;
+      }
+      get maxValue() {
+        let max2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "max") {
+            if (max2 === null || ch.value < max2)
+              max2 = ch.value;
+          }
+        }
+        return max2;
+      }
+    };
+    exports.ZodBigInt = ZodBigInt;
+    ZodBigInt.create = (params) => {
+      return new ZodBigInt({
+        checks: [],
+        typeName: ZodFirstPartyTypeKind.ZodBigInt,
+        coerce: params?.coerce ?? false,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodBoolean = class extends ZodType {
+      _parse(input) {
+        if (this._def.coerce) {
+          input.data = Boolean(input.data);
+        }
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.boolean) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.boolean,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodBoolean = ZodBoolean;
+    ZodBoolean.create = (params) => {
+      return new ZodBoolean({
+        typeName: ZodFirstPartyTypeKind.ZodBoolean,
+        coerce: params?.coerce || false,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodDate = class _ZodDate extends ZodType {
+      _parse(input) {
+        if (this._def.coerce) {
+          input.data = new Date(input.data);
+        }
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.date) {
+          const ctx2 = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx2, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.date,
+            received: ctx2.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (Number.isNaN(input.data.getTime())) {
+          const ctx2 = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx2, {
+            code: ZodError_js_1.ZodIssueCode.invalid_date
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const status = new parseUtil_js_1.ParseStatus();
+        let ctx = void 0;
+        for (const check of this._def.checks) {
+          if (check.kind === "min") {
+            if (input.data.getTime() < check.value) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_small,
+                message: check.message,
+                inclusive: true,
+                exact: false,
+                minimum: check.value,
+                type: "date"
+              });
+              status.dirty();
+            }
+          } else if (check.kind === "max") {
+            if (input.data.getTime() > check.value) {
+              ctx = this._getOrReturnCtx(input, ctx);
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.too_big,
+                message: check.message,
+                inclusive: true,
+                exact: false,
+                maximum: check.value,
+                type: "date"
+              });
+              status.dirty();
+            }
+          } else {
+            util_js_1.util.assertNever(check);
+          }
+        }
+        return {
+          status: status.value,
+          value: new Date(input.data.getTime())
+        };
+      }
+      _addCheck(check) {
+        return new _ZodDate({
+          ...this._def,
+          checks: [...this._def.checks, check]
+        });
+      }
+      min(minDate, message) {
+        return this._addCheck({
+          kind: "min",
+          value: minDate.getTime(),
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      max(maxDate, message) {
+        return this._addCheck({
+          kind: "max",
+          value: maxDate.getTime(),
+          message: errorUtil_js_1.errorUtil.toString(message)
+        });
+      }
+      get minDate() {
+        let min2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "min") {
+            if (min2 === null || ch.value > min2)
+              min2 = ch.value;
+          }
+        }
+        return min2 != null ? new Date(min2) : null;
+      }
+      get maxDate() {
+        let max2 = null;
+        for (const ch of this._def.checks) {
+          if (ch.kind === "max") {
+            if (max2 === null || ch.value < max2)
+              max2 = ch.value;
+          }
+        }
+        return max2 != null ? new Date(max2) : null;
+      }
+    };
+    exports.ZodDate = ZodDate;
+    ZodDate.create = (params) => {
+      return new ZodDate({
+        checks: [],
+        coerce: params?.coerce || false,
+        typeName: ZodFirstPartyTypeKind.ZodDate,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodSymbol = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.symbol) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.symbol,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodSymbol = ZodSymbol;
+    ZodSymbol.create = (params) => {
+      return new ZodSymbol({
+        typeName: ZodFirstPartyTypeKind.ZodSymbol,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodUndefined = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.undefined) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.undefined,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodUndefined = ZodUndefined;
+    ZodUndefined.create = (params) => {
+      return new ZodUndefined({
+        typeName: ZodFirstPartyTypeKind.ZodUndefined,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodNull = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.null) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.null,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodNull = ZodNull;
+    ZodNull.create = (params) => {
+      return new ZodNull({
+        typeName: ZodFirstPartyTypeKind.ZodNull,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodAny = class extends ZodType {
+      constructor() {
+        super(...arguments);
+        this._any = true;
+      }
+      _parse(input) {
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodAny = ZodAny;
+    ZodAny.create = (params) => {
+      return new ZodAny({
+        typeName: ZodFirstPartyTypeKind.ZodAny,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodUnknown = class extends ZodType {
+      constructor() {
+        super(...arguments);
+        this._unknown = true;
+      }
+      _parse(input) {
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodUnknown = ZodUnknown;
+    ZodUnknown.create = (params) => {
+      return new ZodUnknown({
+        typeName: ZodFirstPartyTypeKind.ZodUnknown,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodNever = class extends ZodType {
+      _parse(input) {
+        const ctx = this._getOrReturnCtx(input);
+        (0, parseUtil_js_1.addIssueToContext)(ctx, {
+          code: ZodError_js_1.ZodIssueCode.invalid_type,
+          expected: util_js_1.ZodParsedType.never,
+          received: ctx.parsedType
+        });
+        return parseUtil_js_1.INVALID;
+      }
+    };
+    exports.ZodNever = ZodNever;
+    ZodNever.create = (params) => {
+      return new ZodNever({
+        typeName: ZodFirstPartyTypeKind.ZodNever,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodVoid = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.undefined) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.void,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+    };
+    exports.ZodVoid = ZodVoid;
+    ZodVoid.create = (params) => {
+      return new ZodVoid({
+        typeName: ZodFirstPartyTypeKind.ZodVoid,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodArray = class _ZodArray extends ZodType {
+      _parse(input) {
+        const { ctx, status } = this._processInputParams(input);
+        const def = this._def;
+        if (ctx.parsedType !== util_js_1.ZodParsedType.array) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.array,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (def.exactLength !== null) {
+          const tooBig = ctx.data.length > def.exactLength.value;
+          const tooSmall = ctx.data.length < def.exactLength.value;
+          if (tooBig || tooSmall) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: tooBig ? ZodError_js_1.ZodIssueCode.too_big : ZodError_js_1.ZodIssueCode.too_small,
+              minimum: tooSmall ? def.exactLength.value : void 0,
+              maximum: tooBig ? def.exactLength.value : void 0,
+              type: "array",
+              inclusive: true,
+              exact: true,
+              message: def.exactLength.message
+            });
+            status.dirty();
+          }
+        }
+        if (def.minLength !== null) {
+          if (ctx.data.length < def.minLength.value) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: ZodError_js_1.ZodIssueCode.too_small,
+              minimum: def.minLength.value,
+              type: "array",
+              inclusive: true,
+              exact: false,
+              message: def.minLength.message
+            });
+            status.dirty();
+          }
+        }
+        if (def.maxLength !== null) {
+          if (ctx.data.length > def.maxLength.value) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: ZodError_js_1.ZodIssueCode.too_big,
+              maximum: def.maxLength.value,
+              type: "array",
+              inclusive: true,
+              exact: false,
+              message: def.maxLength.message
+            });
+            status.dirty();
+          }
+        }
+        if (ctx.common.async) {
+          return Promise.all([...ctx.data].map((item, i2) => {
+            return def.type._parseAsync(new ParseInputLazyPath(ctx, item, ctx.path, i2));
+          })).then((result2) => {
+            return parseUtil_js_1.ParseStatus.mergeArray(status, result2);
+          });
+        }
+        const result = [...ctx.data].map((item, i2) => {
+          return def.type._parseSync(new ParseInputLazyPath(ctx, item, ctx.path, i2));
+        });
+        return parseUtil_js_1.ParseStatus.mergeArray(status, result);
+      }
+      get element() {
+        return this._def.type;
+      }
+      min(minLength, message) {
+        return new _ZodArray({
+          ...this._def,
+          minLength: { value: minLength, message: errorUtil_js_1.errorUtil.toString(message) }
+        });
+      }
+      max(maxLength, message) {
+        return new _ZodArray({
+          ...this._def,
+          maxLength: { value: maxLength, message: errorUtil_js_1.errorUtil.toString(message) }
+        });
+      }
+      length(len, message) {
+        return new _ZodArray({
+          ...this._def,
+          exactLength: { value: len, message: errorUtil_js_1.errorUtil.toString(message) }
+        });
+      }
+      nonempty(message) {
+        return this.min(1, message);
+      }
+    };
+    exports.ZodArray = ZodArray;
+    ZodArray.create = (schema, params) => {
+      return new ZodArray({
+        type: schema,
+        minLength: null,
+        maxLength: null,
+        exactLength: null,
+        typeName: ZodFirstPartyTypeKind.ZodArray,
+        ...processCreateParams(params)
+      });
+    };
+    function deepPartialify(schema) {
+      if (schema instanceof ZodObject) {
+        const newShape = {};
+        for (const key in schema.shape) {
+          const fieldSchema = schema.shape[key];
+          newShape[key] = ZodOptional.create(deepPartialify(fieldSchema));
+        }
+        return new ZodObject({
+          ...schema._def,
+          shape: () => newShape
+        });
+      } else if (schema instanceof ZodArray) {
+        return new ZodArray({
+          ...schema._def,
+          type: deepPartialify(schema.element)
+        });
+      } else if (schema instanceof ZodOptional) {
+        return ZodOptional.create(deepPartialify(schema.unwrap()));
+      } else if (schema instanceof ZodNullable) {
+        return ZodNullable.create(deepPartialify(schema.unwrap()));
+      } else if (schema instanceof ZodTuple) {
+        return ZodTuple.create(schema.items.map((item) => deepPartialify(item)));
+      } else {
+        return schema;
+      }
+    }
+    var ZodObject = class _ZodObject extends ZodType {
+      constructor() {
+        super(...arguments);
+        this._cached = null;
+        this.nonstrict = this.passthrough;
+        this.augment = this.extend;
+      }
+      _getCached() {
+        if (this._cached !== null)
+          return this._cached;
+        const shape = this._def.shape();
+        const keys = util_js_1.util.objectKeys(shape);
+        this._cached = { shape, keys };
+        return this._cached;
+      }
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.object) {
+          const ctx2 = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx2, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.object,
+            received: ctx2.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const { status, ctx } = this._processInputParams(input);
+        const { shape, keys: shapeKeys } = this._getCached();
+        const extraKeys = [];
+        if (!(this._def.catchall instanceof ZodNever && this._def.unknownKeys === "strip")) {
+          for (const key in ctx.data) {
+            if (!shapeKeys.includes(key)) {
+              extraKeys.push(key);
+            }
+          }
+        }
+        const pairs = [];
+        for (const key of shapeKeys) {
+          const keyValidator = shape[key];
+          const value = ctx.data[key];
+          pairs.push({
+            key: { status: "valid", value: key },
+            value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key)),
+            alwaysSet: key in ctx.data
+          });
+        }
+        if (this._def.catchall instanceof ZodNever) {
+          const unknownKeys = this._def.unknownKeys;
+          if (unknownKeys === "passthrough") {
+            for (const key of extraKeys) {
+              pairs.push({
+                key: { status: "valid", value: key },
+                value: { status: "valid", value: ctx.data[key] }
+              });
+            }
+          } else if (unknownKeys === "strict") {
+            if (extraKeys.length > 0) {
+              (0, parseUtil_js_1.addIssueToContext)(ctx, {
+                code: ZodError_js_1.ZodIssueCode.unrecognized_keys,
+                keys: extraKeys
+              });
+              status.dirty();
+            }
+          } else if (unknownKeys === "strip") {
+          } else {
+            throw new Error(`Internal ZodObject error: invalid unknownKeys value.`);
+          }
+        } else {
+          const catchall = this._def.catchall;
+          for (const key of extraKeys) {
+            const value = ctx.data[key];
+            pairs.push({
+              key: { status: "valid", value: key },
+              value: catchall._parse(
+                new ParseInputLazyPath(ctx, value, ctx.path, key)
+                //, ctx.child(key), value, getParsedType(value)
+              ),
+              alwaysSet: key in ctx.data
+            });
+          }
+        }
+        if (ctx.common.async) {
+          return Promise.resolve().then(async () => {
+            const syncPairs = [];
+            for (const pair of pairs) {
+              const key = await pair.key;
+              const value = await pair.value;
+              syncPairs.push({
+                key,
+                value,
+                alwaysSet: pair.alwaysSet
+              });
+            }
+            return syncPairs;
+          }).then((syncPairs) => {
+            return parseUtil_js_1.ParseStatus.mergeObjectSync(status, syncPairs);
+          });
+        } else {
+          return parseUtil_js_1.ParseStatus.mergeObjectSync(status, pairs);
+        }
+      }
+      get shape() {
+        return this._def.shape();
+      }
+      strict(message) {
+        errorUtil_js_1.errorUtil.errToObj;
+        return new _ZodObject({
+          ...this._def,
+          unknownKeys: "strict",
+          ...message !== void 0 ? {
+            errorMap: (issue, ctx) => {
+              const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
+              if (issue.code === "unrecognized_keys")
+                return {
+                  message: errorUtil_js_1.errorUtil.errToObj(message).message ?? defaultError
+                };
+              return {
+                message: defaultError
+              };
+            }
+          } : {}
+        });
+      }
+      strip() {
+        return new _ZodObject({
+          ...this._def,
+          unknownKeys: "strip"
+        });
+      }
+      passthrough() {
+        return new _ZodObject({
+          ...this._def,
+          unknownKeys: "passthrough"
+        });
+      }
+      // const AugmentFactory =
+      //   <Def extends ZodObjectDef>(def: Def) =>
+      //   <Augmentation extends ZodRawShape>(
+      //     augmentation: Augmentation
+      //   ): ZodObject<
+      //     extendShape<ReturnType<Def["shape"]>, Augmentation>,
+      //     Def["unknownKeys"],
+      //     Def["catchall"]
+      //   > => {
+      //     return new ZodObject({
+      //       ...def,
+      //       shape: () => ({
+      //         ...def.shape(),
+      //         ...augmentation,
+      //       }),
+      //     }) as any;
+      //   };
+      extend(augmentation) {
+        return new _ZodObject({
+          ...this._def,
+          shape: () => ({
+            ...this._def.shape(),
+            ...augmentation
+          })
+        });
+      }
+      /**
+       * Prior to zod@1.0.12 there was a bug in the
+       * inferred type of merged objects. Please
+       * upgrade if you are experiencing issues.
+       */
+      merge(merging) {
+        const merged = new _ZodObject({
+          unknownKeys: merging._def.unknownKeys,
+          catchall: merging._def.catchall,
+          shape: () => ({
+            ...this._def.shape(),
+            ...merging._def.shape()
+          }),
+          typeName: ZodFirstPartyTypeKind.ZodObject
+        });
+        return merged;
+      }
+      // merge<
+      //   Incoming extends AnyZodObject,
+      //   Augmentation extends Incoming["shape"],
+      //   NewOutput extends {
+      //     [k in keyof Augmentation | keyof Output]: k extends keyof Augmentation
+      //       ? Augmentation[k]["_output"]
+      //       : k extends keyof Output
+      //       ? Output[k]
+      //       : never;
+      //   },
+      //   NewInput extends {
+      //     [k in keyof Augmentation | keyof Input]: k extends keyof Augmentation
+      //       ? Augmentation[k]["_input"]
+      //       : k extends keyof Input
+      //       ? Input[k]
+      //       : never;
+      //   }
+      // >(
+      //   merging: Incoming
+      // ): ZodObject<
+      //   extendShape<T, ReturnType<Incoming["_def"]["shape"]>>,
+      //   Incoming["_def"]["unknownKeys"],
+      //   Incoming["_def"]["catchall"],
+      //   NewOutput,
+      //   NewInput
+      // > {
+      //   const merged: any = new ZodObject({
+      //     unknownKeys: merging._def.unknownKeys,
+      //     catchall: merging._def.catchall,
+      //     shape: () =>
+      //       objectUtil.mergeShapes(this._def.shape(), merging._def.shape()),
+      //     typeName: ZodFirstPartyTypeKind.ZodObject,
+      //   }) as any;
+      //   return merged;
+      // }
+      setKey(key, schema) {
+        return this.augment({ [key]: schema });
+      }
+      // merge<Incoming extends AnyZodObject>(
+      //   merging: Incoming
+      // ): //ZodObject<T & Incoming["_shape"], UnknownKeys, Catchall> = (merging) => {
+      // ZodObject<
+      //   extendShape<T, ReturnType<Incoming["_def"]["shape"]>>,
+      //   Incoming["_def"]["unknownKeys"],
+      //   Incoming["_def"]["catchall"]
+      // > {
+      //   // const mergedShape = objectUtil.mergeShapes(
+      //   //   this._def.shape(),
+      //   //   merging._def.shape()
+      //   // );
+      //   const merged: any = new ZodObject({
+      //     unknownKeys: merging._def.unknownKeys,
+      //     catchall: merging._def.catchall,
+      //     shape: () =>
+      //       objectUtil.mergeShapes(this._def.shape(), merging._def.shape()),
+      //     typeName: ZodFirstPartyTypeKind.ZodObject,
+      //   }) as any;
+      //   return merged;
+      // }
+      catchall(index) {
+        return new _ZodObject({
+          ...this._def,
+          catchall: index
+        });
+      }
+      pick(mask) {
+        const shape = {};
+        for (const key of util_js_1.util.objectKeys(mask)) {
+          if (mask[key] && this.shape[key]) {
+            shape[key] = this.shape[key];
+          }
+        }
+        return new _ZodObject({
+          ...this._def,
+          shape: () => shape
+        });
+      }
+      omit(mask) {
+        const shape = {};
+        for (const key of util_js_1.util.objectKeys(this.shape)) {
+          if (!mask[key]) {
+            shape[key] = this.shape[key];
+          }
+        }
+        return new _ZodObject({
+          ...this._def,
+          shape: () => shape
+        });
+      }
+      /**
+       * @deprecated
+       */
+      deepPartial() {
+        return deepPartialify(this);
+      }
+      partial(mask) {
+        const newShape = {};
+        for (const key of util_js_1.util.objectKeys(this.shape)) {
+          const fieldSchema = this.shape[key];
+          if (mask && !mask[key]) {
+            newShape[key] = fieldSchema;
+          } else {
+            newShape[key] = fieldSchema.optional();
+          }
+        }
+        return new _ZodObject({
+          ...this._def,
+          shape: () => newShape
+        });
+      }
+      required(mask) {
+        const newShape = {};
+        for (const key of util_js_1.util.objectKeys(this.shape)) {
+          if (mask && !mask[key]) {
+            newShape[key] = this.shape[key];
+          } else {
+            const fieldSchema = this.shape[key];
+            let newField = fieldSchema;
+            while (newField instanceof ZodOptional) {
+              newField = newField._def.innerType;
+            }
+            newShape[key] = newField;
+          }
+        }
+        return new _ZodObject({
+          ...this._def,
+          shape: () => newShape
+        });
+      }
+      keyof() {
+        return createZodEnum(util_js_1.util.objectKeys(this.shape));
+      }
+    };
+    exports.ZodObject = ZodObject;
+    ZodObject.create = (shape, params) => {
+      return new ZodObject({
+        shape: () => shape,
+        unknownKeys: "strip",
+        catchall: ZodNever.create(),
+        typeName: ZodFirstPartyTypeKind.ZodObject,
+        ...processCreateParams(params)
+      });
+    };
+    ZodObject.strictCreate = (shape, params) => {
+      return new ZodObject({
+        shape: () => shape,
+        unknownKeys: "strict",
+        catchall: ZodNever.create(),
+        typeName: ZodFirstPartyTypeKind.ZodObject,
+        ...processCreateParams(params)
+      });
+    };
+    ZodObject.lazycreate = (shape, params) => {
+      return new ZodObject({
+        shape,
+        unknownKeys: "strip",
+        catchall: ZodNever.create(),
+        typeName: ZodFirstPartyTypeKind.ZodObject,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodUnion = class extends ZodType {
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        const options = this._def.options;
+        function handleResults(results) {
+          for (const result of results) {
+            if (result.result.status === "valid") {
+              return result.result;
+            }
+          }
+          for (const result of results) {
+            if (result.result.status === "dirty") {
+              ctx.common.issues.push(...result.ctx.common.issues);
+              return result.result;
+            }
+          }
+          const unionErrors = results.map((result) => new ZodError_js_1.ZodError(result.ctx.common.issues));
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_union,
+            unionErrors
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (ctx.common.async) {
+          return Promise.all(options.map(async (option) => {
+            const childCtx = {
+              ...ctx,
+              common: {
+                ...ctx.common,
+                issues: []
+              },
+              parent: null
+            };
+            return {
+              result: await option._parseAsync({
+                data: ctx.data,
+                path: ctx.path,
+                parent: childCtx
+              }),
+              ctx: childCtx
+            };
+          })).then(handleResults);
+        } else {
+          let dirty = void 0;
+          const issues = [];
+          for (const option of options) {
+            const childCtx = {
+              ...ctx,
+              common: {
+                ...ctx.common,
+                issues: []
+              },
+              parent: null
+            };
+            const result = option._parseSync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: childCtx
+            });
+            if (result.status === "valid") {
+              return result;
+            } else if (result.status === "dirty" && !dirty) {
+              dirty = { result, ctx: childCtx };
+            }
+            if (childCtx.common.issues.length) {
+              issues.push(childCtx.common.issues);
+            }
+          }
+          if (dirty) {
+            ctx.common.issues.push(...dirty.ctx.common.issues);
+            return dirty.result;
+          }
+          const unionErrors = issues.map((issues2) => new ZodError_js_1.ZodError(issues2));
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_union,
+            unionErrors
+          });
+          return parseUtil_js_1.INVALID;
+        }
+      }
+      get options() {
+        return this._def.options;
+      }
+    };
+    exports.ZodUnion = ZodUnion;
+    ZodUnion.create = (types, params) => {
+      return new ZodUnion({
+        options: types,
+        typeName: ZodFirstPartyTypeKind.ZodUnion,
+        ...processCreateParams(params)
+      });
+    };
+    var getDiscriminator = (type) => {
+      if (type instanceof ZodLazy) {
+        return getDiscriminator(type.schema);
+      } else if (type instanceof ZodEffects) {
+        return getDiscriminator(type.innerType());
+      } else if (type instanceof ZodLiteral) {
+        return [type.value];
+      } else if (type instanceof ZodEnum) {
+        return type.options;
+      } else if (type instanceof ZodNativeEnum) {
+        return util_js_1.util.objectValues(type.enum);
+      } else if (type instanceof ZodDefault) {
+        return getDiscriminator(type._def.innerType);
+      } else if (type instanceof ZodUndefined) {
+        return [void 0];
+      } else if (type instanceof ZodNull) {
+        return [null];
+      } else if (type instanceof ZodOptional) {
+        return [void 0, ...getDiscriminator(type.unwrap())];
+      } else if (type instanceof ZodNullable) {
+        return [null, ...getDiscriminator(type.unwrap())];
+      } else if (type instanceof ZodBranded) {
+        return getDiscriminator(type.unwrap());
+      } else if (type instanceof ZodReadonly) {
+        return getDiscriminator(type.unwrap());
+      } else if (type instanceof ZodCatch) {
+        return getDiscriminator(type._def.innerType);
+      } else {
+        return [];
+      }
+    };
+    var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.object) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.object,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const discriminator = this.discriminator;
+        const discriminatorValue = ctx.data[discriminator];
+        const option = this.optionsMap.get(discriminatorValue);
+        if (!option) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_union_discriminator,
+            options: Array.from(this.optionsMap.keys()),
+            path: [discriminator]
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (ctx.common.async) {
+          return option._parseAsync({
+            data: ctx.data,
+            path: ctx.path,
+            parent: ctx
+          });
+        } else {
+          return option._parseSync({
+            data: ctx.data,
+            path: ctx.path,
+            parent: ctx
+          });
+        }
+      }
+      get discriminator() {
+        return this._def.discriminator;
+      }
+      get options() {
+        return this._def.options;
+      }
+      get optionsMap() {
+        return this._def.optionsMap;
+      }
+      /**
+       * The constructor of the discriminated union schema. Its behaviour is very similar to that of the normal z.union() constructor.
+       * However, it only allows a union of objects, all of which need to share a discriminator property. This property must
+       * have a different value for each object in the union.
+       * @param discriminator the name of the discriminator property
+       * @param types an array of object schemas
+       * @param params
+       */
+      static create(discriminator, options, params) {
+        const optionsMap = /* @__PURE__ */ new Map();
+        for (const type of options) {
+          const discriminatorValues = getDiscriminator(type.shape[discriminator]);
+          if (!discriminatorValues.length) {
+            throw new Error(`A discriminator value for key \`${discriminator}\` could not be extracted from all schema options`);
+          }
+          for (const value of discriminatorValues) {
+            if (optionsMap.has(value)) {
+              throw new Error(`Discriminator property ${String(discriminator)} has duplicate value ${String(value)}`);
+            }
+            optionsMap.set(value, type);
+          }
+        }
+        return new _ZodDiscriminatedUnion({
+          typeName: ZodFirstPartyTypeKind.ZodDiscriminatedUnion,
+          discriminator,
+          options,
+          optionsMap,
+          ...processCreateParams(params)
+        });
+      }
+    };
+    exports.ZodDiscriminatedUnion = ZodDiscriminatedUnion;
+    function mergeValues(a2, b) {
+      const aType = (0, util_js_1.getParsedType)(a2);
+      const bType = (0, util_js_1.getParsedType)(b);
+      if (a2 === b) {
+        return { valid: true, data: a2 };
+      } else if (aType === util_js_1.ZodParsedType.object && bType === util_js_1.ZodParsedType.object) {
+        const bKeys = util_js_1.util.objectKeys(b);
+        const sharedKeys = util_js_1.util.objectKeys(a2).filter((key) => bKeys.indexOf(key) !== -1);
+        const newObj = { ...a2, ...b };
+        for (const key of sharedKeys) {
+          const sharedValue = mergeValues(a2[key], b[key]);
+          if (!sharedValue.valid) {
+            return { valid: false };
+          }
+          newObj[key] = sharedValue.data;
+        }
+        return { valid: true, data: newObj };
+      } else if (aType === util_js_1.ZodParsedType.array && bType === util_js_1.ZodParsedType.array) {
+        if (a2.length !== b.length) {
+          return { valid: false };
+        }
+        const newArray = [];
+        for (let index = 0; index < a2.length; index++) {
+          const itemA = a2[index];
+          const itemB = b[index];
+          const sharedValue = mergeValues(itemA, itemB);
+          if (!sharedValue.valid) {
+            return { valid: false };
+          }
+          newArray.push(sharedValue.data);
+        }
+        return { valid: true, data: newArray };
+      } else if (aType === util_js_1.ZodParsedType.date && bType === util_js_1.ZodParsedType.date && +a2 === +b) {
+        return { valid: true, data: a2 };
+      } else {
+        return { valid: false };
+      }
+    }
+    var ZodIntersection = class extends ZodType {
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        const handleParsed = (parsedLeft, parsedRight) => {
+          if ((0, parseUtil_js_1.isAborted)(parsedLeft) || (0, parseUtil_js_1.isAborted)(parsedRight)) {
+            return parseUtil_js_1.INVALID;
+          }
+          const merged = mergeValues(parsedLeft.value, parsedRight.value);
+          if (!merged.valid) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: ZodError_js_1.ZodIssueCode.invalid_intersection_types
+            });
+            return parseUtil_js_1.INVALID;
+          }
+          if ((0, parseUtil_js_1.isDirty)(parsedLeft) || (0, parseUtil_js_1.isDirty)(parsedRight)) {
+            status.dirty();
+          }
+          return { status: status.value, value: merged.data };
+        };
+        if (ctx.common.async) {
+          return Promise.all([
+            this._def.left._parseAsync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: ctx
+            }),
+            this._def.right._parseAsync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: ctx
+            })
+          ]).then(([left, right]) => handleParsed(left, right));
+        } else {
+          return handleParsed(this._def.left._parseSync({
+            data: ctx.data,
+            path: ctx.path,
+            parent: ctx
+          }), this._def.right._parseSync({
+            data: ctx.data,
+            path: ctx.path,
+            parent: ctx
+          }));
+        }
+      }
+    };
+    exports.ZodIntersection = ZodIntersection;
+    ZodIntersection.create = (left, right, params) => {
+      return new ZodIntersection({
+        left,
+        right,
+        typeName: ZodFirstPartyTypeKind.ZodIntersection,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodTuple = class _ZodTuple extends ZodType {
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.array) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.array,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (ctx.data.length < this._def.items.length) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.too_small,
+            minimum: this._def.items.length,
+            inclusive: true,
+            exact: false,
+            type: "array"
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const rest = this._def.rest;
+        if (!rest && ctx.data.length > this._def.items.length) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.too_big,
+            maximum: this._def.items.length,
+            inclusive: true,
+            exact: false,
+            type: "array"
+          });
+          status.dirty();
+        }
+        const items = [...ctx.data].map((item, itemIndex) => {
+          const schema = this._def.items[itemIndex] || this._def.rest;
+          if (!schema)
+            return null;
+          return schema._parse(new ParseInputLazyPath(ctx, item, ctx.path, itemIndex));
+        }).filter((x) => !!x);
+        if (ctx.common.async) {
+          return Promise.all(items).then((results) => {
+            return parseUtil_js_1.ParseStatus.mergeArray(status, results);
+          });
+        } else {
+          return parseUtil_js_1.ParseStatus.mergeArray(status, items);
+        }
+      }
+      get items() {
+        return this._def.items;
+      }
+      rest(rest) {
+        return new _ZodTuple({
+          ...this._def,
+          rest
+        });
+      }
+    };
+    exports.ZodTuple = ZodTuple;
+    ZodTuple.create = (schemas, params) => {
+      if (!Array.isArray(schemas)) {
+        throw new Error("You must pass an array of schemas to z.tuple([ ... ])");
+      }
+      return new ZodTuple({
+        items: schemas,
+        typeName: ZodFirstPartyTypeKind.ZodTuple,
+        rest: null,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodRecord = class _ZodRecord extends ZodType {
+      get keySchema() {
+        return this._def.keyType;
+      }
+      get valueSchema() {
+        return this._def.valueType;
+      }
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.object) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.object,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const pairs = [];
+        const keyType = this._def.keyType;
+        const valueType = this._def.valueType;
+        for (const key in ctx.data) {
+          pairs.push({
+            key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, key)),
+            value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key], ctx.path, key)),
+            alwaysSet: key in ctx.data
+          });
+        }
+        if (ctx.common.async) {
+          return parseUtil_js_1.ParseStatus.mergeObjectAsync(status, pairs);
+        } else {
+          return parseUtil_js_1.ParseStatus.mergeObjectSync(status, pairs);
+        }
+      }
+      get element() {
+        return this._def.valueType;
+      }
+      static create(first, second, third) {
+        if (second instanceof ZodType) {
+          return new _ZodRecord({
+            keyType: first,
+            valueType: second,
+            typeName: ZodFirstPartyTypeKind.ZodRecord,
+            ...processCreateParams(third)
+          });
+        }
+        return new _ZodRecord({
+          keyType: ZodString.create(),
+          valueType: first,
+          typeName: ZodFirstPartyTypeKind.ZodRecord,
+          ...processCreateParams(second)
+        });
+      }
+    };
+    exports.ZodRecord = ZodRecord;
+    var ZodMap = class extends ZodType {
+      get keySchema() {
+        return this._def.keyType;
+      }
+      get valueSchema() {
+        return this._def.valueType;
+      }
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.map) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.map,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const keyType = this._def.keyType;
+        const valueType = this._def.valueType;
+        const pairs = [...ctx.data.entries()].map(([key, value], index) => {
+          return {
+            key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, [index, "key"])),
+            value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
+          };
+        });
+        if (ctx.common.async) {
+          const finalMap = /* @__PURE__ */ new Map();
+          return Promise.resolve().then(async () => {
+            for (const pair of pairs) {
+              const key = await pair.key;
+              const value = await pair.value;
+              if (key.status === "aborted" || value.status === "aborted") {
+                return parseUtil_js_1.INVALID;
+              }
+              if (key.status === "dirty" || value.status === "dirty") {
+                status.dirty();
+              }
+              finalMap.set(key.value, value.value);
+            }
+            return { status: status.value, value: finalMap };
+          });
+        } else {
+          const finalMap = /* @__PURE__ */ new Map();
+          for (const pair of pairs) {
+            const key = pair.key;
+            const value = pair.value;
+            if (key.status === "aborted" || value.status === "aborted") {
+              return parseUtil_js_1.INVALID;
+            }
+            if (key.status === "dirty" || value.status === "dirty") {
+              status.dirty();
+            }
+            finalMap.set(key.value, value.value);
+          }
+          return { status: status.value, value: finalMap };
+        }
+      }
+    };
+    exports.ZodMap = ZodMap;
+    ZodMap.create = (keyType, valueType, params) => {
+      return new ZodMap({
+        valueType,
+        keyType,
+        typeName: ZodFirstPartyTypeKind.ZodMap,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodSet = class _ZodSet extends ZodType {
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.set) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.set,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const def = this._def;
+        if (def.minSize !== null) {
+          if (ctx.data.size < def.minSize.value) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: ZodError_js_1.ZodIssueCode.too_small,
+              minimum: def.minSize.value,
+              type: "set",
+              inclusive: true,
+              exact: false,
+              message: def.minSize.message
+            });
+            status.dirty();
+          }
+        }
+        if (def.maxSize !== null) {
+          if (ctx.data.size > def.maxSize.value) {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, {
+              code: ZodError_js_1.ZodIssueCode.too_big,
+              maximum: def.maxSize.value,
+              type: "set",
+              inclusive: true,
+              exact: false,
+              message: def.maxSize.message
+            });
+            status.dirty();
+          }
+        }
+        const valueType = this._def.valueType;
+        function finalizeSet(elements2) {
+          const parsedSet = /* @__PURE__ */ new Set();
+          for (const element of elements2) {
+            if (element.status === "aborted")
+              return parseUtil_js_1.INVALID;
+            if (element.status === "dirty")
+              status.dirty();
+            parsedSet.add(element.value);
+          }
+          return { status: status.value, value: parsedSet };
+        }
+        const elements = [...ctx.data.values()].map((item, i2) => valueType._parse(new ParseInputLazyPath(ctx, item, ctx.path, i2)));
+        if (ctx.common.async) {
+          return Promise.all(elements).then((elements2) => finalizeSet(elements2));
+        } else {
+          return finalizeSet(elements);
+        }
+      }
+      min(minSize, message) {
+        return new _ZodSet({
+          ...this._def,
+          minSize: { value: minSize, message: errorUtil_js_1.errorUtil.toString(message) }
+        });
+      }
+      max(maxSize, message) {
+        return new _ZodSet({
+          ...this._def,
+          maxSize: { value: maxSize, message: errorUtil_js_1.errorUtil.toString(message) }
+        });
+      }
+      size(size, message) {
+        return this.min(size, message).max(size, message);
+      }
+      nonempty(message) {
+        return this.min(1, message);
+      }
+    };
+    exports.ZodSet = ZodSet;
+    ZodSet.create = (valueType, params) => {
+      return new ZodSet({
+        valueType,
+        minSize: null,
+        maxSize: null,
+        typeName: ZodFirstPartyTypeKind.ZodSet,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodFunction = class _ZodFunction extends ZodType {
+      constructor() {
+        super(...arguments);
+        this.validate = this.implement;
+      }
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.function) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.function,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        function makeArgsIssue(args, error) {
+          return (0, parseUtil_js_1.makeIssue)({
+            data: args,
+            path: ctx.path,
+            errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, (0, errors_js_1.getErrorMap)(), errors_js_1.defaultErrorMap].filter((x) => !!x),
+            issueData: {
+              code: ZodError_js_1.ZodIssueCode.invalid_arguments,
+              argumentsError: error
+            }
+          });
+        }
+        function makeReturnsIssue(returns, error) {
+          return (0, parseUtil_js_1.makeIssue)({
+            data: returns,
+            path: ctx.path,
+            errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, (0, errors_js_1.getErrorMap)(), errors_js_1.defaultErrorMap].filter((x) => !!x),
+            issueData: {
+              code: ZodError_js_1.ZodIssueCode.invalid_return_type,
+              returnTypeError: error
+            }
+          });
+        }
+        const params = { errorMap: ctx.common.contextualErrorMap };
+        const fn = ctx.data;
+        if (this._def.returns instanceof ZodPromise) {
+          const me = this;
+          return (0, parseUtil_js_1.OK)(async function(...args) {
+            const error = new ZodError_js_1.ZodError([]);
+            const parsedArgs = await me._def.args.parseAsync(args, params).catch((e2) => {
+              error.addIssue(makeArgsIssue(args, e2));
+              throw error;
+            });
+            const result = await Reflect.apply(fn, this, parsedArgs);
+            const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e2) => {
+              error.addIssue(makeReturnsIssue(result, e2));
+              throw error;
+            });
+            return parsedReturns;
+          });
+        } else {
+          const me = this;
+          return (0, parseUtil_js_1.OK)(function(...args) {
+            const parsedArgs = me._def.args.safeParse(args, params);
+            if (!parsedArgs.success) {
+              throw new ZodError_js_1.ZodError([makeArgsIssue(args, parsedArgs.error)]);
+            }
+            const result = Reflect.apply(fn, this, parsedArgs.data);
+            const parsedReturns = me._def.returns.safeParse(result, params);
+            if (!parsedReturns.success) {
+              throw new ZodError_js_1.ZodError([makeReturnsIssue(result, parsedReturns.error)]);
+            }
+            return parsedReturns.data;
+          });
+        }
+      }
+      parameters() {
+        return this._def.args;
+      }
+      returnType() {
+        return this._def.returns;
+      }
+      args(...items) {
+        return new _ZodFunction({
+          ...this._def,
+          args: ZodTuple.create(items).rest(ZodUnknown.create())
+        });
+      }
+      returns(returnType) {
+        return new _ZodFunction({
+          ...this._def,
+          returns: returnType
+        });
+      }
+      implement(func) {
+        const validatedFunc = this.parse(func);
+        return validatedFunc;
+      }
+      strictImplement(func) {
+        const validatedFunc = this.parse(func);
+        return validatedFunc;
+      }
+      static create(args, returns, params) {
+        return new _ZodFunction({
+          args: args ? args : ZodTuple.create([]).rest(ZodUnknown.create()),
+          returns: returns || ZodUnknown.create(),
+          typeName: ZodFirstPartyTypeKind.ZodFunction,
+          ...processCreateParams(params)
+        });
+      }
+    };
+    exports.ZodFunction = ZodFunction;
+    var ZodLazy = class extends ZodType {
+      get schema() {
+        return this._def.getter();
+      }
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        const lazySchema = this._def.getter();
+        return lazySchema._parse({ data: ctx.data, path: ctx.path, parent: ctx });
+      }
+    };
+    exports.ZodLazy = ZodLazy;
+    ZodLazy.create = (getter, params) => {
+      return new ZodLazy({
+        getter,
+        typeName: ZodFirstPartyTypeKind.ZodLazy,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodLiteral = class extends ZodType {
+      _parse(input) {
+        if (input.data !== this._def.value) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            received: ctx.data,
+            code: ZodError_js_1.ZodIssueCode.invalid_literal,
+            expected: this._def.value
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return { status: "valid", value: input.data };
+      }
+      get value() {
+        return this._def.value;
+      }
+    };
+    exports.ZodLiteral = ZodLiteral;
+    ZodLiteral.create = (value, params) => {
+      return new ZodLiteral({
+        value,
+        typeName: ZodFirstPartyTypeKind.ZodLiteral,
+        ...processCreateParams(params)
+      });
+    };
+    function createZodEnum(values, params) {
+      return new ZodEnum({
+        values,
+        typeName: ZodFirstPartyTypeKind.ZodEnum,
+        ...processCreateParams(params)
+      });
+    }
+    var ZodEnum = class _ZodEnum extends ZodType {
+      _parse(input) {
+        if (typeof input.data !== "string") {
+          const ctx = this._getOrReturnCtx(input);
+          const expectedValues = this._def.values;
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            expected: util_js_1.util.joinValues(expectedValues),
+            received: ctx.parsedType,
+            code: ZodError_js_1.ZodIssueCode.invalid_type
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (!this._cache) {
+          this._cache = new Set(this._def.values);
+        }
+        if (!this._cache.has(input.data)) {
+          const ctx = this._getOrReturnCtx(input);
+          const expectedValues = this._def.values;
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            received: ctx.data,
+            code: ZodError_js_1.ZodIssueCode.invalid_enum_value,
+            options: expectedValues
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+      get options() {
+        return this._def.values;
+      }
+      get enum() {
+        const enumValues = {};
+        for (const val of this._def.values) {
+          enumValues[val] = val;
+        }
+        return enumValues;
+      }
+      get Values() {
+        const enumValues = {};
+        for (const val of this._def.values) {
+          enumValues[val] = val;
+        }
+        return enumValues;
+      }
+      get Enum() {
+        const enumValues = {};
+        for (const val of this._def.values) {
+          enumValues[val] = val;
+        }
+        return enumValues;
+      }
+      extract(values, newDef = this._def) {
+        return _ZodEnum.create(values, {
+          ...this._def,
+          ...newDef
+        });
+      }
+      exclude(values, newDef = this._def) {
+        return _ZodEnum.create(this.options.filter((opt) => !values.includes(opt)), {
+          ...this._def,
+          ...newDef
+        });
+      }
+    };
+    exports.ZodEnum = ZodEnum;
+    ZodEnum.create = createZodEnum;
+    var ZodNativeEnum = class extends ZodType {
+      _parse(input) {
+        const nativeEnumValues = util_js_1.util.getValidEnumValues(this._def.values);
+        const ctx = this._getOrReturnCtx(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.string && ctx.parsedType !== util_js_1.ZodParsedType.number) {
+          const expectedValues = util_js_1.util.objectValues(nativeEnumValues);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            expected: util_js_1.util.joinValues(expectedValues),
+            received: ctx.parsedType,
+            code: ZodError_js_1.ZodIssueCode.invalid_type
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        if (!this._cache) {
+          this._cache = new Set(util_js_1.util.getValidEnumValues(this._def.values));
+        }
+        if (!this._cache.has(input.data)) {
+          const expectedValues = util_js_1.util.objectValues(nativeEnumValues);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            received: ctx.data,
+            code: ZodError_js_1.ZodIssueCode.invalid_enum_value,
+            options: expectedValues
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return (0, parseUtil_js_1.OK)(input.data);
+      }
+      get enum() {
+        return this._def.values;
+      }
+    };
+    exports.ZodNativeEnum = ZodNativeEnum;
+    ZodNativeEnum.create = (values, params) => {
+      return new ZodNativeEnum({
+        values,
+        typeName: ZodFirstPartyTypeKind.ZodNativeEnum,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodPromise = class extends ZodType {
+      unwrap() {
+        return this._def.type;
+      }
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        if (ctx.parsedType !== util_js_1.ZodParsedType.promise && ctx.common.async === false) {
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.promise,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        const promisified = ctx.parsedType === util_js_1.ZodParsedType.promise ? ctx.data : Promise.resolve(ctx.data);
+        return (0, parseUtil_js_1.OK)(promisified.then((data) => {
+          return this._def.type.parseAsync(data, {
+            path: ctx.path,
+            errorMap: ctx.common.contextualErrorMap
+          });
+        }));
+      }
+    };
+    exports.ZodPromise = ZodPromise;
+    ZodPromise.create = (schema, params) => {
+      return new ZodPromise({
+        type: schema,
+        typeName: ZodFirstPartyTypeKind.ZodPromise,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodEffects = class extends ZodType {
+      innerType() {
+        return this._def.schema;
+      }
+      sourceType() {
+        return this._def.schema._def.typeName === ZodFirstPartyTypeKind.ZodEffects ? this._def.schema.sourceType() : this._def.schema;
+      }
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        const effect = this._def.effect || null;
+        const checkCtx = {
+          addIssue: (arg) => {
+            (0, parseUtil_js_1.addIssueToContext)(ctx, arg);
+            if (arg.fatal) {
+              status.abort();
+            } else {
+              status.dirty();
+            }
+          },
+          get path() {
+            return ctx.path;
+          }
+        };
+        checkCtx.addIssue = checkCtx.addIssue.bind(checkCtx);
+        if (effect.type === "preprocess") {
+          const processed = effect.transform(ctx.data, checkCtx);
+          if (ctx.common.async) {
+            return Promise.resolve(processed).then(async (processed2) => {
+              if (status.value === "aborted")
+                return parseUtil_js_1.INVALID;
+              const result = await this._def.schema._parseAsync({
+                data: processed2,
+                path: ctx.path,
+                parent: ctx
+              });
+              if (result.status === "aborted")
+                return parseUtil_js_1.INVALID;
+              if (result.status === "dirty")
+                return (0, parseUtil_js_1.DIRTY)(result.value);
+              if (status.value === "dirty")
+                return (0, parseUtil_js_1.DIRTY)(result.value);
+              return result;
+            });
+          } else {
+            if (status.value === "aborted")
+              return parseUtil_js_1.INVALID;
+            const result = this._def.schema._parseSync({
+              data: processed,
+              path: ctx.path,
+              parent: ctx
+            });
+            if (result.status === "aborted")
+              return parseUtil_js_1.INVALID;
+            if (result.status === "dirty")
+              return (0, parseUtil_js_1.DIRTY)(result.value);
+            if (status.value === "dirty")
+              return (0, parseUtil_js_1.DIRTY)(result.value);
+            return result;
+          }
+        }
+        if (effect.type === "refinement") {
+          const executeRefinement = (acc) => {
+            const result = effect.refinement(acc, checkCtx);
+            if (ctx.common.async) {
+              return Promise.resolve(result);
+            }
+            if (result instanceof Promise) {
+              throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
+            }
+            return acc;
+          };
+          if (ctx.common.async === false) {
+            const inner = this._def.schema._parseSync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: ctx
+            });
+            if (inner.status === "aborted")
+              return parseUtil_js_1.INVALID;
+            if (inner.status === "dirty")
+              status.dirty();
+            executeRefinement(inner.value);
+            return { status: status.value, value: inner.value };
+          } else {
+            return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((inner) => {
+              if (inner.status === "aborted")
+                return parseUtil_js_1.INVALID;
+              if (inner.status === "dirty")
+                status.dirty();
+              return executeRefinement(inner.value).then(() => {
+                return { status: status.value, value: inner.value };
+              });
+            });
+          }
+        }
+        if (effect.type === "transform") {
+          if (ctx.common.async === false) {
+            const base = this._def.schema._parseSync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: ctx
+            });
+            if (!(0, parseUtil_js_1.isValid)(base))
+              return parseUtil_js_1.INVALID;
+            const result = effect.transform(base.value, checkCtx);
+            if (result instanceof Promise) {
+              throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
+            }
+            return { status: status.value, value: result };
+          } else {
+            return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base) => {
+              if (!(0, parseUtil_js_1.isValid)(base))
+                return parseUtil_js_1.INVALID;
+              return Promise.resolve(effect.transform(base.value, checkCtx)).then((result) => ({
+                status: status.value,
+                value: result
+              }));
+            });
+          }
+        }
+        util_js_1.util.assertNever(effect);
+      }
+    };
+    exports.ZodEffects = ZodEffects;
+    exports.ZodTransformer = ZodEffects;
+    ZodEffects.create = (schema, effect, params) => {
+      return new ZodEffects({
+        schema,
+        typeName: ZodFirstPartyTypeKind.ZodEffects,
+        effect,
+        ...processCreateParams(params)
+      });
+    };
+    ZodEffects.createWithPreprocess = (preprocess, schema, params) => {
+      return new ZodEffects({
+        schema,
+        effect: { type: "preprocess", transform: preprocess },
+        typeName: ZodFirstPartyTypeKind.ZodEffects,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodOptional = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType === util_js_1.ZodParsedType.undefined) {
+          return (0, parseUtil_js_1.OK)(void 0);
+        }
+        return this._def.innerType._parse(input);
+      }
+      unwrap() {
+        return this._def.innerType;
+      }
+    };
+    exports.ZodOptional = ZodOptional;
+    ZodOptional.create = (type, params) => {
+      return new ZodOptional({
+        innerType: type,
+        typeName: ZodFirstPartyTypeKind.ZodOptional,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodNullable = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType === util_js_1.ZodParsedType.null) {
+          return (0, parseUtil_js_1.OK)(null);
+        }
+        return this._def.innerType._parse(input);
+      }
+      unwrap() {
+        return this._def.innerType;
+      }
+    };
+    exports.ZodNullable = ZodNullable;
+    ZodNullable.create = (type, params) => {
+      return new ZodNullable({
+        innerType: type,
+        typeName: ZodFirstPartyTypeKind.ZodNullable,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodDefault = class extends ZodType {
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        let data = ctx.data;
+        if (ctx.parsedType === util_js_1.ZodParsedType.undefined) {
+          data = this._def.defaultValue();
+        }
+        return this._def.innerType._parse({
+          data,
+          path: ctx.path,
+          parent: ctx
+        });
+      }
+      removeDefault() {
+        return this._def.innerType;
+      }
+    };
+    exports.ZodDefault = ZodDefault;
+    ZodDefault.create = (type, params) => {
+      return new ZodDefault({
+        innerType: type,
+        typeName: ZodFirstPartyTypeKind.ZodDefault,
+        defaultValue: typeof params.default === "function" ? params.default : () => params.default,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodCatch = class extends ZodType {
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        const newCtx = {
+          ...ctx,
+          common: {
+            ...ctx.common,
+            issues: []
+          }
+        };
+        const result = this._def.innerType._parse({
+          data: newCtx.data,
+          path: newCtx.path,
+          parent: {
+            ...newCtx
+          }
+        });
+        if ((0, parseUtil_js_1.isAsync)(result)) {
+          return result.then((result2) => {
+            return {
+              status: "valid",
+              value: result2.status === "valid" ? result2.value : this._def.catchValue({
+                get error() {
+                  return new ZodError_js_1.ZodError(newCtx.common.issues);
+                },
+                input: newCtx.data
+              })
+            };
+          });
+        } else {
+          return {
+            status: "valid",
+            value: result.status === "valid" ? result.value : this._def.catchValue({
+              get error() {
+                return new ZodError_js_1.ZodError(newCtx.common.issues);
+              },
+              input: newCtx.data
+            })
+          };
+        }
+      }
+      removeCatch() {
+        return this._def.innerType;
+      }
+    };
+    exports.ZodCatch = ZodCatch;
+    ZodCatch.create = (type, params) => {
+      return new ZodCatch({
+        innerType: type,
+        typeName: ZodFirstPartyTypeKind.ZodCatch,
+        catchValue: typeof params.catch === "function" ? params.catch : () => params.catch,
+        ...processCreateParams(params)
+      });
+    };
+    var ZodNaN = class extends ZodType {
+      _parse(input) {
+        const parsedType = this._getType(input);
+        if (parsedType !== util_js_1.ZodParsedType.nan) {
+          const ctx = this._getOrReturnCtx(input);
+          (0, parseUtil_js_1.addIssueToContext)(ctx, {
+            code: ZodError_js_1.ZodIssueCode.invalid_type,
+            expected: util_js_1.ZodParsedType.nan,
+            received: ctx.parsedType
+          });
+          return parseUtil_js_1.INVALID;
+        }
+        return { status: "valid", value: input.data };
+      }
+    };
+    exports.ZodNaN = ZodNaN;
+    ZodNaN.create = (params) => {
+      return new ZodNaN({
+        typeName: ZodFirstPartyTypeKind.ZodNaN,
+        ...processCreateParams(params)
+      });
+    };
+    exports.BRAND = /* @__PURE__ */ Symbol("zod_brand");
+    var ZodBranded = class extends ZodType {
+      _parse(input) {
+        const { ctx } = this._processInputParams(input);
+        const data = ctx.data;
+        return this._def.type._parse({
+          data,
+          path: ctx.path,
+          parent: ctx
+        });
+      }
+      unwrap() {
+        return this._def.type;
+      }
+    };
+    exports.ZodBranded = ZodBranded;
+    var ZodPipeline = class _ZodPipeline extends ZodType {
+      _parse(input) {
+        const { status, ctx } = this._processInputParams(input);
+        if (ctx.common.async) {
+          const handleAsync = async () => {
+            const inResult = await this._def.in._parseAsync({
+              data: ctx.data,
+              path: ctx.path,
+              parent: ctx
+            });
+            if (inResult.status === "aborted")
+              return parseUtil_js_1.INVALID;
+            if (inResult.status === "dirty") {
+              status.dirty();
+              return (0, parseUtil_js_1.DIRTY)(inResult.value);
+            } else {
+              return this._def.out._parseAsync({
+                data: inResult.value,
+                path: ctx.path,
+                parent: ctx
+              });
+            }
+          };
+          return handleAsync();
+        } else {
+          const inResult = this._def.in._parseSync({
+            data: ctx.data,
+            path: ctx.path,
+            parent: ctx
+          });
+          if (inResult.status === "aborted")
+            return parseUtil_js_1.INVALID;
+          if (inResult.status === "dirty") {
+            status.dirty();
+            return {
+              status: "dirty",
+              value: inResult.value
+            };
+          } else {
+            return this._def.out._parseSync({
+              data: inResult.value,
+              path: ctx.path,
+              parent: ctx
+            });
+          }
+        }
+      }
+      static create(a2, b) {
+        return new _ZodPipeline({
+          in: a2,
+          out: b,
+          typeName: ZodFirstPartyTypeKind.ZodPipeline
+        });
+      }
+    };
+    exports.ZodPipeline = ZodPipeline;
+    var ZodReadonly = class extends ZodType {
+      _parse(input) {
+        const result = this._def.innerType._parse(input);
+        const freeze = (data) => {
+          if ((0, parseUtil_js_1.isValid)(data)) {
+            data.value = Object.freeze(data.value);
+          }
+          return data;
+        };
+        return (0, parseUtil_js_1.isAsync)(result) ? result.then((data) => freeze(data)) : freeze(result);
+      }
+      unwrap() {
+        return this._def.innerType;
+      }
+    };
+    exports.ZodReadonly = ZodReadonly;
+    ZodReadonly.create = (type, params) => {
+      return new ZodReadonly({
+        innerType: type,
+        typeName: ZodFirstPartyTypeKind.ZodReadonly,
+        ...processCreateParams(params)
+      });
+    };
+    function cleanParams(params, data) {
+      const p2 = typeof params === "function" ? params(data) : typeof params === "string" ? { message: params } : params;
+      const p22 = typeof p2 === "string" ? { message: p2 } : p2;
+      return p22;
+    }
+    function custom(check, _params = {}, fatal) {
+      if (check)
+        return ZodAny.create().superRefine((data, ctx) => {
+          const r = check(data);
+          if (r instanceof Promise) {
+            return r.then((r2) => {
+              if (!r2) {
+                const params = cleanParams(_params, data);
+                const _fatal = params.fatal ?? fatal ?? true;
+                ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
+              }
+            });
+          }
+          if (!r) {
+            const params = cleanParams(_params, data);
+            const _fatal = params.fatal ?? fatal ?? true;
+            ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
+          }
+          return;
+        });
+      return ZodAny.create();
+    }
+    exports.late = {
+      object: ZodObject.lazycreate
+    };
+    var ZodFirstPartyTypeKind;
+    (function(ZodFirstPartyTypeKind2) {
+      ZodFirstPartyTypeKind2["ZodString"] = "ZodString";
+      ZodFirstPartyTypeKind2["ZodNumber"] = "ZodNumber";
+      ZodFirstPartyTypeKind2["ZodNaN"] = "ZodNaN";
+      ZodFirstPartyTypeKind2["ZodBigInt"] = "ZodBigInt";
+      ZodFirstPartyTypeKind2["ZodBoolean"] = "ZodBoolean";
+      ZodFirstPartyTypeKind2["ZodDate"] = "ZodDate";
+      ZodFirstPartyTypeKind2["ZodSymbol"] = "ZodSymbol";
+      ZodFirstPartyTypeKind2["ZodUndefined"] = "ZodUndefined";
+      ZodFirstPartyTypeKind2["ZodNull"] = "ZodNull";
+      ZodFirstPartyTypeKind2["ZodAny"] = "ZodAny";
+      ZodFirstPartyTypeKind2["ZodUnknown"] = "ZodUnknown";
+      ZodFirstPartyTypeKind2["ZodNever"] = "ZodNever";
+      ZodFirstPartyTypeKind2["ZodVoid"] = "ZodVoid";
+      ZodFirstPartyTypeKind2["ZodArray"] = "ZodArray";
+      ZodFirstPartyTypeKind2["ZodObject"] = "ZodObject";
+      ZodFirstPartyTypeKind2["ZodUnion"] = "ZodUnion";
+      ZodFirstPartyTypeKind2["ZodDiscriminatedUnion"] = "ZodDiscriminatedUnion";
+      ZodFirstPartyTypeKind2["ZodIntersection"] = "ZodIntersection";
+      ZodFirstPartyTypeKind2["ZodTuple"] = "ZodTuple";
+      ZodFirstPartyTypeKind2["ZodRecord"] = "ZodRecord";
+      ZodFirstPartyTypeKind2["ZodMap"] = "ZodMap";
+      ZodFirstPartyTypeKind2["ZodSet"] = "ZodSet";
+      ZodFirstPartyTypeKind2["ZodFunction"] = "ZodFunction";
+      ZodFirstPartyTypeKind2["ZodLazy"] = "ZodLazy";
+      ZodFirstPartyTypeKind2["ZodLiteral"] = "ZodLiteral";
+      ZodFirstPartyTypeKind2["ZodEnum"] = "ZodEnum";
+      ZodFirstPartyTypeKind2["ZodEffects"] = "ZodEffects";
+      ZodFirstPartyTypeKind2["ZodNativeEnum"] = "ZodNativeEnum";
+      ZodFirstPartyTypeKind2["ZodOptional"] = "ZodOptional";
+      ZodFirstPartyTypeKind2["ZodNullable"] = "ZodNullable";
+      ZodFirstPartyTypeKind2["ZodDefault"] = "ZodDefault";
+      ZodFirstPartyTypeKind2["ZodCatch"] = "ZodCatch";
+      ZodFirstPartyTypeKind2["ZodPromise"] = "ZodPromise";
+      ZodFirstPartyTypeKind2["ZodBranded"] = "ZodBranded";
+      ZodFirstPartyTypeKind2["ZodPipeline"] = "ZodPipeline";
+      ZodFirstPartyTypeKind2["ZodReadonly"] = "ZodReadonly";
+    })(ZodFirstPartyTypeKind || (exports.ZodFirstPartyTypeKind = ZodFirstPartyTypeKind = {}));
+    var instanceOfType = (cls, params = {
+      message: `Input not instance of ${cls.name}`
+    }) => custom((data) => data instanceof cls, params);
+    exports.instanceof = instanceOfType;
+    var stringType = ZodString.create;
+    exports.string = stringType;
+    var numberType = ZodNumber.create;
+    exports.number = numberType;
+    var nanType = ZodNaN.create;
+    exports.nan = nanType;
+    var bigIntType = ZodBigInt.create;
+    exports.bigint = bigIntType;
+    var booleanType = ZodBoolean.create;
+    exports.boolean = booleanType;
+    var dateType = ZodDate.create;
+    exports.date = dateType;
+    var symbolType = ZodSymbol.create;
+    exports.symbol = symbolType;
+    var undefinedType = ZodUndefined.create;
+    exports.undefined = undefinedType;
+    var nullType = ZodNull.create;
+    exports.null = nullType;
+    var anyType = ZodAny.create;
+    exports.any = anyType;
+    var unknownType = ZodUnknown.create;
+    exports.unknown = unknownType;
+    var neverType = ZodNever.create;
+    exports.never = neverType;
+    var voidType = ZodVoid.create;
+    exports.void = voidType;
+    var arrayType = ZodArray.create;
+    exports.array = arrayType;
+    var objectType = ZodObject.create;
+    exports.object = objectType;
+    var strictObjectType = ZodObject.strictCreate;
+    exports.strictObject = strictObjectType;
+    var unionType = ZodUnion.create;
+    exports.union = unionType;
+    var discriminatedUnionType = ZodDiscriminatedUnion.create;
+    exports.discriminatedUnion = discriminatedUnionType;
+    var intersectionType = ZodIntersection.create;
+    exports.intersection = intersectionType;
+    var tupleType = ZodTuple.create;
+    exports.tuple = tupleType;
+    var recordType = ZodRecord.create;
+    exports.record = recordType;
+    var mapType = ZodMap.create;
+    exports.map = mapType;
+    var setType = ZodSet.create;
+    exports.set = setType;
+    var functionType = ZodFunction.create;
+    exports.function = functionType;
+    var lazyType = ZodLazy.create;
+    exports.lazy = lazyType;
+    var literalType = ZodLiteral.create;
+    exports.literal = literalType;
+    var enumType = ZodEnum.create;
+    exports.enum = enumType;
+    var nativeEnumType = ZodNativeEnum.create;
+    exports.nativeEnum = nativeEnumType;
+    var promiseType = ZodPromise.create;
+    exports.promise = promiseType;
+    var effectsType = ZodEffects.create;
+    exports.effect = effectsType;
+    exports.transformer = effectsType;
+    var optionalType = ZodOptional.create;
+    exports.optional = optionalType;
+    var nullableType = ZodNullable.create;
+    exports.nullable = nullableType;
+    var preprocessType = ZodEffects.createWithPreprocess;
+    exports.preprocess = preprocessType;
+    var pipelineType = ZodPipeline.create;
+    exports.pipeline = pipelineType;
+    var ostring = () => stringType().optional();
+    exports.ostring = ostring;
+    var onumber = () => numberType().optional();
+    exports.onumber = onumber;
+    var oboolean = () => booleanType().optional();
+    exports.oboolean = oboolean;
+    exports.coerce = {
+      string: ((arg) => ZodString.create({ ...arg, coerce: true })),
+      number: ((arg) => ZodNumber.create({ ...arg, coerce: true })),
+      boolean: ((arg) => ZodBoolean.create({
+        ...arg,
+        coerce: true
+      })),
+      bigint: ((arg) => ZodBigInt.create({ ...arg, coerce: true })),
+      date: ((arg) => ZodDate.create({ ...arg, coerce: true }))
+    };
+    exports.NEVER = parseUtil_js_1.INVALID;
+  }
+});
+
+// node_modules/zod/v3/external.cjs
+var require_external = __commonJS({
+  "node_modules/zod/v3/external.cjs"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_errors(), exports);
+    __exportStar(require_parseUtil(), exports);
+    __exportStar(require_typeAliases(), exports);
+    __exportStar(require_util(), exports);
+    __exportStar(require_types(), exports);
+    __exportStar(require_ZodError(), exports);
+  }
+});
+
+// node_modules/zod/index.cjs
+var require_zod = __commonJS({
+  "node_modules/zod/index.cjs"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v) {
+      Object.defineProperty(o2, "default", { enumerable: true, value: v });
+    }) : function(o2, v) {
+      o2["default"] = v;
+    });
+    var __importStar = exports && exports.__importStar || function(mod) {
+      if (mod && mod.__esModule) return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+      }
+      __setModuleDefault(result, mod);
+      return result;
+    };
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.z = void 0;
+    var z = __importStar(require_external());
+    exports.z = z;
+    __exportStar(require_external(), exports);
+    exports.default = z;
+  }
+});
+
+// node_modules/@ton/ton/package.json
+var require_package = __commonJS({
+  "node_modules/@ton/ton/package.json"(exports, module) {
+    module.exports = {
+      name: "@ton/ton",
+      version: "16.3.0",
+      repository: "https://github.com/ton-org/ton.git",
+      author: "Whales Corp. <developers@whalescorp.com>",
+      license: "MIT",
+      main: "dist/index.js",
+      files: [
+        "dist",
+        "!*.test.*",
+        "!*.spec.*",
+        "!*.trait.*",
+        "!__snapshots__",
+        "!__testdata__",
+        "!__tests__"
+      ],
+      scripts: {
+        build: "rm -fr dist && tsc -p ./tsconfig.build.json",
+        typecheck: "tsc",
+        test: "jest --verbose",
+        format: "biome format --write .",
+        "format:check": "biome format .",
+        coverage: "jest -c ./jest-coverage.config.js",
+        release: "yarn build && yarn release-it --npm.yarn1"
+      },
+      devDependencies: {
+        "@biomejs/biome": "2.3.8",
+        "@release-it/keep-a-changelog": "^5.0.0",
+        "@swc/core": "^1.15.3",
+        "@swc/jest": "^0.2.39",
+        "@ton/core": "^0.63.0",
+        "@ton/crypto": "3.2.0",
+        "@ton/sandbox": "^0.40.0",
+        "@ton/test-utils": "^0.12.0",
+        "@types/jest": "^29.5.12",
+        "@types/node": "^20.11.30",
+        jest: "^29.7.0",
+        "release-it": "^17.1.1",
+        typescript: "^5.6.3"
+      },
+      dependencies: {
+        axios: "^1.15.0",
+        dataloader: "^2.0.0",
+        zod: "^3.21.4"
+      },
+      peerDependencies: {
+        "@ton/core": ">=0.63.0 <1.0.0",
+        "@ton/crypto": ">=3.2.0"
+      },
+      publishConfig: {
+        access: "public",
+        registry: "https://registry.npmjs.org/"
+      },
+      "release-it": {
+        github: {
+          release: true
+        },
+        plugins: {
+          "@release-it/keep-a-changelog": {
+            filename: "CHANGELOG.md"
+          }
+        }
+      },
+      packageManager: "yarn@3.4.1"
+    };
+  }
+});
+
+// node_modules/@ton/ton/dist/client/api/HttpApi.js
+var require_HttpApi = __commonJS({
+  "node_modules/@ton/ton/dist/client/api/HttpApi.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.HttpApi = void 0;
+    var TonCache_1 = require_TonCache();
+    var dataloader_1 = __importDefault(require_dataloader());
+    var axios_1 = __importDefault(require_axios());
+    var zod_1 = require_zod();
+    var version = require_package().version;
+    var blockIdExt = zod_1.z.object({
+      "@type": zod_1.z.literal("ton.blockIdExt"),
+      workchain: zod_1.z.number(),
+      shard: zod_1.z.string(),
+      seqno: zod_1.z.number(),
+      root_hash: zod_1.z.string(),
+      file_hash: zod_1.z.string()
+    });
+    var addressInformation = zod_1.z.object({
+      balance: zod_1.z.union([zod_1.z.number(), zod_1.z.string()]),
+      extra_currencies: zod_1.z.optional(zod_1.z.array(zod_1.z.object({
+        "@type": zod_1.z.literal("extraCurrency"),
+        id: zod_1.z.number(),
+        amount: zod_1.z.string()
+      }))),
+      state: zod_1.z.union([
+        zod_1.z.literal("active"),
+        zod_1.z.literal("uninitialized"),
+        zod_1.z.literal("frozen")
+      ]),
+      data: zod_1.z.string(),
+      code: zod_1.z.string(),
+      last_transaction_id: zod_1.z.object({
+        "@type": zod_1.z.literal("internal.transactionId"),
+        lt: zod_1.z.string(),
+        hash: zod_1.z.string()
+      }),
+      block_id: blockIdExt,
+      sync_utime: zod_1.z.number()
+    });
+    var bocResponse = zod_1.z.object({
+      "@type": zod_1.z.literal("ok")
+    });
+    var feeResponse = zod_1.z.object({
+      "@type": zod_1.z.literal("query.fees"),
+      source_fees: zod_1.z.object({
+        "@type": zod_1.z.literal("fees"),
+        in_fwd_fee: zod_1.z.number(),
+        storage_fee: zod_1.z.number(),
+        gas_fee: zod_1.z.number(),
+        fwd_fee: zod_1.z.number()
+      })
+    });
+    var callGetMethod = zod_1.z.object({
+      gas_used: zod_1.z.number(),
+      exit_code: zod_1.z.number(),
+      stack: zod_1.z.array(zod_1.z.unknown())
+    });
+    var messageData = zod_1.z.union([
+      zod_1.z.object({
+        "@type": zod_1.z.literal("msg.dataRaw"),
+        body: zod_1.z.string()
+      }),
+      zod_1.z.object({
+        "@type": zod_1.z.literal("msg.dataText"),
+        text: zod_1.z.string()
+      }),
+      zod_1.z.object({
+        "@type": zod_1.z.literal("msg.dataDecryptedText"),
+        text: zod_1.z.string()
+      }),
+      zod_1.z.object({
+        "@type": zod_1.z.literal("msg.dataEncryptedText"),
+        text: zod_1.z.string()
+      })
+    ]);
+    var message = zod_1.z.object({
+      source: zod_1.z.string(),
+      destination: zod_1.z.string(),
+      value: zod_1.z.string(),
+      fwd_fee: zod_1.z.string(),
+      ihr_fee: zod_1.z.string(),
+      created_lt: zod_1.z.string(),
+      body_hash: zod_1.z.string(),
+      msg_data: messageData,
+      message: zod_1.z.string().optional()
+    });
+    var transaction = zod_1.z.object({
+      data: zod_1.z.string(),
+      utime: zod_1.z.number(),
+      transaction_id: zod_1.z.object({
+        lt: zod_1.z.string(),
+        hash: zod_1.z.string()
+      }),
+      fee: zod_1.z.string(),
+      storage_fee: zod_1.z.string(),
+      other_fee: zod_1.z.string(),
+      in_msg: zod_1.z.union([zod_1.z.undefined(), message]),
+      out_msgs: zod_1.z.array(message)
+    });
+    var getTransactions = zod_1.z.array(transaction);
+    var getMasterchain = zod_1.z.object({
+      state_root_hash: zod_1.z.string(),
+      last: blockIdExt,
+      init: blockIdExt
+    });
+    var getShards = zod_1.z.object({
+      shards: zod_1.z.array(blockIdExt)
+    });
+    var blockShortTxt = zod_1.z.object({
+      "@type": zod_1.z.literal("blocks.shortTxId"),
+      mode: zod_1.z.number(),
+      account: zod_1.z.string(),
+      lt: zod_1.z.string(),
+      hash: zod_1.z.string()
+    });
+    var getBlockTransactions = zod_1.z.object({
+      id: blockIdExt,
+      req_count: zod_1.z.number(),
+      incomplete: zod_1.z.boolean(),
+      transactions: zod_1.z.array(blockShortTxt)
+    });
+    var TypedCache = class {
+      constructor(namespace, cache, codec, keyEncoder) {
+        this.namespace = namespace;
+        this.cache = cache;
+        this.codec = codec;
+        this.keyEncoder = keyEncoder;
+      }
+      async get(key) {
+        let ex = await this.cache.get(this.namespace, this.keyEncoder(key));
+        if (ex) {
+          let decoded = this.codec.safeParse(JSON.parse(ex));
+          if (decoded.success) {
+            return decoded.data;
+          }
+        }
+        return null;
+      }
+      async set(key, value) {
+        if (value !== null) {
+          await this.cache.set(this.namespace, this.keyEncoder(key), JSON.stringify(value));
+        } else {
+          await this.cache.set(this.namespace, this.keyEncoder(key), null);
+        }
+      }
+    };
+    var HttpApi = class {
+      constructor(endpoint, parameters) {
+        this.endpoint = endpoint;
+        this.cache = new TonCache_1.InMemoryCache();
+        this.parameters = {
+          timeout: parameters?.timeout || 3e4,
+          // 30 seconds by default
+          apiKey: parameters?.apiKey,
+          adapter: parameters?.adapter
+        };
+        this.shardCache = new TypedCache("ton-shard", this.cache, zod_1.z.array(blockIdExt), (src) => src + "");
+        this.shardLoader = new dataloader_1.default(async (src) => {
+          return await Promise.all(src.map(async (v) => {
+            const cached2 = await this.shardCache.get(v);
+            if (cached2) {
+              return cached2;
+            }
+            let loaded = (await this.doCall("shards", { seqno: v }, getShards)).shards;
+            await this.shardCache.set(v, loaded);
+            return loaded;
+          }));
+        });
+        this.shardTransactionsCache = new TypedCache("ton-shard-tx", this.cache, getBlockTransactions, (src) => src.workchain + ":" + src.shard + ":" + src.seqno);
+        this.shardTransactionsLoader = new dataloader_1.default(async (src) => {
+          return await Promise.all(src.map(async (v) => {
+            const cached2 = await this.shardTransactionsCache.get(v);
+            if (cached2) {
+              return cached2;
+            }
+            let loaded = await this.doCall("getBlockTransactions", {
+              workchain: v.workchain,
+              seqno: v.seqno,
+              shard: v.shard
+            }, getBlockTransactions);
+            await this.shardTransactionsCache.set(v, loaded);
+            return loaded;
+          }));
+        }, {
+          cacheKeyFn: (src) => src.workchain + ":" + src.shard + ":" + src.seqno
+        });
+      }
+      getAddressInformation(address4) {
+        return this.doCall("getAddressInformation", { address: address4.toString() }, addressInformation);
+      }
+      async getTransactions(address4, opts) {
+        const inclusive = opts.inclusive;
+        delete opts.inclusive;
+        let hash = void 0;
+        if (opts.hash) {
+          hash = Buffer.from(opts.hash, "base64").toString("hex");
+        }
+        let limit = opts.limit;
+        if (opts.hash && opts.lt && inclusive !== true) {
+          limit++;
+        }
+        let res = await this.doCall("getTransactions", { address: address4.toString(), ...opts, limit, hash }, getTransactions);
+        if (res.length > limit) {
+          res = res.slice(0, limit);
+        }
+        if (opts.hash && opts.lt && inclusive !== true) {
+          res.shift();
+          return res;
+        } else {
+          return res;
+        }
+      }
+      async getMasterchainInfo() {
+        return await this.doCall("getMasterchainInfo", {}, getMasterchain);
+      }
+      async getShards(seqno) {
+        return await this.shardLoader.load(seqno);
+      }
+      async getBlockTransactions(workchain, seqno, shard) {
+        return await this.shardTransactionsLoader.load({
+          workchain,
+          seqno,
+          shard
+        });
+      }
+      async getTransaction(address4, lt, hash) {
+        let convHash = Buffer.from(hash, "base64").toString("hex");
+        let res = await this.doCall("getTransactions", { address: address4.toString(), lt, hash: convHash, limit: 1 }, getTransactions);
+        let ex = res.find((v) => v.transaction_id.lt === lt && v.transaction_id.hash === hash);
+        if (ex) {
+          return ex;
+        } else {
+          return null;
+        }
+      }
+      async callGetMethod(address4, method, stack) {
+        return await this.doCall("runGetMethod", {
+          address: address4.toString(),
+          method,
+          stack: serializeStack(stack)
+        }, callGetMethod);
+      }
+      async sendBoc(body) {
+        await this.doCall("sendBoc", { boc: body.toString("base64") }, bocResponse);
+      }
+      async estimateFee(address4, args) {
+        return await this.doCall("estimateFee", {
+          address: address4.toString(),
+          body: args.body.toBoc().toString("base64"),
+          init_data: args.initData ? args.initData.toBoc().toString("base64") : "",
+          init_code: args.initCode ? args.initCode.toBoc().toString("base64") : "",
+          ignore_chksig: args.ignoreSignature
+        }, feeResponse);
+      }
+      async tryLocateResultTx(source, destination, created_lt) {
+        return await this.doCall("tryLocateResultTx", {
+          source: source.toString(),
+          destination: destination.toString(),
+          created_lt
+        }, transaction);
+      }
+      async tryLocateSourceTx(source, destination, created_lt) {
+        return await this.doCall("tryLocateSourceTx", {
+          source: source.toString(),
+          destination: destination.toString(),
+          created_lt
+        }, transaction);
+      }
+      async doCall(method, body, codec) {
+        let headers = {
+          "Content-Type": "application/json",
+          "X-Ton-Client-Version": version
+        };
+        if (this.parameters.apiKey) {
+          headers["X-API-Key"] = this.parameters.apiKey;
+        }
+        let res = await axios_1.default.post(this.endpoint, JSON.stringify({
+          id: "1",
+          jsonrpc: "2.0",
+          method,
+          params: body
+        }), {
+          headers,
+          timeout: this.parameters.timeout,
+          adapter: this.parameters.adapter
+        });
+        if (res.status !== 200 || !res.data.ok) {
+          throw Error("Received error: " + JSON.stringify(res.data));
+        }
+        let decoded = codec.safeParse(res.data.result);
+        if (decoded.success) {
+          return decoded.data;
+        } else {
+          throw Error("Malformed response: " + decoded.error.format()._errors.join(", "));
+        }
+      }
+    };
+    exports.HttpApi = HttpApi;
+    function serializeStack(src) {
+      let stack = [];
+      for (let s2 of src) {
+        if (s2.type === "int") {
+          stack.push(["num", s2.value.toString()]);
+        } else if (s2.type === "cell") {
+          stack.push(["tvm.Cell", s2.cell.toBoc().toString("base64")]);
+        } else if (s2.type === "slice") {
+          stack.push(["tvm.Slice", s2.cell.toBoc().toString("base64")]);
+        } else if (s2.type === "builder") {
+          stack.push(["tvm.Builder", s2.cell.toBoc().toString("base64")]);
+        } else {
+          throw Error("Unsupported stack item type: " + s2.type);
+        }
+      }
+      return stack;
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/client/TonClient.js
+var require_TonClient = __commonJS({
+  "node_modules/@ton/ton/dist/client/TonClient.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.TonClient = void 0;
+    var HttpApi_1 = require_HttpApi();
+    var core_1 = require_dist2();
+    var TonClient = class {
+      constructor(parameters) {
+        this.parameters = {
+          endpoint: parameters.endpoint
+        };
+        this.api = new HttpApi_1.HttpApi(this.parameters.endpoint, {
+          timeout: parameters.timeout,
+          apiKey: parameters.apiKey,
+          adapter: parameters.httpAdapter
+        });
+      }
+      /**
+       * Get Address Balance
+       * @param address address for balance check
+       * @returns balance
+       */
+      async getBalance(address4) {
+        return (await this.getContractState(address4)).balance;
+      }
+      /**
+       * Invoke get method
+       * @param address contract address
+       * @param name name of method
+       * @param params optional parameters
+       * @returns stack and gas_used field
+       */
+      async runMethod(address4, name, stack = []) {
+        let res = await this.api.callGetMethod(address4, name, stack);
+        if (res.exit_code !== 0) {
+          throw Error("Unable to execute get method. Got exit_code: " + res.exit_code);
+        }
+        return { gas_used: res.gas_used, stack: parseStack(res.stack) };
+      }
+      /**
+       * Invoke get method
+       * @param address contract address
+       * @param name name of method
+       * @param params optional parameters
+       * @returns stack and gas_used field
+       * @deprecated use runMethod instead
+       */
+      async callGetMethod(address4, name, stack = []) {
+        return this.runMethod(address4, name, stack);
+      }
+      /**
+       * Invoke get method that returns error code instead of throwing error
+       * @param address contract address
+       * @param name name of method
+       * @param params optional parameters
+       * @returns stack and gas_used field
+       */
+      async runMethodWithError(address4, name, params = []) {
+        let res = await this.api.callGetMethod(address4, name, params);
+        return {
+          gas_used: res.gas_used,
+          stack: parseStack(res.stack),
+          exit_code: res.exit_code
+        };
+      }
+      /**
+       * Invoke get method that returns error code instead of throwing error
+       * @param address contract address
+       * @param name name of method
+       * @param params optional parameters
+       * @returns stack and gas_used field
+       * @deprecated use runMethodWithError instead
+       */
+      async callGetMethodWithError(address4, name, stack = []) {
+        return this.runMethodWithError(address4, name, stack);
+      }
+      /**
+       * Get transactions
+       * @param address address
+       */
+      async getTransactions(address4, opts) {
+        let tx = await this.api.getTransactions(address4, opts);
+        let res = [];
+        for (let r of tx) {
+          res.push((0, core_1.loadTransaction)(core_1.Cell.fromBoc(Buffer.from(r.data, "base64"))[0].beginParse()));
+        }
+        return res;
+      }
+      /**
+       * Get transaction by it's id
+       * @param address address
+       * @param lt logical time
+       * @param hash transaction hash
+       * @returns transaction or null if not exist
+       */
+      async getTransaction(address4, lt, hash) {
+        let res = await this.api.getTransaction(address4, lt, hash);
+        if (res) {
+          return (0, core_1.loadTransaction)(core_1.Cell.fromBoc(Buffer.from(res.data, "base64"))[0].beginParse());
+        } else {
+          return null;
+        }
+      }
+      /**
+       * Locate outcoming transaction of destination address by incoming message
+       * @param source message source address
+       * @param destination message destination address
+       * @param created_lt message's created lt
+       * @returns transaction
+       */
+      async tryLocateResultTx(source, destination, created_lt) {
+        let res = await this.api.tryLocateResultTx(source, destination, created_lt);
+        return (0, core_1.loadTransaction)(core_1.Cell.fromBase64(res.data).beginParse());
+      }
+      /**
+       * Locate incoming transaction of source address by outcoming message
+       * @param source message source address
+       * @param destination message destination address
+       * @param created_lt message's created lt
+       * @returns transaction
+       */
+      async tryLocateSourceTx(source, destination, created_lt) {
+        let res = await this.api.tryLocateSourceTx(source, destination, created_lt);
+        return (0, core_1.loadTransaction)(core_1.Cell.fromBase64(res.data).beginParse());
+      }
+      /**
+       * Fetch latest masterchain info
+       * @returns masterchain info
+       */
+      async getMasterchainInfo() {
+        let r = await this.api.getMasterchainInfo();
+        return {
+          workchain: r.init.workchain,
+          shard: r.last.shard,
+          initSeqno: r.init.seqno,
+          latestSeqno: r.last.seqno
+        };
+      }
+      /**
+       * Fetch latest workchain shards
+       * @param seqno masterchain seqno
+       */
+      async getWorkchainShards(seqno) {
+        let r = await this.api.getShards(seqno);
+        return r.map((m) => ({
+          workchain: m.workchain,
+          shard: m.shard,
+          seqno: m.seqno
+        }));
+      }
+      /**
+       * Fetch transactions inf shards
+       * @param workchain
+       * @param seqno
+       * @param shard
+       */
+      async getShardTransactions(workchain, seqno, shard) {
+        let tx = await this.api.getBlockTransactions(workchain, seqno, shard);
+        if (tx.incomplete) {
+          throw Error("Unsupported");
+        }
+        return tx.transactions.map((v) => ({
+          account: core_1.Address.parseRaw(v.account),
+          lt: v.lt,
+          hash: v.hash
+        }));
+      }
+      /**
+       * Send message to a network
+       * @param src source message
+       */
+      async sendMessage(src) {
+        const boc = (0, core_1.beginCell)().store((0, core_1.storeMessage)(src)).endCell().toBoc();
+        await this.api.sendBoc(boc);
+      }
+      /**
+       * Send file to a network
+       * @param src source file
+       */
+      async sendFile(src) {
+        await this.api.sendBoc(src);
+      }
+      /**
+       * Estimate fees for external message
+       * @param address target address
+       * @returns
+       */
+      async estimateExternalMessageFee(address4, args) {
+        return await this.api.estimateFee(address4, {
+          body: args.body,
+          initCode: args.initCode,
+          initData: args.initData,
+          ignoreSignature: args.ignoreSignature
+        });
+      }
+      /**
+       * Send external message to contract
+       * @param contract contract to send message
+       * @param src message body
+       */
+      async sendExternalMessage(contract, src) {
+        if (await this.isContractDeployed(contract.address) || !contract.init) {
+          const message = (0, core_1.external)({
+            to: contract.address,
+            body: src
+          });
+          await this.sendMessage(message);
+        } else {
+          const message = (0, core_1.external)({
+            to: contract.address,
+            init: contract.init,
+            body: src
+          });
+          await this.sendMessage(message);
+        }
+      }
+      /**
+       * Check if contract is deployed
+       * @param address addres to check
+       * @returns true if contract is in active state
+       */
+      async isContractDeployed(address4) {
+        return (await this.getContractState(address4)).state === "active";
+      }
+      /**
+       * Resolves contract state
+       * @param address contract address
+       */
+      async getContractState(address4) {
+        let info = await this.api.getAddressInformation(address4);
+        let balance = BigInt(info.balance);
+        let state2 = info.state;
+        return {
+          balance,
+          extra_currencies: info.extra_currencies,
+          state: state2,
+          code: info.code !== "" ? Buffer.from(info.code, "base64") : null,
+          data: info.data !== "" ? Buffer.from(info.data, "base64") : null,
+          lastTransaction: info.last_transaction_id.lt !== "0" ? {
+            lt: info.last_transaction_id.lt,
+            hash: info.last_transaction_id.hash
+          } : null,
+          blockId: {
+            workchain: info.block_id.workchain,
+            shard: info.block_id.shard,
+            seqno: info.block_id.seqno
+          },
+          timestampt: info.sync_utime
+        };
+      }
+      /**
+       * Open contract
+       * @param src source contract
+       * @returns contract
+       */
+      open(src) {
+        return (0, core_1.openContract)(src, (args) => createProvider2(this, args.address, args.init));
+      }
+      /**
+       * Create a provider
+       * @param address address
+       * @param init optional init
+       * @returns provider
+       */
+      provider(address4, init) {
+        return createProvider2(this, address4, init ?? null);
+      }
+    };
+    exports.TonClient = TonClient;
+    function parseStackEntry(x) {
+      const typeName = x["@type"];
+      switch (typeName) {
+        case "tvm.list":
+        case "tvm.tuple":
+          return x.elements.map(parseStackEntry);
+        case "tvm.cell":
+          return core_1.Cell.fromBoc(Buffer.from(x.bytes, "base64"))[0];
+        case "tvm.slice":
+          return core_1.Cell.fromBoc(Buffer.from(x.bytes, "base64"))[0];
+        case "tvm.stackEntryCell":
+          return parseStackEntry(x.cell);
+        case "tvm.stackEntrySlice":
+          return parseStackEntry(x.slice);
+        case "tvm.stackEntryTuple":
+          return parseStackEntry(x.tuple);
+        case "tvm.stackEntryList":
+          return parseStackEntry(x.list);
+        case "tvm.stackEntryNumber":
+          return parseStackEntry(x.number);
+        case "tvm.numberDecimal":
+          return BigInt(x.number);
+        default:
+          throw Error("Unsupported item type: " + typeName);
+      }
+    }
+    function parseStackItem(s2) {
+      if (s2[0] === "num") {
+        let val = s2[1];
+        if (val.startsWith("-")) {
+          return { type: "int", value: -BigInt(val.slice(1)) };
+        } else {
+          return { type: "int", value: BigInt(val) };
+        }
+      } else if (s2[0] === "null") {
+        return { type: "null" };
+      } else if (s2[0] === "cell") {
+        return {
+          type: "cell",
+          cell: core_1.Cell.fromBoc(Buffer.from(s2[1].bytes, "base64"))[0]
+        };
+      } else if (s2[0] === "slice") {
+        return {
+          type: "slice",
+          cell: core_1.Cell.fromBoc(Buffer.from(s2[1].bytes, "base64"))[0]
+        };
+      } else if (s2[0] === "builder") {
+        return {
+          type: "builder",
+          cell: core_1.Cell.fromBoc(Buffer.from(s2[1].bytes, "base64"))[0]
+        };
+      } else if (s2[0] === "tuple" || s2[0] === "list") {
+        if (s2[1].elements.length === 0) {
+          return { type: "null" };
+        }
+        return { type: "tuple", items: s2[1].elements.map(parseStackEntry) };
+      } else {
+        throw Error("Unsupported stack item type: " + s2[0]);
+      }
+    }
+    function parseStack(src) {
+      let stack = [];
+      for (let s2 of src) {
+        stack.push(parseStackItem(s2));
+      }
+      return new core_1.TupleReader(stack);
+    }
+    function createProvider2(client, address4, init) {
+      return {
+        async getState() {
+          let state2 = await client.getContractState(address4);
+          let balance = state2.balance;
+          let last = state2.lastTransaction ? {
+            lt: BigInt(state2.lastTransaction.lt),
+            hash: Buffer.from(state2.lastTransaction.hash, "base64")
+          } : null;
+          let ecMap = null;
+          let storage;
+          if (state2.state === "active") {
+            storage = {
+              type: "active",
+              code: state2.code ? state2.code : null,
+              data: state2.data ? state2.data : null
+            };
+          } else if (state2.state === "uninitialized") {
+            storage = {
+              type: "uninit"
+            };
+          } else if (state2.state === "frozen") {
+            storage = {
+              type: "frozen",
+              stateHash: Buffer.alloc(0)
+            };
+          } else {
+            throw Error("Unsupported state");
+          }
+          if (state2.extra_currencies && state2.extra_currencies.length > 0) {
+            ecMap = {};
+            for (let ec of state2.extra_currencies) {
+              ecMap[ec.id] = BigInt(ec.amount);
+            }
+          }
+          return {
+            balance,
+            extracurrency: ecMap,
+            last,
+            state: storage
+          };
+        },
+        async get(name, args) {
+          if (typeof name !== "string") {
+            throw new Error("Method name must be a string for TonClient provider");
+          }
+          let method = await client.runMethod(address4, name, args);
+          return { stack: method.stack };
+        },
+        async external(message) {
+          let neededInit = null;
+          if (init && !await client.isContractDeployed(address4)) {
+            neededInit = init;
+          }
+          const ext = (0, core_1.external)({
+            to: address4,
+            init: neededInit,
+            body: message
+          });
+          let boc = (0, core_1.beginCell)().store((0, core_1.storeMessage)(ext)).endCell().toBoc();
+          await client.sendFile(boc);
+        },
+        async internal(via, message) {
+          let neededInit = null;
+          if (init && !await client.isContractDeployed(address4)) {
+            neededInit = init;
+          }
+          let bounce = true;
+          if (message.bounce !== null && message.bounce !== void 0) {
+            bounce = message.bounce;
+          }
+          let value;
+          if (typeof message.value === "string") {
+            value = (0, core_1.toNano)(message.value);
+          } else {
+            value = message.value;
+          }
+          let body = null;
+          if (typeof message.body === "string") {
+            body = (0, core_1.comment)(message.body);
+          } else if (message.body) {
+            body = message.body;
+          }
+          await via.send({
+            to: address4,
+            value,
+            bounce,
+            sendMode: message.sendMode,
+            extracurrency: message.extracurrency,
+            init: neededInit,
+            body
+          });
+        },
+        open(contract) {
+          return (0, core_1.openContract)(contract, (args) => createProvider2(client, args.address, args.init ?? null));
+        },
+        getTransactions(address5, lt, hash, limit) {
+          return client.getTransactions(address5, {
+            limit: limit ?? 100,
+            lt: lt.toString(),
+            hash: hash.toString("base64"),
+            inclusive: true
+          });
+        }
+      };
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/utils/toUrlSafe.js
+var require_toUrlSafe = __commonJS({
+  "node_modules/@ton/ton/dist/utils/toUrlSafe.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.toUrlSafe = toUrlSafe;
+    function toUrlSafe(src) {
+      while (src.indexOf("/") >= 0) {
+        src = src.replace("/", "_");
+      }
+      while (src.indexOf("+") >= 0) {
+        src = src.replace("+", "-");
+      }
+      while (src.indexOf("=") >= 0) {
+        src = src.replace("=", "");
+      }
+      return src;
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/client/TonClient4.js
+var require_TonClient4 = __commonJS({
+  "node_modules/@ton/ton/dist/client/TonClient4.js"(exports) {
+    "use strict";
+    var __classPrivateFieldSet = exports && exports.__classPrivateFieldSet || function(receiver, state2, value, kind, f) {
+      if (kind === "m") throw new TypeError("Private method is not writable");
+      if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
+      if (typeof state2 === "function" ? receiver !== state2 || !f : !state2.has(receiver)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
+      return kind === "a" ? f.call(receiver, value) : f ? f.value = value : state2.set(receiver, value), value;
+    };
+    var __classPrivateFieldGet = exports && exports.__classPrivateFieldGet || function(receiver, state2, kind, f) {
+      if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
+      if (typeof state2 === "function" ? receiver !== state2 || !f : !state2.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
+      return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state2.get(receiver);
+    };
+    var __importDefault = exports && exports.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    var _TonClient4_endpoint;
+    var _TonClient4_timeout;
+    var _TonClient4_adapter;
+    var _TonClient4_axios;
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.TonClient4 = void 0;
+    var axios_1 = __importDefault(require_axios());
+    var core_1 = require_dist2();
+    var toUrlSafe_1 = require_toUrlSafe();
+    var zod_1 = require_zod();
+    var TonClient42 = class {
+      constructor(args) {
+        _TonClient4_endpoint.set(this, void 0);
+        _TonClient4_timeout.set(this, void 0);
+        _TonClient4_adapter.set(this, void 0);
+        _TonClient4_axios.set(this, void 0);
+        __classPrivateFieldSet(this, _TonClient4_axios, axios_1.default.create(), "f");
+        __classPrivateFieldSet(this, _TonClient4_endpoint, args.endpoint, "f");
+        __classPrivateFieldSet(this, _TonClient4_timeout, args.timeout || 5e3, "f");
+        __classPrivateFieldSet(this, _TonClient4_adapter, args.httpAdapter, "f");
+        if (args.requestInterceptor) {
+          __classPrivateFieldGet(this, _TonClient4_axios, "f").interceptors.request.use(args.requestInterceptor);
+        }
+      }
+      /**
+       * Get Last Block
+       * @returns last block info
+       */
+      async getLastBlock() {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/latest", {
+          adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"),
+          timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f")
+        });
+        let lastBlock = lastBlockCodec.safeParse(res.data);
+        if (!lastBlock.success) {
+          throw Error("Mailformed response: " + lastBlock.error.format()._errors.join(", "));
+        }
+        return lastBlock.data;
+      }
+      /**
+       * Get block info
+       * @param seqno block sequence number
+       * @returns block info
+       */
+      async getBlock(seqno) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno, {
+          adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"),
+          timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f")
+        });
+        let block = blockCodec.safeParse(res.data);
+        if (!block.success) {
+          throw Error("Mailformed response");
+        }
+        if (!block.data.exist) {
+          throw Error("Block is out of scope");
+        }
+        return block.data.block;
+      }
+      /**
+       * Get block info by unix timestamp
+       * @param ts unix timestamp
+       * @returns block info
+       */
+      async getBlockByUtime(ts) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/utime/" + ts, {
+          adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"),
+          timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f")
+        });
+        let block = blockCodec.safeParse(res.data);
+        if (!block.success) {
+          throw Error("Mailformed response");
+        }
+        if (!block.data.exist) {
+          throw Error("Block is out of scope");
+        }
+        return block.data.block;
+      }
+      /**
+       * Get block info by unix timestamp
+       * @param seqno block sequence number
+       * @param address account address
+       * @returns account info
+       */
+      async getAccount(seqno, address4) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno + "/" + address4.toString({ urlSafe: true }), { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let account = accountCodec.safeParse(res.data);
+        if (!account.success) {
+          throw Error("Mailformed response");
+        }
+        return account.data;
+      }
+      /**
+       * Get account lite info (without code and data)
+       * @param seqno block sequence number
+       * @param address account address
+       * @returns account lite info
+       */
+      async getAccountLite(seqno, address4) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno + "/" + address4.toString({ urlSafe: true }) + "/lite", { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let account = accountLiteCodec.safeParse(res.data);
+        if (!account.success) {
+          throw Error("Mailformed response");
+        }
+        return account.data;
+      }
+      /**
+       * Check if contract is deployed
+       * @param address addres to check
+       * @returns true if contract is in active state
+       */
+      async isContractDeployed(seqno, address4) {
+        let account = await this.getAccountLite(seqno, address4);
+        return account.account.state.type === "active";
+      }
+      /**
+       * Check if account was updated since
+       * @param seqno block sequence number
+       * @param address account address
+       * @param lt account last transaction lt
+       * @returns account change info
+       */
+      async isAccountChanged(seqno, address4, lt) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno + "/" + address4.toString({ urlSafe: true }) + "/changed/" + lt.toString(10), { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let changed = changedCodec.safeParse(res.data);
+        if (!changed.success) {
+          throw Error("Mailformed response");
+        }
+        return changed.data;
+      }
+      /**
+       * Load unparsed account transactions
+       * @param address address
+       * @param lt last transaction lt
+       * @param hash last transaction hash
+       * @returns unparsed transactions
+       */
+      async getAccountTransactions(address4, lt, hash) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/account/" + address4.toString({ urlSafe: true }) + "/tx/" + lt.toString(10) + "/" + (0, toUrlSafe_1.toUrlSafe)(hash.toString("base64")), { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let transactions = transactionsCodec.safeParse(res.data);
+        if (!transactions.success) {
+          throw Error("Mailformed response");
+        }
+        let data = transactions.data;
+        let tx = [];
+        let cells = core_1.Cell.fromBoc(Buffer.from(data.boc, "base64"));
+        for (let i2 = 0; i2 < data.blocks.length; i2++) {
+          tx.push({
+            block: data.blocks[i2],
+            tx: (0, core_1.loadTransaction)(cells[i2].beginParse())
+          });
+        }
+        return tx;
+      }
+      /**
+       * Load parsed account transactions
+       * @param address address
+       * @param lt last transaction lt
+       * @param hash last transaction hash
+       * @param count number of transactions to load
+       * @returns parsed transactions
+       */
+      async getAccountTransactionsParsed(address4, lt, hash, count = 20) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/account/" + address4.toString({ urlSafe: true }) + "/tx/parsed/" + lt.toString(10) + "/" + (0, toUrlSafe_1.toUrlSafe)(hash.toString("base64")), {
+          adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"),
+          timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f"),
+          params: {
+            count
+          }
+        });
+        let parsedTransactionsRes = parsedTransactionsCodec.safeParse(res.data);
+        if (!parsedTransactionsRes.success) {
+          throw Error("Mailformed response");
+        }
+        return parsedTransactionsRes.data;
+      }
+      /**
+       * Get network config
+       * @param seqno block sequence number
+       * @param ids optional config ids
+       * @returns network config
+       */
+      async getConfig(seqno, ids) {
+        let tail = "";
+        if (ids && ids.length > 0) {
+          tail = "/" + [...ids].sort().join(",");
+        }
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno + "/config" + tail, { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let config = configCodec.safeParse(res.data);
+        if (!config.success) {
+          throw Error("Mailformed response");
+        }
+        return config.data;
+      }
+      /**
+       * Execute run method
+       * @param seqno block sequence number
+       * @param address account address
+       * @param name method name
+       * @param args method arguments
+       * @returns method result
+       */
+      async runMethod(seqno, address4, name, args) {
+        let tail = args && args.length > 0 ? "/" + (0, toUrlSafe_1.toUrlSafe)((0, core_1.serializeTuple)(args).toBoc({ idx: false, crc32: false }).toString("base64")) : "";
+        let url = __classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/block/" + seqno + "/" + address4.toString({ urlSafe: true }) + "/run/" + encodeURIComponent(name) + tail;
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").get(url, {
+          adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"),
+          timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f")
+        });
+        let runMethod = runMethodCodec.safeParse(res.data);
+        if (!runMethod.success) {
+          throw Error("Mailformed response");
+        }
+        let resultTuple = runMethod.data.resultRaw ? (0, core_1.parseTuple)(core_1.Cell.fromBoc(Buffer.from(runMethod.data.resultRaw, "base64"))[0]) : [];
+        return {
+          exitCode: runMethod.data.exitCode,
+          result: resultTuple,
+          resultRaw: runMethod.data.resultRaw,
+          block: runMethod.data.block,
+          shardBlock: runMethod.data.shardBlock,
+          reader: new core_1.TupleReader(resultTuple)
+        };
+      }
+      /**
+       * Send external message
+       * @param message message boc
+       * @returns message status
+       */
+      async sendMessage(message) {
+        let res = await __classPrivateFieldGet(this, _TonClient4_axios, "f").post(__classPrivateFieldGet(this, _TonClient4_endpoint, "f") + "/send", { boc: message.toString("base64") }, { adapter: __classPrivateFieldGet(this, _TonClient4_adapter, "f"), timeout: __classPrivateFieldGet(this, _TonClient4_timeout, "f") });
+        let send = sendCodec.safeParse(res.data);
+        if (!send.success) {
+          throw Error("Mailformed response");
+        }
+        return { status: res.data.status };
+      }
+      /**
+       * Open smart contract
+       * @param contract contract
+       * @returns opened contract
+       */
+      open(contract) {
+        return (0, core_1.openContract)(contract, (args) => createProvider2(this, null, args.address, args.init));
+      }
+      /**
+       * Open smart contract
+       * @param block block number
+       * @param contract contract
+       * @returns opened contract
+       */
+      openAt(block, contract) {
+        return (0, core_1.openContract)(contract, (args) => createProvider2(this, block, args.address, args.init));
+      }
+      /**
+       * Create provider
+       * @param address address
+       * @param init optional init data
+       * @returns provider
+       */
+      provider(address4, init) {
+        return createProvider2(this, null, address4, init ?? null);
+      }
+      /**
+       * Create provider at specified block number
+       * @param block block number
+       * @param address address
+       * @param init optional init data
+       * @returns provider
+       */
+      providerAt(block, address4, init) {
+        return createProvider2(this, block, address4, init ?? null);
+      }
+    };
+    exports.TonClient4 = TonClient42;
+    _TonClient4_endpoint = /* @__PURE__ */ new WeakMap(), _TonClient4_timeout = /* @__PURE__ */ new WeakMap(), _TonClient4_adapter = /* @__PURE__ */ new WeakMap(), _TonClient4_axios = /* @__PURE__ */ new WeakMap();
+    function createProvider2(client, block, address4, init) {
+      return {
+        async getState() {
+          let sq = block;
+          if (sq === null) {
+            let res = await client.getLastBlock();
+            sq = res.last.seqno;
+          }
+          let state2 = await client.getAccount(sq, address4);
+          let last = state2.account.last ? {
+            lt: BigInt(state2.account.last.lt),
+            hash: Buffer.from(state2.account.last.hash, "base64")
+          } : null;
+          let storage;
+          if (state2.account.state.type === "active") {
+            storage = {
+              type: "active",
+              code: state2.account.state.code ? Buffer.from(state2.account.state.code, "base64") : null,
+              data: state2.account.state.data ? Buffer.from(state2.account.state.data, "base64") : null
+            };
+          } else if (state2.account.state.type === "uninit") {
+            storage = {
+              type: "uninit"
+            };
+          } else if (state2.account.state.type === "frozen") {
+            storage = {
+              type: "frozen",
+              stateHash: Buffer.from(state2.account.state.stateHash, "base64")
+            };
+          } else {
+            throw Error("Unsupported state");
+          }
+          let ecMap = null;
+          if (state2.account.balance.currencies) {
+            ecMap = {};
+            let currencies = state2.account.balance.currencies;
+            for (let [k, v] of Object.entries(currencies)) {
+              ecMap[Number(k)] = BigInt(v);
+            }
+          }
+          return {
+            balance: BigInt(state2.account.balance.coins),
+            extracurrency: ecMap,
+            last,
+            state: storage
+          };
+        },
+        async get(name, args) {
+          if (typeof name !== "string") {
+            throw new Error("Method name must be a string for TonClient4 provider");
+          }
+          let sq = block;
+          if (sq === null) {
+            let res = await client.getLastBlock();
+            sq = res.last.seqno;
+          }
+          let method = await client.runMethod(sq, address4, name, args);
+          if (method.exitCode !== 0 && method.exitCode !== 1) {
+            throw Error("Exit code: " + method.exitCode);
+          }
+          return {
+            stack: new core_1.TupleReader(method.result)
+          };
+        },
+        async external(message) {
+          let last = await client.getLastBlock();
+          let neededInit = null;
+          if (init && (await client.getAccountLite(last.last.seqno, address4)).account.state.type !== "active") {
+            neededInit = init;
+          }
+          const ext = (0, core_1.external)({
+            to: address4,
+            init: neededInit,
+            body: message
+          });
+          let pkg = (0, core_1.beginCell)().store((0, core_1.storeMessage)(ext)).endCell().toBoc();
+          await client.sendMessage(pkg);
+        },
+        async internal(via, message) {
+          let last = await client.getLastBlock();
+          let neededInit = null;
+          if (init && (await client.getAccountLite(last.last.seqno, address4)).account.state.type !== "active") {
+            neededInit = init;
+          }
+          let bounce = true;
+          if (message.bounce !== null && message.bounce !== void 0) {
+            bounce = message.bounce;
+          }
+          let value;
+          if (typeof message.value === "string") {
+            value = (0, core_1.toNano)(message.value);
+          } else {
+            value = message.value;
+          }
+          let body = null;
+          if (typeof message.body === "string") {
+            body = (0, core_1.comment)(message.body);
+          } else if (message.body) {
+            body = message.body;
+          }
+          await via.send({
+            to: address4,
+            value,
+            extracurrency: message.extracurrency,
+            bounce,
+            sendMode: message.sendMode,
+            init: neededInit,
+            body
+          });
+        },
+        open(contract) {
+          return (0, core_1.openContract)(contract, (args) => createProvider2(client, block, args.address, args.init ?? null));
+        },
+        async getTransactions(address5, lt, hash, limit) {
+          const useLimit = typeof limit === "number";
+          if (useLimit && limit <= 0) {
+            return [];
+          }
+          let transactions = [];
+          do {
+            const txs = await client.getAccountTransactions(address5, lt, hash);
+            const firstTx = txs[0].tx;
+            const [firstLt, firstHash] = [firstTx.lt, firstTx.hash()];
+            const needSkipFirst = transactions.length > 0 && firstLt === lt && firstHash.equals(hash);
+            if (needSkipFirst) {
+              txs.shift();
+            }
+            if (txs.length === 0) {
+              break;
+            }
+            const lastTx = txs[txs.length - 1].tx;
+            const [lastLt, lastHash] = [lastTx.lt, lastTx.hash()];
+            if (lastLt === lt && lastHash.equals(hash)) {
+              break;
+            }
+            transactions.push(...txs.map((tx) => tx.tx));
+            lt = lastLt;
+            hash = lastHash;
+          } while (useLimit && transactions.length < limit);
+          if (useLimit) {
+            transactions = transactions.slice(0, limit);
+          }
+          return transactions;
+        }
+      };
+    }
+    var lastBlockCodec = zod_1.z.object({
+      last: zod_1.z.object({
+        seqno: zod_1.z.number(),
+        shard: zod_1.z.string(),
+        workchain: zod_1.z.number(),
+        fileHash: zod_1.z.string(),
+        rootHash: zod_1.z.string()
+      }),
+      init: zod_1.z.object({
+        fileHash: zod_1.z.string(),
+        rootHash: zod_1.z.string()
+      }),
+      stateRootHash: zod_1.z.string(),
+      now: zod_1.z.number()
+    });
+    var blockCodec = zod_1.z.union([
+      zod_1.z.object({
+        exist: zod_1.z.literal(false)
+      }),
+      zod_1.z.object({
+        exist: zod_1.z.literal(true),
+        block: zod_1.z.object({
+          shards: zod_1.z.array(zod_1.z.object({
+            workchain: zod_1.z.number(),
+            seqno: zod_1.z.number(),
+            shard: zod_1.z.string(),
+            rootHash: zod_1.z.string(),
+            fileHash: zod_1.z.string(),
+            transactions: zod_1.z.array(zod_1.z.object({
+              account: zod_1.z.string(),
+              hash: zod_1.z.string(),
+              lt: zod_1.z.string()
+            }))
+          }))
+        })
+      })
+    ]);
+    var storageStatCodec = zod_1.z.object({
+      lastPaid: zod_1.z.number(),
+      duePayment: zod_1.z.union([zod_1.z.null(), zod_1.z.string()]),
+      used: zod_1.z.object({
+        bits: zod_1.z.number(),
+        cells: zod_1.z.number(),
+        publicCells: zod_1.z.number().optional()
+      })
+    });
+    var accountCodec = zod_1.z.object({
+      account: zod_1.z.object({
+        state: zod_1.z.union([
+          zod_1.z.object({ type: zod_1.z.literal("uninit") }),
+          zod_1.z.object({
+            type: zod_1.z.literal("active"),
+            code: zod_1.z.union([zod_1.z.string(), zod_1.z.null()]),
+            data: zod_1.z.union([zod_1.z.string(), zod_1.z.null()])
+          }),
+          zod_1.z.object({ type: zod_1.z.literal("frozen"), stateHash: zod_1.z.string() })
+        ]),
+        balance: zod_1.z.object({
+          coins: zod_1.z.string(),
+          currencies: zod_1.z.record(zod_1.z.string(), zod_1.z.string())
+        }),
+        last: zod_1.z.union([
+          zod_1.z.null(),
+          zod_1.z.object({
+            lt: zod_1.z.string(),
+            hash: zod_1.z.string()
+          })
+        ]),
+        storageStat: zod_1.z.union([zod_1.z.null(), storageStatCodec])
+      }),
+      block: zod_1.z.object({
+        workchain: zod_1.z.number(),
+        seqno: zod_1.z.number(),
+        shard: zod_1.z.string(),
+        rootHash: zod_1.z.string(),
+        fileHash: zod_1.z.string()
+      })
+    });
+    var accountLiteCodec = zod_1.z.object({
+      account: zod_1.z.object({
+        state: zod_1.z.union([
+          zod_1.z.object({ type: zod_1.z.literal("uninit") }),
+          zod_1.z.object({
+            type: zod_1.z.literal("active"),
+            codeHash: zod_1.z.string(),
+            dataHash: zod_1.z.string()
+          }),
+          zod_1.z.object({ type: zod_1.z.literal("frozen"), stateHash: zod_1.z.string() })
+        ]),
+        balance: zod_1.z.object({
+          coins: zod_1.z.string(),
+          currencies: zod_1.z.record(zod_1.z.string(), zod_1.z.string())
+        }),
+        last: zod_1.z.union([
+          zod_1.z.null(),
+          zod_1.z.object({
+            lt: zod_1.z.string(),
+            hash: zod_1.z.string()
+          })
+        ]),
+        storageStat: zod_1.z.union([zod_1.z.null(), storageStatCodec])
+      })
+    });
+    var changedCodec = zod_1.z.object({
+      changed: zod_1.z.boolean(),
+      block: zod_1.z.object({
+        workchain: zod_1.z.number(),
+        seqno: zod_1.z.number(),
+        shard: zod_1.z.string(),
+        rootHash: zod_1.z.string(),
+        fileHash: zod_1.z.string()
+      })
+    });
+    var runMethodCodec = zod_1.z.object({
+      exitCode: zod_1.z.number(),
+      resultRaw: zod_1.z.union([zod_1.z.string(), zod_1.z.null()]),
+      block: zod_1.z.object({
+        workchain: zod_1.z.number(),
+        seqno: zod_1.z.number(),
+        shard: zod_1.z.string(),
+        rootHash: zod_1.z.string(),
+        fileHash: zod_1.z.string()
+      }),
+      shardBlock: zod_1.z.object({
+        workchain: zod_1.z.number(),
+        seqno: zod_1.z.number(),
+        shard: zod_1.z.string(),
+        rootHash: zod_1.z.string(),
+        fileHash: zod_1.z.string()
+      })
+    });
+    var configCodec = zod_1.z.object({
+      config: zod_1.z.object({
+        cell: zod_1.z.string(),
+        address: zod_1.z.string(),
+        globalBalance: zod_1.z.object({
+          coins: zod_1.z.string()
+        })
+      })
+    });
+    var sendCodec = zod_1.z.object({
+      status: zod_1.z.number()
+    });
+    var blocksCodec = zod_1.z.array(zod_1.z.object({
+      workchain: zod_1.z.number(),
+      seqno: zod_1.z.number(),
+      shard: zod_1.z.string(),
+      rootHash: zod_1.z.string(),
+      fileHash: zod_1.z.string()
+    }));
+    var transactionsCodec = zod_1.z.object({
+      blocks: blocksCodec,
+      boc: zod_1.z.string()
+    });
+    var parsedAddressExternalCodec = zod_1.z.object({
+      bits: zod_1.z.number(),
+      data: zod_1.z.string()
+    });
+    var parsedMessageInfoCodec = zod_1.z.union([
+      zod_1.z.object({
+        type: zod_1.z.literal("internal"),
+        value: zod_1.z.string(),
+        dest: zod_1.z.string(),
+        src: zod_1.z.string(),
+        bounced: zod_1.z.boolean(),
+        bounce: zod_1.z.boolean(),
+        ihrDisabled: zod_1.z.boolean(),
+        createdAt: zod_1.z.number(),
+        createdLt: zod_1.z.string(),
+        fwdFee: zod_1.z.string(),
+        ihrFee: zod_1.z.string()
+      }),
+      zod_1.z.object({
+        type: zod_1.z.literal("external-in"),
+        dest: zod_1.z.string(),
+        src: zod_1.z.union([parsedAddressExternalCodec, zod_1.z.null()]),
+        importFee: zod_1.z.string()
+      }),
+      zod_1.z.object({
+        type: zod_1.z.literal("external-out"),
+        dest: zod_1.z.union([parsedAddressExternalCodec, zod_1.z.null()])
+      })
+    ]);
+    var parsedStateInitCodec = zod_1.z.object({
+      splitDepth: zod_1.z.union([zod_1.z.number(), zod_1.z.null()]),
+      code: zod_1.z.union([zod_1.z.string(), zod_1.z.null()]),
+      data: zod_1.z.union([zod_1.z.string(), zod_1.z.null()]),
+      special: zod_1.z.union([
+        zod_1.z.object({ tick: zod_1.z.boolean(), tock: zod_1.z.boolean() }),
+        zod_1.z.null()
+      ])
+    });
+    var parsedMessageCodec = zod_1.z.object({
+      body: zod_1.z.string(),
+      info: parsedMessageInfoCodec,
+      init: zod_1.z.union([parsedStateInitCodec, zod_1.z.null()])
+    });
+    var accountStatusCodec = zod_1.z.union([
+      zod_1.z.literal("uninitialized"),
+      zod_1.z.literal("frozen"),
+      zod_1.z.literal("active"),
+      zod_1.z.literal("non-existing")
+    ]);
+    var txBodyCodec = zod_1.z.union([
+      zod_1.z.object({ type: zod_1.z.literal("comment"), comment: zod_1.z.string() }),
+      zod_1.z.object({ type: zod_1.z.literal("payload"), cell: zod_1.z.string() })
+    ]);
+    var parsedOperationItemCodec = zod_1.z.union([
+      zod_1.z.object({ kind: zod_1.z.literal("ton"), amount: zod_1.z.string() }),
+      zod_1.z.object({ kind: zod_1.z.literal("token"), amount: zod_1.z.string() })
+    ]);
+    var supportedMessageTypeCodec = zod_1.z.union([
+      zod_1.z.literal("jetton::excesses"),
+      zod_1.z.literal("jetton::transfer"),
+      zod_1.z.literal("jetton::transfer_notification"),
+      zod_1.z.literal("deposit"),
+      zod_1.z.literal("deposit::ok"),
+      zod_1.z.literal("withdraw"),
+      zod_1.z.literal("withdraw::all"),
+      zod_1.z.literal("withdraw::delayed"),
+      zod_1.z.literal("withdraw::ok"),
+      zod_1.z.literal("airdrop")
+    ]);
+    var opCodec = zod_1.z.object({
+      type: supportedMessageTypeCodec,
+      options: zod_1.z.optional(zod_1.z.record(zod_1.z.string()))
+    });
+    var parsedOperationCodec = zod_1.z.object({
+      address: zod_1.z.string(),
+      comment: zod_1.z.optional(zod_1.z.string()),
+      items: zod_1.z.array(parsedOperationItemCodec),
+      op: zod_1.z.optional(opCodec)
+    });
+    var parsedTransactionCodec = zod_1.z.object({
+      address: zod_1.z.string(),
+      lt: zod_1.z.string(),
+      hash: zod_1.z.string(),
+      prevTransaction: zod_1.z.object({
+        lt: zod_1.z.string(),
+        hash: zod_1.z.string()
+      }),
+      time: zod_1.z.number(),
+      outMessagesCount: zod_1.z.number(),
+      oldStatus: accountStatusCodec,
+      newStatus: accountStatusCodec,
+      fees: zod_1.z.string(),
+      update: zod_1.z.object({
+        oldHash: zod_1.z.string(),
+        newHash: zod_1.z.string()
+      }),
+      inMessage: zod_1.z.union([parsedMessageCodec, zod_1.z.null()]),
+      outMessages: zod_1.z.array(parsedMessageCodec),
+      parsed: zod_1.z.object({
+        seqno: zod_1.z.union([zod_1.z.number(), zod_1.z.null()]),
+        body: zod_1.z.union([txBodyCodec, zod_1.z.null()]),
+        status: zod_1.z.union([
+          zod_1.z.literal("success"),
+          zod_1.z.literal("failed"),
+          zod_1.z.literal("pending")
+        ]),
+        dest: zod_1.z.union([zod_1.z.string(), zod_1.z.null()]),
+        kind: zod_1.z.union([zod_1.z.literal("out"), zod_1.z.literal("in")]),
+        amount: zod_1.z.string(),
+        resolvedAddress: zod_1.z.string(),
+        bounced: zod_1.z.boolean(),
+        mentioned: zod_1.z.array(zod_1.z.string())
+      }),
+      operation: parsedOperationCodec
+    });
+    var parsedTransactionsCodec = zod_1.z.object({
+      blocks: blocksCodec,
+      transactions: zod_1.z.array(parsedTransactionCodec)
+    });
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5beta/WalletV5BetaWalletId.js
+var require_WalletV5BetaWalletId = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5beta/WalletV5BetaWalletId.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.loadWalletIdV5Beta = loadWalletIdV5Beta;
+    exports.storeWalletIdV5Beta = storeWalletIdV5Beta;
+    var core_1 = require_dist2();
+    var walletV5BetaVersionsSerialisation = {
+      v5: 0
+    };
+    function loadWalletIdV5Beta(value) {
+      const bitReader = new core_1.BitReader(new core_1.BitString(typeof value === "bigint" ? Buffer.from(value.toString(16), "hex") : value instanceof core_1.Slice ? value.loadBuffer(10) : value, 0, 80));
+      const networkGlobalId = bitReader.loadInt(32);
+      const workchain = bitReader.loadInt(8);
+      const walletVersionRaw = bitReader.loadUint(8);
+      const subwalletNumber = bitReader.loadUint(32);
+      const walletVersion = Object.entries(walletV5BetaVersionsSerialisation).find(([_, value2]) => value2 === walletVersionRaw)?.[0];
+      if (walletVersion === void 0) {
+        throw new Error(`Can't deserialize walletId: unknown wallet version ${walletVersionRaw}`);
+      }
+      return { networkGlobalId, workchain, walletVersion, subwalletNumber };
+    }
+    function storeWalletIdV5Beta(walletId) {
+      return (builder) => {
+        builder.storeInt(walletId.networkGlobalId, 32);
+        builder.storeInt(walletId.workchain, 8);
+        builder.storeUint(walletV5BetaVersionsSerialisation[walletId.walletVersion], 8);
+        builder.storeUint(walletId.subwalletNumber, 32);
+      };
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5beta/WalletContractV5Beta.js
+var require_WalletContractV5Beta = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5beta/WalletContractV5Beta.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV5Beta = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletV5BetaWalletId_1 = require_WalletV5BetaWalletId();
+    var WalletContractV5Beta = class _WalletContractV5Beta {
+      static create(args) {
+        const walletId = {
+          networkGlobalId: args.walletId?.networkGlobalId ?? -239,
+          workchain: args?.walletId?.workchain ?? 0,
+          subwalletNumber: args?.walletId?.subwalletNumber ?? 0,
+          walletVersion: args?.walletId?.walletVersion ?? "v5"
+        };
+        return new _WalletContractV5Beta(walletId, args.publicKey, args.domain);
+      }
+      constructor(walletId, publicKey, domain) {
+        this.walletId = walletId;
+        this.publicKey = publicKey;
+        this.walletId = walletId;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAIwAIQgLkzzsvTG1qYeoPK1RH0mZ4WyavNjfbLe7mvNGqgm80Eg3NjhE=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeInt(0, 33).store((0, WalletV5BetaWalletId_1.storeWalletIdV5Beta)(this.walletId)).storeBuffer(this.publicKey, 32).storeBit(0).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(this.walletId.workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Get Wallet Extensions
+       */
+      async getExtensions(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          const result = await provider.get("get_extensions", []);
+          return result.stack.readCellOpt();
+        } else {
+          return null;
+        }
+      }
+      /**
+       * Get Wallet Extensions
+       */
+      async getExtensionsArray(provider) {
+        const extensions = await this.getExtensions(provider);
+        if (!extensions) {
+          return [];
+        }
+        const dict = core_1.Dictionary.loadDirect(core_1.Dictionary.Keys.BigUint(256), core_1.Dictionary.Values.BigInt(8), extensions);
+        return dict.keys().map((key) => {
+          const wc = dict.get(key);
+          const addressHex = key ^ wc + 1n;
+          return core_1.Address.parseRaw(`${wc}:${addressHex.toString(16).padStart(64, "0")}`);
+        });
+      }
+      /**
+       * Get is secret-key authentication enabled
+       */
+      async getIsSecretKeyAuthEnabled(provider) {
+        let res = await provider.get("get_is_signature_auth_allowed", []);
+        const result = res.stack.readNumber();
+        return result !== 0;
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        const transfer = await this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Sign and send add extension request
+       */
+      async sendAddExtension(provider, args) {
+        const request = await this.createAddExtension(args);
+        await this.send(provider, request);
+      }
+      /**
+       * Sign and send remove extension request
+       */
+      async sendRemoveExtension(provider, args) {
+        const request = await this.createRemoveExtension(args);
+        await this.send(provider, request);
+      }
+      /**
+       * Sign and send actions batch
+       */
+      async sendActionsBatch(provider, args) {
+        const request = await this.createRequest(args);
+        await this.send(provider, request);
+      }
+      createActions(args) {
+        const actions = args.messages.map((message) => ({
+          type: "sendMsg",
+          mode: args.sendMode,
+          outMsg: message
+        }));
+        return actions;
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        return this.createRequest({
+          ...args,
+          actions: this.createActions({
+            messages: args.messages,
+            sendMode: args.sendMode
+          })
+        });
+      }
+      /**
+       * Create signed add extension request
+       */
+      createAddExtension(args) {
+        return this.createRequest({
+          ...args,
+          actions: [
+            {
+              type: "addExtension",
+              address: args.extensionAddress
+            }
+          ]
+        });
+      }
+      /**
+       * Create signed remove extension request
+       */
+      createRemoveExtension(args) {
+        return this.createRequest({
+          ...args,
+          actions: [
+            {
+              type: "removeExtension",
+              address: args.extensionAddress
+            }
+          ]
+        });
+      }
+      /**
+       * Create signed request or extension auth request
+       */
+      createRequest(args) {
+        if (args.authType === "extension") {
+          return (0, createWalletTransfer_1.createWalletTransferV5Beta)(args);
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV5Beta)({
+          ...args,
+          walletId: (0, WalletV5BetaWalletId_1.storeWalletIdV5Beta)(this.walletId),
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode ?? core_1.SendMode.PAY_GAS_SEPARATELY + core_1.SendMode.IGNORE_ERRORS,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV5Beta = WalletContractV5Beta;
+    WalletContractV5Beta.OpCodes = {
+      auth_extension: 1702392942,
+      auth_signed_external: 1936287598,
+      auth_signed_internal: 1936289396
+    };
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5beta/WalletV5OutActions.js
+var require_WalletV5OutActions = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5beta/WalletV5OutActions.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.isOutActionExtended = isOutActionExtended;
+    exports.isOutActionBasic = isOutActionBasic;
+    function isOutActionExtended(action2) {
+      return action2.type === "setIsPublicKeyEnabled" || action2.type === "addExtension" || action2.type === "removeExtension";
+    }
+    function isOutActionBasic(action2) {
+      return !isOutActionExtended(action2);
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5beta/WalletV5BetaActions.js
+var require_WalletV5BetaActions = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5beta/WalletV5BetaActions.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.storeOutActionExtendedV5Beta = storeOutActionExtendedV5Beta;
+    exports.loadOutActionV5BetaExtended = loadOutActionV5BetaExtended;
+    exports.storeOutListExtendedV5Beta = storeOutListExtendedV5Beta;
+    exports.loadOutListExtendedV5Beta = loadOutListExtendedV5Beta;
+    var core_1 = require_dist2();
+    var WalletV5OutActions_1 = require_WalletV5OutActions();
+    var outActionSetIsPublicKeyEnabledTag = 550222170;
+    function storeOutActionSetIsPublicKeyEnabled(action2) {
+      return (builder) => {
+        builder.storeUint(outActionSetIsPublicKeyEnabledTag, 32).storeUint(action2.isEnabled ? 1 : 0, 1);
+      };
+    }
+    var outActionAddExtensionTag = 474012575;
+    function storeOutActionAddExtension(action2) {
+      return (builder) => {
+        builder.storeUint(outActionAddExtensionTag, 32).storeAddress(action2.address);
+      };
+    }
+    var outActionRemoveExtensionTag = 1588524196;
+    function storeOutActionRemoveExtension(action2) {
+      return (builder) => {
+        builder.storeUint(outActionRemoveExtensionTag, 32).storeAddress(action2.address);
+      };
+    }
+    function storeOutActionExtendedV5Beta(action2) {
+      switch (action2.type) {
+        case "setIsPublicKeyEnabled":
+          return storeOutActionSetIsPublicKeyEnabled(action2);
+        case "addExtension":
+          return storeOutActionAddExtension(action2);
+        case "removeExtension":
+          return storeOutActionRemoveExtension(action2);
+        default:
+          throw new Error("Unknown action type" + action2?.type);
+      }
+    }
+    function loadOutActionV5BetaExtended(slice) {
+      const tag = slice.loadUint(32);
+      switch (tag) {
+        case outActionSetIsPublicKeyEnabledTag:
+          return {
+            type: "setIsPublicKeyEnabled",
+            isEnabled: !!slice.loadUint(1)
+          };
+        case outActionAddExtensionTag:
+          return {
+            type: "addExtension",
+            address: slice.loadAddress()
+          };
+        case outActionRemoveExtensionTag:
+          return {
+            type: "removeExtension",
+            address: slice.loadAddress()
+          };
+        default:
+          throw new Error(`Unknown extended out action tag 0x${tag.toString(16)}`);
+      }
+    }
+    function storeOutListExtendedV5Beta(actions) {
+      const [action2, ...rest] = actions;
+      if (!action2 || !(0, WalletV5OutActions_1.isOutActionExtended)(action2)) {
+        if (actions.some(WalletV5OutActions_1.isOutActionExtended)) {
+          throw new Error("Can't serialize actions list: all extended actions must be placed before out actions");
+        }
+        return (builder) => {
+          builder.storeUint(0, 1).storeRef((0, core_1.beginCell)().store((0, core_1.storeOutList)(actions)).endCell());
+        };
+      }
+      return (builder) => {
+        builder.storeUint(1, 1).store(storeOutActionExtendedV5Beta(action2)).storeRef((0, core_1.beginCell)().store(storeOutListExtendedV5Beta(rest)).endCell());
+      };
+    }
+    function loadOutListExtendedV5Beta(slice) {
+      const actions = [];
+      while (slice.loadUint(1)) {
+        const action2 = loadOutActionV5BetaExtended(slice);
+        actions.push(action2);
+        slice = slice.loadRef().beginParse();
+      }
+      const commonAction = (0, core_1.loadOutList)(slice.loadRef().beginParse());
+      if (commonAction.some((i2) => i2.type === "setCode")) {
+        throw new Error("Can't deserialize actions list: only sendMsg actions are allowed for wallet v5");
+      }
+      return actions.concat(commonAction);
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/signing/singer.js
+var require_singer = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/signing/singer.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.signPayload = signPayload;
+    var core_1 = require_dist2();
+    function signPayload(args, signingMessage, packMessage) {
+      if ("secretKey" in args) {
+        const signature = (0, core_1.domainSign)({
+          data: signingMessage.endCell().hash(),
+          secretKey: args.secretKey,
+          domain: args.domain
+        });
+        return packMessage(signature, signingMessage);
+      } else {
+        return args.signer(signingMessage.endCell()).then((signature) => packMessage(signature, signingMessage));
+      }
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5r1/WalletV5R1WalletId.js
+var require_WalletV5R1WalletId = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5r1/WalletV5R1WalletId.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.isWalletIdV5R1ClientContext = isWalletIdV5R1ClientContext;
+    exports.loadWalletIdV5R1 = loadWalletIdV5R1;
+    exports.storeWalletIdV5R1 = storeWalletIdV5R1;
+    var core_1 = require_dist2();
+    function isWalletIdV5R1ClientContext(context) {
+      return typeof context !== "number";
+    }
+    var walletV5R1VersionsSerialisation = {
+      v5r1: 0
+    };
+    function loadWalletIdV5R1(value, networkGlobalId) {
+      const val = new core_1.BitReader(new core_1.BitString(typeof value === "bigint" ? Buffer.from(value.toString(16).padStart(8, "0"), "hex") : value instanceof core_1.Slice ? value.loadBuffer(4) : value, 0, 32)).loadInt(32);
+      const context = BigInt(val) ^ BigInt(networkGlobalId);
+      const bitReader = (0, core_1.beginCell)().storeInt(context, 32).endCell().beginParse();
+      const isClientContext = bitReader.loadUint(1);
+      if (isClientContext) {
+        const workchain = bitReader.loadInt(8);
+        const walletVersionRaw = bitReader.loadUint(8);
+        const subwalletNumber = bitReader.loadUint(15);
+        const walletVersion = Object.entries(walletV5R1VersionsSerialisation).find(([_, value2]) => value2 === walletVersionRaw)?.[0];
+        if (walletVersion === void 0) {
+          throw new Error(`Can't deserialize walletId: unknown wallet version ${walletVersionRaw}`);
+        }
+        return {
+          networkGlobalId,
+          context: {
+            walletVersion,
+            workchain,
+            subwalletNumber
+          }
+        };
+      } else {
+        const context2 = bitReader.loadUint(31);
+        return {
+          networkGlobalId,
+          context: context2
+        };
+      }
+    }
+    function storeWalletIdV5R1(walletId) {
+      return (builder) => {
+        let context;
+        if (isWalletIdV5R1ClientContext(walletId.context)) {
+          context = (0, core_1.beginCell)().storeUint(1, 1).storeInt(walletId.context.workchain, 8).storeUint(walletV5R1VersionsSerialisation[walletId.context.walletVersion], 8).storeUint(walletId.context.subwalletNumber, 15).endCell().beginParse().loadInt(32);
+        } else {
+          context = (0, core_1.beginCell)().storeUint(0, 1).storeUint(walletId.context, 31).endCell().beginParse().loadInt(32);
+        }
+        return builder.storeInt(BigInt(walletId.networkGlobalId) ^ BigInt(context), 32);
+      };
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5r1/WalletContractV5R1.js
+var require_WalletContractV5R1 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5r1/WalletContractV5R1.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV5R1 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletV5R1WalletId_1 = require_WalletV5R1WalletId();
+    var WalletContractV5R1 = class _WalletContractV5R1 {
+      static create(args) {
+        let workchain = 0;
+        if ("workchain" in args && args.workchain != void 0) {
+          workchain = args.workchain;
+        }
+        if (args.walletId?.context && (0, WalletV5R1WalletId_1.isWalletIdV5R1ClientContext)(args.walletId.context) && args.walletId.context.workchain != void 0) {
+          workchain = args.walletId.context.workchain;
+        }
+        return new _WalletContractV5R1(workchain, args.publicKey, {
+          networkGlobalId: args.walletId?.networkGlobalId ?? -239,
+          context: args.walletId?.context ?? {
+            workchain: 0,
+            walletVersion: "v5r1",
+            subwalletNumber: 0
+          }
+        }, args.domain);
+      }
+      constructor(workchain, publicKey, walletId, domain, globalId) {
+        this.publicKey = publicKey;
+        this.walletId = walletId;
+        this.globalId = globalId;
+        this.walletId = walletId;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("b5ee9c7241021401000281000114ff00f4a413f4bcf2c80b01020120020d020148030402dcd020d749c120915b8f6320d70b1f2082106578746ebd21821073696e74bdb0925f03e082106578746eba8eb48020d72101d074d721fa4030fa44f828fa443058bd915be0ed44d0810141d721f4058307f40e6fa1319130e18040d721707fdb3ce03120d749810280b99130e070e2100f020120050c020120060902016e07080019adce76a2684020eb90eb85ffc00019af1df6a2684010eb90eb858fc00201480a0b0017b325fb51341c75c875c2c7e00011b262fb513435c280200019be5f0f6a2684080a0eb90fa02c0102f20e011e20d70b1f82107369676ebaf2e08a7f0f01e68ef0eda2edfb218308d722028308d723208020d721d31fd31fd31fed44d0d200d31f20d31fd3ffd70a000af90140ccf9109a28945f0adb31e1f2c087df02b35007b0f2d0845125baf2e0855036baf2e086f823bbf2d0882292f800de01a47fc8ca00cb1f01cf16c9ed542092f80fde70db3cd81003f6eda2edfb02f404216e926c218e4c0221d73930709421c700b38e2d01d72820761e436c20d749c008f2e09320d74ac002f2e09320d71d06c712c2005230b0f2d089d74cd7393001a4e86c128407bbf2e093d74ac000f2e093ed55e2d20001c000915be0ebd72c08142091709601d72c081c12e25210b1e30f20d74a111213009601fa4001fa44f828fa443058baf2e091ed44d0810141d718f405049d7fc8ca0040048307f453f2e08b8e14038307f45bf2e08c22d70a00216e01b3b0f2d090e2c85003cf1612f400c9ed54007230d72c08248e2d21f2e092d200ed44d0d2005113baf2d08f54503091319c01810140d721d70a00f2e08ee2c8ca0058cf16c9ed5493f2c08de20010935bdb31e1d74cd0b4d6c35e", "hex"))[0];
+        let data = (0, core_1.beginCell)().storeUint(1, 1).storeUint(0, 32).store((0, WalletV5R1WalletId_1.storeWalletIdV5R1)(this.walletId)).storeBuffer(this.publicKey, 32).storeBit(0).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Get Wallet Extensions
+       */
+      async getExtensions(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          const result = await provider.get("get_extensions", []);
+          return result.stack.readCellOpt();
+        } else {
+          return null;
+        }
+      }
+      /**
+       * Get Wallet Extensions
+       */
+      async getExtensionsArray(provider) {
+        const extensions = await this.getExtensions(provider);
+        if (!extensions) {
+          return [];
+        }
+        const dict = core_1.Dictionary.loadDirect(core_1.Dictionary.Keys.BigUint(256), core_1.Dictionary.Values.BigInt(1), extensions);
+        return dict.keys().map((addressHex) => {
+          const wc = this.address.workChain;
+          return core_1.Address.parseRaw(`${wc}:${addressHex.toString(16).padStart(64, "0")}`);
+        });
+      }
+      /**
+       * Get is secret-key authentication enabled
+       */
+      async getIsSecretKeyAuthEnabled(provider) {
+        let res = await provider.get("is_signature_allowed", []);
+        return res.stack.readBoolean();
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        const transfer = await this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Sign and send add extension request
+       */
+      async sendAddExtension(provider, args) {
+        const request = await this.createAddExtension(args);
+        await this.send(provider, request);
+      }
+      /**
+       * Sign and send remove extension request
+       */
+      async sendRemoveExtension(provider, args) {
+        const request = await this.createRemoveExtension(args);
+        await this.send(provider, request);
+      }
+      createActions(args) {
+        const actions = args.messages.map((message) => ({
+          type: "sendMsg",
+          mode: args.sendMode,
+          outMsg: message
+        }));
+        return actions;
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        return this.createRequest({
+          actions: this.createActions({
+            messages: args.messages,
+            sendMode: args.sendMode
+          }),
+          ...args
+        });
+      }
+      /**
+       * Create signed add extension request
+       */
+      createAddExtension(args) {
+        return this.createRequest({
+          actions: [
+            {
+              type: "addExtension",
+              address: args.extensionAddress
+            }
+          ],
+          ...args
+        });
+      }
+      /**
+       * Create signed remove extension request
+       */
+      createRemoveExtension(args) {
+        return this.createRequest({
+          actions: [
+            {
+              type: "removeExtension",
+              address: args.extensionAddress
+            }
+          ],
+          ...args
+        });
+      }
+      /**
+       * Create signed request or extension auth request
+       */
+      createRequest(args) {
+        if (args.authType === "extension") {
+          return (0, createWalletTransfer_1.createWalletTransferV5R1)(args);
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV5R1)({
+          ...args,
+          walletId: (0, WalletV5R1WalletId_1.storeWalletIdV5R1)(this.walletId),
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode ?? core_1.SendMode.PAY_GAS_SEPARATELY + core_1.SendMode.IGNORE_ERRORS,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV5R1 = WalletContractV5R1;
+    WalletContractV5R1.OpCodes = {
+      auth_extension: 1702392942,
+      auth_signed_external: 1936287598,
+      auth_signed_internal: 1936289396
+    };
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v5r1/WalletV5R1Actions.js
+var require_WalletV5R1Actions = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v5r1/WalletV5R1Actions.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.storeOutActionExtendedV5R1 = storeOutActionExtendedV5R1;
+    exports.loadOutActionExtendedV5R1 = loadOutActionExtendedV5R1;
+    exports.storeOutListExtendedV5R1 = storeOutListExtendedV5R1;
+    exports.loadOutListExtendedV5R1 = loadOutListExtendedV5R1;
+    exports.toSafeV5R1SendMode = toSafeV5R1SendMode;
+    exports.patchV5R1ActionsSendMode = patchV5R1ActionsSendMode;
+    var core_1 = require_dist2();
+    var WalletV5OutActions_1 = require_WalletV5OutActions();
+    var outActionSetIsPublicKeyEnabledTag = 4;
+    function storeOutActionSetIsPublicKeyEnabled(action2) {
+      return (builder) => {
+        builder.storeUint(outActionSetIsPublicKeyEnabledTag, 8).storeUint(action2.isEnabled ? 1 : 0, 1);
+      };
+    }
+    var outActionAddExtensionTag = 2;
+    function storeOutActionAddExtension(action2) {
+      return (builder) => {
+        builder.storeUint(outActionAddExtensionTag, 8).storeAddress(action2.address);
+      };
+    }
+    var outActionRemoveExtensionTag = 3;
+    function storeOutActionRemoveExtension(action2) {
+      return (builder) => {
+        builder.storeUint(outActionRemoveExtensionTag, 8).storeAddress(action2.address);
+      };
+    }
+    function storeOutActionExtendedV5R1(action2) {
+      switch (action2.type) {
+        case "setIsPublicKeyEnabled":
+          return storeOutActionSetIsPublicKeyEnabled(action2);
+        case "addExtension":
+          return storeOutActionAddExtension(action2);
+        case "removeExtension":
+          return storeOutActionRemoveExtension(action2);
+        default:
+          throw new Error("Unknown action type" + action2?.type);
+      }
+    }
+    function loadOutActionExtendedV5R1(slice) {
+      const tag = slice.loadUint(8);
+      switch (tag) {
+        case outActionSetIsPublicKeyEnabledTag:
+          return {
+            type: "setIsPublicKeyEnabled",
+            isEnabled: !!slice.loadUint(1)
+          };
+        case outActionAddExtensionTag:
+          return {
+            type: "addExtension",
+            address: slice.loadAddress()
+          };
+        case outActionRemoveExtensionTag:
+          return {
+            type: "removeExtension",
+            address: slice.loadAddress()
+          };
+        default:
+          throw new Error(`Unknown extended out action tag 0x${tag.toString(16)}`);
+      }
+    }
+    function storeOutListExtendedV5R1(actions) {
+      const extendedActions = actions.filter(WalletV5OutActions_1.isOutActionExtended);
+      const basicActions = actions.filter(WalletV5OutActions_1.isOutActionBasic);
+      return (builder) => {
+        const outListPacked = basicActions.length ? (0, core_1.beginCell)().store((0, core_1.storeOutList)(basicActions)) : null;
+        builder.storeMaybeRef(outListPacked);
+        if (extendedActions.length === 0) {
+          builder.storeUint(0, 1);
+        } else {
+          const [first, ...rest] = extendedActions;
+          builder.storeUint(1, 1).store(storeOutActionExtendedV5R1(first));
+          if (rest.length > 0) {
+            builder.storeRef(packExtendedActionsRec(rest));
+          }
+        }
+      };
+    }
+    function packExtendedActionsRec(extendedActions) {
+      const [first, ...rest] = extendedActions;
+      let builder = (0, core_1.beginCell)().store(storeOutActionExtendedV5R1(first));
+      if (rest.length > 0) {
+        builder = builder.storeRef(packExtendedActionsRec(rest));
+      }
+      return builder.endCell();
+    }
+    function loadOutListExtendedV5R1(slice) {
+      const actions = [];
+      const outListPacked = slice.loadMaybeRef();
+      if (outListPacked) {
+        const loadedActions = (0, core_1.loadOutList)(outListPacked.beginParse());
+        if (loadedActions.some((a2) => a2.type !== "sendMsg")) {
+          throw new Error("Can't deserialize actions list: only sendMsg actions are allowed for wallet v5r1");
+        }
+        actions.push(...loadedActions);
+      }
+      if (slice.loadBoolean()) {
+        const action2 = loadOutActionExtendedV5R1(slice);
+        actions.push(action2);
+      }
+      while (slice.remainingRefs > 0) {
+        slice = slice.loadRef().beginParse();
+        const action2 = loadOutActionExtendedV5R1(slice);
+        actions.push(action2);
+      }
+      return actions;
+    }
+    function toSafeV5R1SendMode(sendMode, authType) {
+      if (authType === "internal" || authType === "extension") {
+        return sendMode;
+      }
+      return sendMode | core_1.SendMode.IGNORE_ERRORS;
+    }
+    function patchV5R1ActionsSendMode(actions, authType) {
+      return actions.map((action2) => action2.type === "sendMsg" ? {
+        ...action2,
+        mode: toSafeV5R1SendMode(action2.mode, authType)
+      } : action2);
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v4/WalletContractV4Actions.js
+var require_WalletContractV4Actions = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v4/WalletContractV4Actions.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.storeExtendedAction = storeExtendedAction;
+    exports.loadExtendedAction = loadExtendedAction;
+    var core_1 = require_dist2();
+    function storeExtendedAction(action2) {
+      return (builder) => {
+        switch (action2.type) {
+          case "sendMsg":
+            builder.storeUint(0, 8);
+            for (let m of action2.messages) {
+              builder.storeUint(action2.sendMode ?? core_1.SendMode.NONE, 8);
+              builder.storeRef((0, core_1.beginCell)().store((0, core_1.storeMessageRelaxed)(m)));
+            }
+            break;
+          case "addAndDeployPlugin":
+            builder.storeUint(1, 8);
+            builder.storeInt(action2.workchain, 8);
+            builder.storeCoins(action2.forwardAmount);
+            builder.storeRef((0, core_1.beginCell)().store((0, core_1.storeStateInit)(action2.stateInit)));
+            builder.storeRef(action2.body);
+            break;
+          case "addPlugin":
+            builder.storeUint(2, 8);
+            builder.storeInt(action2.address.workChain, 8);
+            builder.storeBuffer(action2.address.hash);
+            builder.storeCoins(action2.forwardAmount);
+            builder.storeUint(action2.queryId ?? 0n, 64);
+            break;
+          case "removePlugin":
+            builder.storeUint(3, 8);
+            builder.storeInt(action2.address.workChain, 8);
+            builder.storeBuffer(action2.address.hash);
+            builder.storeCoins(action2.forwardAmount);
+            builder.storeUint(action2.queryId ?? 0n, 64);
+            break;
+          default:
+            throw new Error(`Unsupported plugin action`);
+        }
+      };
+    }
+    function loadExtendedAction(slice) {
+      const actionType = slice.loadUint(8);
+      switch (actionType) {
+        case 0: {
+          const messages = [];
+          let sendModeValue = void 0;
+          while (slice.remainingRefs > 0) {
+            if (slice.remainingBits < 8) {
+              throw new Error("Invalid sendMsg action: insufficient bits for send mode");
+            }
+            const mode = slice.loadUint(8);
+            const messageCell = slice.loadRef();
+            const message = (0, core_1.loadMessageRelaxed)(messageCell.beginParse());
+            if (sendModeValue === void 0) {
+              sendModeValue = mode;
+            } else if (sendModeValue !== mode) {
+              throw new Error("Invalid sendMsg action: mixed send modes are not supported");
+            }
+            messages.push(message);
+          }
+          return {
+            type: "sendMsg",
+            messages,
+            sendMode: sendModeValue
+          };
+        }
+        case 1: {
+          const workchain = slice.loadInt(8);
+          const forwardAmount = slice.loadCoins();
+          const stateInit = (0, core_1.loadStateInit)(slice.loadRef().beginParse());
+          const body = slice.loadRef();
+          return {
+            type: "addAndDeployPlugin",
+            workchain,
+            stateInit,
+            body,
+            forwardAmount
+          };
+        }
+        case 2: {
+          const workchain = slice.loadInt(8);
+          const hash = slice.loadBuffer(32);
+          const forwardAmount = slice.loadCoins();
+          const queryId = slice.loadUintBig(64);
+          return {
+            type: "addPlugin",
+            address: new core_1.Address(workchain, hash),
+            forwardAmount,
+            queryId: queryId === 0n ? void 0 : queryId
+          };
+        }
+        case 3: {
+          const workchain = slice.loadInt(8);
+          const hash = slice.loadBuffer(32);
+          const forwardAmount = slice.loadCoins();
+          const queryId = slice.loadUintBig(64);
+          return {
+            type: "removePlugin",
+            address: new core_1.Address(workchain, hash),
+            forwardAmount,
+            queryId: queryId === 0n ? void 0 : queryId
+          };
+        }
+        default:
+          throw new Error(`Unsupported action with opcode ${actionType}`);
+      }
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/signing/createWalletTransfer.js
+var require_createWalletTransfer = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/signing/createWalletTransfer.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.createWalletTransferV1 = createWalletTransferV1;
+    exports.createWalletTransferV2 = createWalletTransferV2;
+    exports.createWalletTransferV3 = createWalletTransferV3;
+    exports.createWalletTransferV4 = createWalletTransferV4;
+    exports.createWalletTransferV5Beta = createWalletTransferV5Beta;
+    exports.createWalletTransferV5R1 = createWalletTransferV5R1;
+    var core_1 = require_dist2();
+    var WalletContractV5Beta_1 = require_WalletContractV5Beta();
+    var WalletV5BetaActions_1 = require_WalletV5BetaActions();
+    var singer_1 = require_singer();
+    var WalletContractV5R1_1 = require_WalletContractV5R1();
+    var WalletV5R1Actions_1 = require_WalletV5R1Actions();
+    var WalletContractV4Actions_1 = require_WalletContractV4Actions();
+    function packSignatureToFront(signature, signingMessage) {
+      const body = (0, core_1.beginCell)().storeBuffer(signature).storeBuilder(signingMessage).endCell();
+      return body;
+    }
+    function packSignatureToTail(signature, signingMessage) {
+      const body = (0, core_1.beginCell)().storeBuilder(signingMessage).storeBuffer(signature).endCell();
+      return body;
+    }
+    function createWalletTransferV1(args) {
+      let signingMessage = (0, core_1.beginCell)().storeUint(args.seqno, 32);
+      if (args.message) {
+        signingMessage.storeUint(args.sendMode, 8);
+        signingMessage.storeRef((0, core_1.beginCell)().store((0, core_1.storeMessageRelaxed)(args.message)));
+      }
+      let signature = (0, core_1.domainSign)({
+        data: signingMessage.endCell().hash(),
+        secretKey: args.secretKey,
+        domain: args.domain
+      });
+      const body = (0, core_1.beginCell)().storeBuffer(signature).storeBuilder(signingMessage).endCell();
+      return body;
+    }
+    function createWalletTransferV2(args) {
+      if (args.messages.length > 4) {
+        throw Error("Maximum number of messages in a single transfer is 4");
+      }
+      let signingMessage = (0, core_1.beginCell)().storeUint(args.seqno, 32);
+      signingMessage.storeUint(args.timeout || Math.floor(Date.now() / 1e3) + 60, 32);
+      for (let m of args.messages) {
+        signingMessage.storeUint(args.sendMode, 8);
+        signingMessage.storeRef((0, core_1.beginCell)().store((0, core_1.storeMessageRelaxed)(m)));
+      }
+      let signature = (0, core_1.domainSign)({
+        data: signingMessage.endCell().hash(),
+        secretKey: args.secretKey,
+        domain: args.domain
+      });
+      const body = (0, core_1.beginCell)().storeBuffer(signature).storeBuilder(signingMessage).endCell();
+      return body;
+    }
+    function createWalletTransferV3(args) {
+      if (args.messages.length > 4) {
+        throw Error("Maximum number of messages in a single transfer is 4");
+      }
+      let signingMessage = (0, core_1.beginCell)().storeUint(args.walletId, 32);
+      signingMessage.storeUint(args.timeout || Math.floor(Date.now() / 1e3) + 60, 32);
+      signingMessage.storeUint(args.seqno, 32);
+      for (let m of args.messages) {
+        signingMessage.storeUint(args.sendMode, 8);
+        signingMessage.storeRef((0, core_1.beginCell)().store((0, core_1.storeMessageRelaxed)(m)));
+      }
+      return (0, singer_1.signPayload)(args, signingMessage, packSignatureToFront);
+    }
+    function createWalletTransferV4(args) {
+      let signingMessage = (0, core_1.beginCell)().storeUint(args.walletId, 32);
+      signingMessage.storeUint(args.timeout || Math.floor(Date.now() / 1e3) + 60, 32);
+      signingMessage.storeUint(args.seqno, 32);
+      signingMessage.store((0, WalletContractV4Actions_1.storeExtendedAction)(args.action));
+      return (0, singer_1.signPayload)(args, signingMessage, packSignatureToFront);
+    }
+    function createWalletTransferV5Beta(args) {
+      if (args.actions.length > 255) {
+        throw Error("Maximum number of OutActions in a single request is 255");
+      }
+      if (args.authType === "extension") {
+        return (0, core_1.beginCell)().storeUint(WalletContractV5Beta_1.WalletContractV5Beta.OpCodes.auth_extension, 32).store((0, WalletV5BetaActions_1.storeOutListExtendedV5Beta)(args.actions)).endCell();
+      }
+      const signingMessage = (0, core_1.beginCell)().storeUint(args.authType === "internal" ? WalletContractV5Beta_1.WalletContractV5Beta.OpCodes.auth_signed_internal : WalletContractV5Beta_1.WalletContractV5Beta.OpCodes.auth_signed_external, 32).store(args.walletId);
+      signingMessage.storeUint(args.timeout || Math.floor(Date.now() / 1e3) + 60, 32);
+      signingMessage.storeUint(args.seqno, 32).store((0, WalletV5BetaActions_1.storeOutListExtendedV5Beta)(args.actions));
+      return (0, singer_1.signPayload)(args, signingMessage, packSignatureToTail);
+    }
+    function createWalletTransferV5R1(args) {
+      if (args.actions.length > 255) {
+        throw Error("Maximum number of OutActions in a single request is 255");
+      }
+      args = { ...args };
+      if (args.authType === "extension") {
+        return (0, core_1.beginCell)().storeUint(WalletContractV5R1_1.WalletContractV5R1.OpCodes.auth_extension, 32).storeUint(args.queryId ?? 0, 64).store((0, WalletV5R1Actions_1.storeOutListExtendedV5R1)(args.actions)).endCell();
+      }
+      args.actions = (0, WalletV5R1Actions_1.patchV5R1ActionsSendMode)(args.actions, args.authType);
+      const signingMessage = (0, core_1.beginCell)().storeUint(args.authType === "internal" ? WalletContractV5R1_1.WalletContractV5R1.OpCodes.auth_signed_internal : WalletContractV5R1_1.WalletContractV5R1.OpCodes.auth_signed_external, 32).store(args.walletId);
+      signingMessage.storeUint(args.timeout || Math.floor(Date.now() / 1e3) + 60, 32);
+      signingMessage.storeUint(args.seqno, 32).store((0, WalletV5R1Actions_1.storeOutListExtendedV5R1)(args.actions));
+      return (0, singer_1.signPayload)(args, signingMessage, packSignatureToTail);
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v1/r1.js
+var require_r1 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v1/r1.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV1R1 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV1R1 = class _WalletContractV1R1 {
+      static create(args) {
+        return new _WalletContractV1R1(args.workchain, args.publicKey, args.domain);
+      }
+      constructor(workchain, publicKey, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEARAAAhP8AIN2k8mCBAgDXGCDXCx/tRNDTH9P/0VESuvKhIvkBVBBE+RDyovgAAdMfMSDXSpbTB9QC+wDe0aTIyx/L/8ntVEH98Ik=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          return core_1.Cell.fromBoc(state2.state.data)[0].beginParse().loadUint(32);
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        let sendMode = core_1.SendMode.PAY_GAS_SEPARATELY;
+        if (args.sendMode !== null && args.sendMode !== void 0) {
+          sendMode = args.sendMode;
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV1)({
+          seqno: args.seqno,
+          sendMode,
+          secretKey: args.secretKey,
+          message: args.message,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              message: (0, core_1.internal)({
+                to: args.to,
+                value: args.value,
+                extracurrency: args.extracurrency,
+                init: args.init,
+                body: args.body,
+                bounce: args.bounce
+              })
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV1R1 = WalletContractV1R1;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV1R1.js
+var require_WalletContractV1R1 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV1R1.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r1(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v1/r2.js
+var require_r2 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v1/r2.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV1R2 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV1R2 = class _WalletContractV1R2 {
+      static create(args) {
+        return new _WalletContractV1R2(args.workchain, args.publicKey, args.domain);
+      }
+      constructor(workchain, publicKey, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAUwAAov8AIN0gggFMl7qXMO1E0NcLH+Ck8mCBAgDXGCDXCx/tRNDTH9P/0VESuvKhIvkBVBBE+RDyovgAAdMfMSDXSpbTB9QC+wDe0aTIyx/L/8ntVNDieG8=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        let sendMode = core_1.SendMode.PAY_GAS_SEPARATELY;
+        if (args.sendMode !== null && args.sendMode !== void 0) {
+          sendMode = args.sendMode;
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV1)({
+          seqno: args.seqno,
+          sendMode,
+          secretKey: args.secretKey,
+          message: args.message,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              message: (0, core_1.internal)({
+                to: args.to,
+                value: args.value,
+                extracurrency: args.extracurrency,
+                init: args.init,
+                body: args.body,
+                bounce: args.bounce
+              })
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV1R2 = WalletContractV1R2;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV1R2.js
+var require_WalletContractV1R2 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV1R2.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r2(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v1/r3.js
+var require_r3 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v1/r3.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV1R3 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV1R3 = class _WalletContractV1R3 {
+      static create(args) {
+        return new _WalletContractV1R3(args.workchain, args.publicKey, args.domain);
+      }
+      constructor(workchain, publicKey, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAXwAAuv8AIN0gggFMl7ohggEznLqxnHGw7UTQ0x/XC//jBOCk8mCBAgDXGCDXCx/tRNDTH9P/0VESuvKhIvkBVBBE+RDyovgAAdMfMSDXSpbTB9QC+wDe0aTIyx/L/8ntVLW4bkI=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(executor, message) {
+        await executor.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        let sendMode = core_1.SendMode.PAY_GAS_SEPARATELY;
+        if (args.sendMode !== null && args.sendMode !== void 0) {
+          sendMode = args.sendMode;
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV1)({
+          seqno: args.seqno,
+          sendMode,
+          secretKey: args.secretKey,
+          message: args.message,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              message: (0, core_1.internal)({
+                to: args.to,
+                value: args.value,
+                init: args.init,
+                body: args.body,
+                bounce: args.bounce
+              })
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV1R3 = WalletContractV1R3;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV1R3.js
+var require_WalletContractV1R3 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV1R3.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r3(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v2/r1.js
+var require_r12 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v2/r1.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV2R1 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV2R1 = class _WalletContractV2R1 {
+      static create(args) {
+        return new _WalletContractV2R1(args.workchain, args.publicKey, args.domain);
+      }
+      constructor(workchain, publicKey, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAVwAAqv8AIN0gggFMl7qXMO1E0NcLH+Ck8mCDCNcYINMf0x8B+CO78mPtRNDTH9P/0VExuvKhA/kBVBBC+RDyovgAApMg10qW0wfUAvsA6NGkyMsfy//J7VShNwu2", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        let sendMode = core_1.SendMode.PAY_GAS_SEPARATELY;
+        if (args.sendMode !== null && args.sendMode !== void 0) {
+          sendMode = args.sendMode;
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV2)({
+          seqno: args.seqno,
+          sendMode,
+          secretKey: args.secretKey,
+          messages: args.messages,
+          timeout: args.timeout,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV2R1 = WalletContractV2R1;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV2R1.js
+var require_WalletContractV2R1 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV2R1.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r12(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v2/r2.js
+var require_r22 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v2/r2.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV2R2 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV2R2 = class _WalletContractV2R2 {
+      static create(args) {
+        return new _WalletContractV2R2(args.workchain, args.publicKey, args.domain);
+      }
+      constructor(workchain, publicKey, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAYwAAwv8AIN0gggFMl7ohggEznLqxnHGw7UTQ0x/XC//jBOCk8mCDCNcYINMf0x8B+CO78mPtRNDTH9P/0VExuvKhA/kBVBBC+RDyovgAApMg10qW0wfUAvsA6NGkyMsfy//J7VQETNeh", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        let sendMode = core_1.SendMode.PAY_GAS_SEPARATELY;
+        if (args.sendMode !== null && args.sendMode !== void 0) {
+          sendMode = args.sendMode;
+        }
+        return (0, createWalletTransfer_1.createWalletTransferV2)({
+          seqno: args.seqno,
+          sendMode,
+          secretKey: args.secretKey,
+          messages: args.messages,
+          timeout: args.timeout,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV2R2 = WalletContractV2R2;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV2R2.js
+var require_WalletContractV2R2 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV2R2.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r22(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v3/r1.js
+var require_r13 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v3/r1.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV3R1 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV3R1 = class _WalletContractV3R1 {
+      static create(args) {
+        return new _WalletContractV3R1(args.workchain, args.publicKey, args.walletId, args.domain);
+      }
+      constructor(workchain, publicKey, walletId, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        if (walletId !== null && walletId !== void 0) {
+          this.walletId = walletId;
+        } else {
+          this.walletId = 698983191 + workchain;
+        }
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAYgAAwP8AIN0gggFMl7qXMO1E0NcLH+Ck8mCDCNcYINMf0x/TH/gjE7vyY+1E0NMf0x/T/9FRMrryoVFEuvKiBPkBVBBV+RDyo/gAkyDXSpbTB9QC+wDo0QGkyMsfyx/L/8ntVD++buA=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeUint(this.walletId, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get wallet balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create transfer
+       */
+      createTransfer(args) {
+        return (0, createWalletTransfer_1.createWalletTransferV3)({
+          ...args,
+          sendMode: args.sendMode ?? core_1.SendMode.PAY_GAS_SEPARATELY,
+          walletId: this.walletId,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV3R1 = WalletContractV3R1;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV3R1.js
+var require_WalletContractV3R1 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV3R1.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r13(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v3/r2.js
+var require_r23 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v3/r2.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV3R2 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV3R2 = class _WalletContractV3R2 {
+      static create(args) {
+        return new _WalletContractV3R2(args.workchain, args.publicKey, args.walletId, args.domain);
+      }
+      constructor(workchain, publicKey, walletId, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        if (walletId !== null && walletId !== void 0) {
+          this.walletId = walletId;
+        } else {
+          this.walletId = 698983191 + workchain;
+        }
+        let code = core_1.Cell.fromBoc(Buffer.from("te6cckEBAQEAcQAA3v8AIN0gggFMl7ohggEznLqxn3Gw7UTQ0x/THzHXC//jBOCk8mCDCNcYINMf0x/TH/gjE7vyY+1E0NMf0x/T/9FRMrryoVFEuvKiBPkBVBBV+RDyo/gAkyDXSpbTB9QC+wDo0QGkyMsfyx/L/8ntVBC9ba0=", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeUint(this.walletId, 32).storeBuffer(publicKey).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get wallet balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create transfer
+       */
+      createTransfer(args) {
+        return (0, createWalletTransfer_1.createWalletTransferV3)({
+          ...args,
+          sendMode: args.sendMode ?? core_1.SendMode.PAY_GAS_SEPARATELY,
+          walletId: this.walletId,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+    };
+    exports.WalletContractV3R2 = WalletContractV3R2;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV3R2.js
+var require_WalletContractV3R2 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV3R2.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_r23(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/v4/WalletContractV4.js
+var require_WalletContractV4 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/v4/WalletContractV4.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.WalletContractV4 = void 0;
+    var core_1 = require_dist2();
+    var createWalletTransfer_1 = require_createWalletTransfer();
+    var WalletContractV4 = class _WalletContractV4 {
+      static create(args) {
+        return new _WalletContractV4(args.workchain, args.publicKey, args.walletId, args.domain);
+      }
+      constructor(workchain, publicKey, walletId, domain) {
+        this.workchain = workchain;
+        this.publicKey = publicKey;
+        this.domain = domain;
+        if (walletId !== null && walletId !== void 0) {
+          this.walletId = walletId;
+        } else {
+          this.walletId = 698983191 + workchain;
+        }
+        let code = core_1.Cell.fromBoc(Buffer.from("te6ccgECFAEAAtQAART/APSkE/S88sgLAQIBIAIDAgFIBAUE+PKDCNcYINMf0x/THwL4I7vyZO1E0NMf0x/T//QE0VFDuvKhUVG68qIF+QFUEGT5EPKj+AAkpMjLH1JAyx9SMMv/UhD0AMntVPgPAdMHIcAAn2xRkyDXSpbTB9QC+wDoMOAhwAHjACHAAuMAAcADkTDjDQOkyMsfEssfy/8QERITAubQAdDTAyFxsJJfBOAi10nBIJJfBOAC0x8hghBwbHVnvSKCEGRzdHK9sJJfBeAD+kAwIPpEAcjKB8v/ydDtRNCBAUDXIfQEMFyBAQj0Cm+hMbOSXwfgBdM/yCWCEHBsdWe6kjgw4w0DghBkc3RyupJfBuMNBgcCASAICQB4AfoA9AQw+CdvIjBQCqEhvvLgUIIQcGx1Z4MesXCAGFAEywUmzxZY+gIZ9ADLaRfLH1Jgyz8gyYBA+wAGAIpQBIEBCPRZMO1E0IEBQNcgyAHPFvQAye1UAXKwjiOCEGRzdHKDHrFwgBhQBcsFUAPPFiP6AhPLassfyz/JgED7AJJfA+ICASAKCwBZvSQrb2omhAgKBrkPoCGEcNQICEekk30pkQzmkD6f+YN4EoAbeBAUiYcVnzGEAgFYDA0AEbjJftRNDXCx+AA9sp37UTQgQFA1yH0BDACyMoHy//J0AGBAQj0Cm+hMYAIBIA4PABmtznaiaEAga5Drhf/AABmvHfaiaEAQa5DrhY/AAG7SB/oA1NQi+QAFyMoHFcv/ydB3dIAYyMsFywIizxZQBfoCFMtrEszMyXP7AMhAFIEBCPRR8qcCAHCBAQjXGPoA0z/IVCBHgQEI9FHyp4IQbm90ZXB0gBjIywXLAlAGzxZQBPoCFMtqEssfyz/Jc/sAAgBsgQEI1xj6ANM/MFIkgQEI9Fnyp4IQZHN0cnB0gBjIywXLAlAFzxZQA/oCE8tqyx8Syz/Jc/sAAAr0AMntVA==", "base64"))[0];
+        let data = (0, core_1.beginCell)().storeUint(0, 32).storeUint(this.walletId, 32).storeBuffer(this.publicKey).storeBit(0).endCell();
+        this.init = { code, data };
+        this.address = (0, core_1.contractAddress)(workchain, { code, data });
+      }
+      /**
+       * Get Wallet Balance
+       */
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        return state2.balance;
+      }
+      /**
+       * Get Wallet Seqno
+       */
+      async getSeqno(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type === "active") {
+          let res = await provider.get("seqno", []);
+          return res.stack.readNumber();
+        } else {
+          return 0;
+        }
+      }
+      async getIsPluginInstalled(provider, pluginAddress) {
+        const state2 = await provider.getState();
+        if (state2.state.type !== "active") {
+          return false;
+        }
+        const wc = BigInt(pluginAddress.workChain);
+        const addrHash = BigInt("0x" + pluginAddress.hash.toString("hex"));
+        const res = await provider.get("is_plugin_installed", [
+          { type: "int", value: wc },
+          { type: "int", value: addrHash }
+        ]);
+        return res.stack.readBoolean();
+      }
+      async getPluginsArray(provider) {
+        const state2 = await provider.getState();
+        if (state2.state.type !== "active") {
+          return [];
+        }
+        const res = await provider.get("get_plugin_list", []);
+        return res.stack.readLispList().map((item) => {
+          if (item.type !== "tuple") {
+            throw Error("Not a tuple");
+          }
+          const entry = new core_1.TupleReader(item.items);
+          const workchain = entry.readNumber();
+          const addrHash = entry.readBigNumber();
+          const addressHex = addrHash.toString(16).padStart(64, "0");
+          return core_1.Address.parseRaw(`${workchain}:${addressHex}`);
+        });
+      }
+      /**
+       * Send signed transfer
+       */
+      async send(provider, message) {
+        await provider.external(message);
+      }
+      /**
+       * Sign and send transfer
+       */
+      async sendTransfer(provider, args) {
+        let transfer = this.createTransfer(args);
+        await this.send(provider, transfer);
+      }
+      /**
+       * Create signed transfer
+       */
+      createTransfer(args) {
+        return this.createRequest({
+          seqno: args.seqno,
+          timeout: args.timeout,
+          action: {
+            type: "sendMsg",
+            messages: args.messages,
+            sendMode: args.sendMode
+          },
+          ..."secretKey" in args ? { secretKey: args.secretKey } : { signer: args.signer }
+        });
+      }
+      async sendRequest(provider, args) {
+        const action2 = await this.createRequest(args);
+        await this.send(provider, action2);
+      }
+      createRequest(args) {
+        return (0, createWalletTransfer_1.createWalletTransferV4)({
+          ...args,
+          walletId: this.walletId,
+          domain: this.domain
+        });
+      }
+      /**
+       * Create sender
+       */
+      sender(provider, secretKey) {
+        return {
+          send: async (args) => {
+            let seqno = await this.getSeqno(provider);
+            let transfer = this.createTransfer({
+              seqno,
+              secretKey,
+              sendMode: args.sendMode,
+              messages: [
+                (0, core_1.internal)({
+                  to: args.to,
+                  value: args.value,
+                  extracurrency: args.extracurrency,
+                  init: args.init,
+                  body: args.body,
+                  bounce: args.bounce
+                })
+              ]
+            });
+            await this.send(provider, transfer);
+          }
+        };
+      }
+      async sendAddPlugin(provider, args) {
+        const request = await this.createAddPlugin(args);
+        return await this.send(provider, request);
+      }
+      async sendRemovePlugin(provider, args) {
+        const request = await this.createRemovePlugin(args);
+        return await this.send(provider, request);
+      }
+      async sendAddAndDeployPlugin(provider, args) {
+        const request = await this.createAddAndDeployPlugin(args);
+        return await this.send(provider, request);
+      }
+      createAddPlugin(args) {
+        return this.createRequest({
+          action: {
+            type: "addPlugin",
+            address: args.address,
+            forwardAmount: args.forwardAmount,
+            queryId: args.queryId
+          },
+          ...args
+        });
+      }
+      createRemovePlugin(args) {
+        return this.createRequest({
+          action: {
+            type: "removePlugin",
+            address: args.address,
+            forwardAmount: args.forwardAmount,
+            queryId: args.queryId
+          },
+          ...args
+        });
+      }
+      createAddAndDeployPlugin(args) {
+        return this.createRequest({
+          action: {
+            type: "addAndDeployPlugin",
+            workchain: args.workchain,
+            stateInit: args.stateInit,
+            body: args.body,
+            forwardAmount: args.forwardAmount
+          },
+          ...args
+        });
+      }
+      async sendPluginRequestFunds(provider, sender, args) {
+        await provider.internal(sender, {
+          value: args.forwardAmount,
+          body: this.createPluginRequestFundsMessage(args),
+          sendMode: args.sendMode
+        });
+      }
+      createPluginRequestFundsMessage(args) {
+        return (0, core_1.beginCell)().storeUint(1886156135, 32).storeUint(args.queryId ?? 0, 64).storeCoins(args.toncoinsToWithdraw).storeDict(null).endCell();
+      }
+      async sendPluginRemovePlugin(provider, sender, amount, queryId) {
+        await provider.internal(sender, {
+          value: amount,
+          body: this.createPluginRemovePluginMessage(queryId)
+        });
+      }
+      createPluginRemovePluginMessage(queryId) {
+        return (0, core_1.beginCell)().storeUint(1685288050, 32).storeUint(queryId ?? 0, 64).endCell();
+      }
+    };
+    exports.WalletContractV4 = WalletContractV4;
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV4.js
+var require_WalletContractV42 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV4.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_WalletContractV4(), exports);
+    __exportStar(require_WalletContractV4Actions(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV5Beta.js
+var require_WalletContractV5Beta2 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV5Beta.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_WalletContractV5Beta(), exports);
+    __exportStar(require_WalletV5BetaActions(), exports);
+    __exportStar(require_WalletV5BetaWalletId(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/wallets/WalletContractV5R1.js
+var require_WalletContractV5R12 = __commonJS({
+  "node_modules/@ton/ton/dist/wallets/WalletContractV5R1.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    __exportStar(require_WalletContractV5R1(), exports);
+    __exportStar(require_WalletV5R1Actions(), exports);
+    __exportStar(require_WalletV5R1WalletId(), exports);
+  }
+});
+
+// node_modules/@ton/ton/dist/jetton/JettonMaster.js
+var require_JettonMaster = __commonJS({
+  "node_modules/@ton/ton/dist/jetton/JettonMaster.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.JettonMaster = void 0;
+    var core_1 = require_dist2();
+    var JettonMaster = class _JettonMaster {
+      static create(address4) {
+        return new _JettonMaster(address4);
+      }
+      constructor(address4) {
+        this.address = address4;
+      }
+      async getWalletAddress(provider, owner) {
+        let res = await provider.get("get_wallet_address", [
+          { type: "slice", cell: (0, core_1.beginCell)().storeAddress(owner).endCell() }
+        ]);
+        return res.stack.readAddress();
+      }
+      async getJettonData(provider) {
+        let res = await provider.get("get_jetton_data", []);
+        let totalSupply = res.stack.readBigNumber();
+        let mintable = res.stack.readBoolean();
+        let adminAddress = res.stack.readAddress();
+        let content = res.stack.readCell();
+        let walletCode2 = res.stack.readCell();
+        return {
+          totalSupply,
+          mintable,
+          adminAddress,
+          content,
+          walletCode: walletCode2
+        };
+      }
+    };
+    exports.JettonMaster = JettonMaster;
+  }
+});
+
+// node_modules/@ton/ton/dist/jetton/JettonWallet.js
+var require_JettonWallet = __commonJS({
+  "node_modules/@ton/ton/dist/jetton/JettonWallet.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.JettonWallet = void 0;
+    var JettonWallet2 = class _JettonWallet {
+      static create(address4) {
+        return new _JettonWallet(address4);
+      }
+      constructor(address4) {
+        this.address = address4;
+      }
+      async getBalance(provider) {
+        let state2 = await provider.getState();
+        if (state2.state.type !== "active") {
+          return 0n;
+        }
+        let res = await provider.get("get_wallet_data", []);
+        return res.stack.readBigNumber();
+      }
+    };
+    exports.JettonWallet = JettonWallet2;
+  }
+});
+
+// node_modules/@ton/ton/dist/multisig/MultisigOrder.js
+var require_MultisigOrder = __commonJS({
+  "node_modules/@ton/ton/dist/multisig/MultisigOrder.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.MultisigOrder = void 0;
+    var crypto_1 = require_dist();
+    var core_1 = require_dist2();
+    var MultisigOrder = class _MultisigOrder {
+      constructor(payload) {
+        this.signatures = {};
+        this.payload = payload;
+      }
+      static fromCell(cell) {
+        let s2 = cell.beginParse();
+        let signatures = s2.loadMaybeRef()?.beginParse();
+        const messagesCell = s2.asCell();
+        let order = new _MultisigOrder(messagesCell);
+        if (signatures) {
+          while (signatures.remainingBits > 0) {
+            const signature = signatures.loadBuffer(64);
+            const ownerId = signatures.loadUint(8);
+            order.signatures[ownerId] = signature;
+            if (signatures.remainingRefs > 0) {
+              signatures = signatures.loadRef().asSlice();
+            } else {
+              signatures.skip(1);
+            }
+          }
+          signatures.endParse();
+        }
+        return order;
+      }
+      static fromPayload(payload) {
+        return new _MultisigOrder(payload);
+      }
+      addSignature(ownerId, signature, multisig) {
+        const signingHash = this.payload.hash();
+        if (!(0, crypto_1.signVerify)(signingHash, signature, multisig.owners.get(ownerId).slice(0, -1))) {
+          throw Error("invalid signature");
+        }
+        this.signatures[ownerId] = signature;
+      }
+      sign(ownerId, secretKey) {
+        const signingHash = this.payload.hash();
+        this.signatures[ownerId] = (0, crypto_1.sign)(signingHash, secretKey);
+        return signingHash;
+      }
+      unionSignatures(other) {
+        this.signatures = Object.assign({}, this.signatures, other.signatures);
+      }
+      clearSignatures() {
+        this.signatures = {};
+      }
+      toCell(ownerId) {
+        let b = (0, core_1.beginCell)().storeBit(0);
+        for (const ownerId2 in this.signatures) {
+          const signature = this.signatures[ownerId2];
+          b = (0, core_1.beginCell)().storeBit(1).storeRef((0, core_1.beginCell)().storeBuffer(signature).storeUint(parseInt(ownerId2), 8).storeBuilder(b).endCell());
+        }
+        return (0, core_1.beginCell)().storeUint(ownerId, 8).storeBuilder(b).storeBuilder(this.payload.asBuilder()).endCell();
+      }
+    };
+    exports.MultisigOrder = MultisigOrder;
+  }
+});
+
+// node_modules/@ton/ton/dist/multisig/MultisigOrderBuilder.js
+var require_MultisigOrderBuilder = __commonJS({
+  "node_modules/@ton/ton/dist/multisig/MultisigOrderBuilder.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.MultisigOrderBuilder = void 0;
+    var core_1 = require_dist2();
+    var MultisigOrder_1 = require_MultisigOrder();
+    var MultisigOrderBuilder = class {
+      constructor(walletId, offset) {
+        this.messages = (0, core_1.beginCell)();
+        this.queryId = 0n;
+        this.walletId = walletId;
+        this.queryOffset = offset || 7200;
+      }
+      addMessage(message, mode) {
+        if (this.messages.refs >= 4) {
+          throw Error("only 4 refs are allowed");
+        }
+        this.updateQueryId();
+        this.messages.storeUint(mode, 8);
+        this.messages.storeRef((0, core_1.beginCell)().store((0, core_1.storeMessageRelaxed)(message)).endCell());
+      }
+      clearMessages() {
+        this.messages = (0, core_1.beginCell)();
+      }
+      build() {
+        return MultisigOrder_1.MultisigOrder.fromPayload((0, core_1.beginCell)().storeUint(this.walletId, 32).storeUint(this.queryId, 64).storeBuilder(this.messages).endCell());
+      }
+      updateQueryId() {
+        const time = BigInt(Math.floor(Date.now() / 1e3 + this.queryOffset));
+        this.queryId = time << 32n;
+      }
+    };
+    exports.MultisigOrderBuilder = MultisigOrderBuilder;
+  }
+});
+
+// node_modules/@ton/ton/dist/multisig/MultisigWallet.js
+var require_MultisigWallet = __commonJS({
+  "node_modules/@ton/ton/dist/multisig/MultisigWallet.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.MultisigWallet = void 0;
+    var crypto_1 = require_dist();
+    var core_1 = require_dist2();
+    var MULTISIG_CODE = core_1.Cell.fromBase64("te6ccgECKwEABBgAART/APSkE/S88sgLAQIBIAIDAgFIBAUE2vIgxwCOgzDbPOCDCNcYIPkBAdMH2zwiwAAToVNxePQOb6Hyn9s8VBq6+RDyoAb0BCD5AQHTH1EYuvKq0z9wUwHwCgHCCAGDCryx8mhTFYBA9A5voSCYDqQgwgryZw7f+COqH1NAufJhVCOjU04gIyEiAgLMBgcCASAMDQIBIAgJAgFmCgsAA9GEAiPymAvHoHN9CYbZ5S7Z4BPHohwhJQAtAKkItdJEqCTItdKlwLUAdAT8ArobBKAATwhbpEx4CBukTDgAdAg10rDAJrUAvALyFjPFszJ4HHXI8gBzxb0AMmACASAODwIBIBQVARW77ZbVA0cFUg2zyCoCAUgQEQIBIBITAXOxHXQgwjXGCD5AQHTB4IB1MTtQ9hTIHj0Dm+h8p/XC/9eMfkQ8qCuAfQEIW6TW3Ey4PkBWNs8AaQBgJwA9rtqA6ADoAPoCAXoCEfyAgPyA3XlP+AXkegAA54tkwAAXrhlXP8EA1WZ2oexAAgEgFhcCASAYGQFRtyVbZ4YmRmpGEAgegc30McJNhFpAADMaYeYuAFrgJhwLb+4cC3d0bhAjAYm1WZtnhqvgb+2xxsoicAgej430pBHEoFpAADHDhBACGuQkuuBk9kUWE5kAOeLKhACQCB6IYFImHFImHFImXEA2YlzNijAjAgEgGhsAF7UGtc4QQDVZnah7EAIBIBwdAgOZOB4fARGsGm2eL4G2CUAjABWt+UEAzJV2oewYQAENqTbPBVfBYCMAFa3f3CCAarM7UPYgAiDbPALyZfgAUENxQxPbPO1UIyoACtP/0wcwBKDbPC+uUyCw8mISsQKkJbNTHLmwJYEA4aojoCi8sPJpggGGoPgBBZcCERACPj4wjo0REB/bPEDXePRDEL0F4lQWW1Rz51YQU9zbPFRxClR6vCQlKCYAIO1E0NMf0wfTB9M/9AT0BNEAXgGOGjDSAAHyo9MH0wdQA9cBIPkBBfkBFbrypFAD4GwhIddKqgIi10m68qtwVCATAAwByMv/ywcE1ts87VT4D3AlblOJvrGYEG4QLVDHXwePGzBUJANQTds8UFWgRlAQSRA6SwlTuds8UFQWf+L4AAeDJaGOLCaAQPSWb6UglDBTA7neII4WODk5CNIAAZfTBzAW8AcFkTDifwgHBZJsMeKz5jAGKicoKQBgcI4pA9CDCNcY0wf0BDBTFnj0Dm+h8qXXC/9URUT5EPKmrlIgsVIDvRShI27mbCIyAH5SML6OIF8D+ACTItdKmALTB9QC+wAC6DJwyMoAQBSAQPRDAvAHjhdxyMsAFMsHEssHWM8BWM8WQBOAQPRDAeIBII6KEEUQNEMA2zztVJJfBuIqABzIyx/LB8sHyz/0APQAyQ==");
+    var MultisigWallet = class _MultisigWallet {
+      constructor(publicKeys, workchain, walletId, k, opts) {
+        this.provider = null;
+        this.owners = core_1.Dictionary.empty();
+        this.workchain = workchain;
+        this.walletId = walletId;
+        this.k = k;
+        for (let i2 = 0; i2 < publicKeys.length; i2 += 1) {
+          this.owners.set(i2, Buffer.concat([publicKeys[i2], Buffer.alloc(1)]));
+        }
+        this.init = {
+          code: MULTISIG_CODE,
+          data: (0, core_1.beginCell)().storeUint(this.walletId, 32).storeUint(this.owners.size, 8).storeUint(this.k, 8).storeUint(0, 64).storeDict(this.owners, core_1.Dictionary.Keys.Uint(8), core_1.Dictionary.Values.Buffer(33)).storeBit(0).endCell()
+        };
+        this.address = opts?.address || (0, core_1.contractAddress)(workchain, this.init);
+        if (opts?.provider) {
+          this.provider = opts.provider;
+        } else if (opts?.client) {
+          this.provider = opts.client.provider(this.address, {
+            code: this.init.code,
+            data: this.init.data
+          });
+        }
+      }
+      static async fromAddress(address4, opts) {
+        let provider;
+        if (opts.provider) {
+          provider = opts.provider;
+        } else {
+          if (!opts.client) {
+            throw Error("Either provider or client must be specified");
+          }
+          provider = opts.client.provider(address4, {
+            code: null,
+            data: null
+          });
+        }
+        const contractState = (await provider.getState()).state;
+        if (contractState.type !== "active") {
+          throw Error("Contract must be active");
+        }
+        const data = core_1.Cell.fromBoc(contractState.data)[0].beginParse();
+        const walletId = data.loadUint(32);
+        data.skip(8);
+        const k = data.loadUint(8);
+        data.skip(64);
+        const owners = data.loadDict(core_1.Dictionary.Keys.Uint(8), core_1.Dictionary.Values.Buffer(33));
+        let publicKeys = [];
+        for (const [key, value] of owners) {
+          const publicKey = value.subarray(0, 32);
+          publicKeys.push(publicKey);
+        }
+        return new _MultisigWallet(publicKeys, address4.workChain, walletId, k, {
+          address: address4,
+          provider,
+          client: opts.client
+        });
+      }
+      async deployExternal(provider) {
+        if (!provider && !this.provider) {
+          throw Error("you must specify provider if there is no such property in MultisigWallet instance");
+        }
+        if (!provider) {
+          provider = this.provider;
+        }
+        await provider.external(core_1.Cell.EMPTY);
+      }
+      async deployInternal(sender, value = 1000000000n) {
+        await sender.send({
+          sendMode: core_1.SendMode.PAY_GAS_SEPARATELY + core_1.SendMode.IGNORE_ERRORS,
+          to: this.address,
+          value,
+          init: this.init,
+          body: core_1.Cell.EMPTY,
+          bounce: true
+        });
+      }
+      async sendOrder(order, secretKey, provider) {
+        if (!provider && !this.provider) {
+          throw Error("you must specify provider if there is no such property in MultisigWallet instance");
+        }
+        if (!provider) {
+          provider = this.provider;
+        }
+        let publicKey = (0, crypto_1.keyPairFromSecretKey)(secretKey).publicKey;
+        let ownerId = this.getOwnerIdByPubkey(publicKey);
+        let cell = order.toCell(ownerId);
+        let signature = (0, crypto_1.sign)(cell.hash(), secretKey);
+        cell = (0, core_1.beginCell)().storeBuffer(signature).storeSlice(cell.asSlice()).endCell();
+        await provider.external(cell);
+      }
+      async sendOrderWithoutSecretKey(order, signature, ownerId, provider) {
+        if (!provider && !this.provider) {
+          throw Error("you must specify provider if there is no such property in MultisigWallet instance");
+        }
+        if (!provider) {
+          provider = this.provider;
+        }
+        let cell = order.toCell(ownerId);
+        cell = (0, core_1.beginCell)().storeBuffer(signature).storeSlice(cell.asSlice()).endCell();
+        await provider.external(cell);
+      }
+      getOwnerIdByPubkey(publicKey) {
+        for (const [key, value] of this.owners) {
+          if (value.subarray(0, 32).equals(publicKey)) {
+            return key;
+          }
+        }
+        throw Error("public key is not an owner");
+      }
+    };
+    exports.MultisigWallet = MultisigWallet;
+  }
+});
+
+// node_modules/@ton/ton/dist/elector/ElectorContract.js
+var require_ElectorContract = __commonJS({
+  "node_modules/@ton/ton/dist/elector/ElectorContract.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.ElectorContract = void 0;
+    var core_1 = require_dist2();
+    var FrozenDictValue = {
+      serialize(src, builder) {
+        throw Error("not implemented");
+      },
+      parse(src) {
+        const address4 = new core_1.Address(-1, src.loadBuffer(32));
+        const weight = src.loadUintBig(64);
+        const stake = src.loadCoins();
+        return { address: address4, weight, stake };
+      }
+    };
+    var EntitiesDictValue = {
+      serialize(src, builder) {
+        throw Error("not implemented");
+      },
+      parse(src) {
+        const stake = src.loadCoins();
+        src.skip(64);
+        const address4 = new core_1.Address(-1, src.loadBuffer(32));
+        const adnl = src.loadBuffer(32);
+        return { stake, address: address4, adnl };
+      }
+    };
+    var ElectorContract = class _ElectorContract {
+      //readonly source: ContractSource = new UnknownContractSource('org.ton.elector', -1, 'Elector Contract');
+      static create() {
+        return new _ElectorContract();
+      }
+      constructor() {
+        this.address = core_1.Address.parseRaw("-1:3333333333333333333333333333333333333333333333333333333333333333");
+      }
+      async getReturnedStake(provider, address4) {
+        if (address4.workChain !== -1) {
+          throw Error("Only masterchain addresses could have stake");
+        }
+        const res = await provider.get("compute_returned_stake", [
+          { type: "int", value: BigInt("0x" + address4.hash.toString("hex")) }
+        ]);
+        return res.stack.readBigNumber();
+      }
+      async getPastElectionsList(provider) {
+        const res = await provider.get("past_elections_list", []);
+        const electionsListRaw = new core_1.TupleReader(res.stack.readLispList());
+        const elections = [];
+        while (electionsListRaw.remaining > 0) {
+          const electionsListEntry = electionsListRaw.readTuple();
+          const id = electionsListEntry.readNumber();
+          const unfreezeAt = electionsListEntry.readNumber();
+          electionsListEntry.pop();
+          const stakeHeld = electionsListEntry.readNumber();
+          elections.push({ id, unfreezeAt, stakeHeld });
+        }
+        return elections;
+      }
+      async getPastElections(provider) {
+        const res = await provider.get("past_elections", []);
+        const electionsRaw = new core_1.TupleReader(res.stack.readLispList());
+        const elections = [];
+        while (electionsRaw.remaining > 0) {
+          const electionsEntry = electionsRaw.readTuple();
+          const id = electionsEntry.readNumber();
+          const unfreezeAt = electionsEntry.readNumber();
+          const stakeHeld = electionsEntry.readNumber();
+          electionsEntry.pop();
+          const frozenDict = electionsEntry.readCell();
+          const totalStake = electionsEntry.readBigNumber();
+          const bonuses = electionsEntry.readBigNumber();
+          let frozen = /* @__PURE__ */ new Map();
+          const frozenData = frozenDict.beginParse().loadDictDirect(core_1.Dictionary.Keys.Buffer(32), FrozenDictValue);
+          for (const [key, value] of frozenData) {
+            frozen.set(BigInt("0x" + key.toString("hex")).toString(10), {
+              address: value["address"],
+              weight: value["weight"],
+              stake: value["stake"]
+            });
+          }
+          elections.push({
+            id,
+            unfreezeAt,
+            stakeHeld,
+            totalStake,
+            bonuses,
+            frozen
+          });
+        }
+        return elections;
+      }
+      async getElectionEntities(provider) {
+        const account = await provider.getState();
+        if (account.state.type !== "active") {
+          throw Error("Unexpected error");
+        }
+        const cell = core_1.Cell.fromBoc(account.state.data)[0];
+        const cs = cell.beginParse();
+        if (!cs.loadBit()) {
+          return null;
+        }
+        const sc = cs.loadRef().beginParse();
+        const startWorkTime = sc.loadUint(32);
+        const endElectionsTime = sc.loadUint(32);
+        const minStake = sc.loadCoins();
+        const allStakes = sc.loadCoins();
+        const entitiesData = sc.loadDict(core_1.Dictionary.Keys.Buffer(32), EntitiesDictValue);
+        let entities = [];
+        if (entitiesData) {
+          for (const [key, value] of entitiesData) {
+            entities.push({
+              pubkey: key,
+              stake: value["stake"],
+              address: value["address"],
+              adnl: value["adnl"]
+            });
+          }
+        }
+        return {
+          minStake,
+          allStakes,
+          endElectionsTime,
+          startWorkTime,
+          entities
+        };
+      }
+      // possible code for fetching data via get method if it is possible to set gas limit by request
+      // async getElectionEntities(block: number) {
+      //     const res = await this.client.runMethod(block, this.address, 'participant_list_extended');
+      //     if (res.exitCode !== 0 && res.exitCode !== 1) {
+      //         throw Error('Exit code: ' + res.exitCode);
+      //     }
+      //     let tuple = new TupleReader(res.result);
+      //     const startWorkTime = tuple.readNumber();
+      //     const endElectionsTime = tuple.readNumber();
+      //     const minStake = tuple.readBigNumber();
+      //     const allStakes = tuple.readBigNumber();
+      //     let entriesTuple = tuple.readTuple();
+      //     const entriesRaw = new TupleReader(entriesTuple.readLispList());
+      //     let entities: { pubkey: Buffer, stake: bigint, address: Address, adnl: Buffer }[] = [];
+      //     while (entriesRaw.remaining > 0) {
+      //         const electionsEntry = entriesRaw.readTuple();
+      //         const pubkey = electionsEntry.readBuffer();
+      //         const stake = electionsEntry.readBigNumber();
+      //         const address = electionsEntry.readAddress();
+      //         const adnl = electionsEntry.readBuffer();
+      //         entities.push({ pubkey, stake, address, adnl });
+      //     }
+      //     return { minStake, allStakes, endElectionsTime, startWorkTime, entities };
+      // }
+      async getActiveElectionId(provider) {
+        const res = await provider.get("active_election_id", []);
+        const electionId = res.stack.readNumber();
+        return electionId > 0 ? electionId : null;
+      }
+      async getComplaints(provider, electionId) {
+        const b = new core_1.TupleBuilder();
+        b.writeNumber(electionId);
+        const res = await provider.get("list_complaints", b.build());
+        if (res.stack.peek().type === "null") {
+          return [];
+        }
+        const complaintsRaw = new core_1.TupleReader(res.stack.readLispList());
+        const results = [];
+        while (complaintsRaw.remaining > 0) {
+          const complaintsEntry = complaintsRaw.readTuple();
+          const id = complaintsEntry.readBigNumber();
+          const completeUnpackedComplaint = complaintsEntry.readTuple();
+          const unpackedComplaints = completeUnpackedComplaint.readTuple();
+          const publicKey = Buffer.from(unpackedComplaints.readBigNumber().toString(16), "hex");
+          const description = unpackedComplaints.readCell();
+          const createdAt = unpackedComplaints.readNumber();
+          const severity = unpackedComplaints.readNumber();
+          const rewardAddress = new core_1.Address(-1, Buffer.from(unpackedComplaints.readBigNumber().toString(16), "hex"));
+          const paid = unpackedComplaints.readBigNumber();
+          const suggestedFine = unpackedComplaints.readBigNumber();
+          const suggestedFinePart = unpackedComplaints.readBigNumber();
+          const votes = [];
+          const votersListRaw = new core_1.TupleReader(completeUnpackedComplaint.readLispList());
+          while (votersListRaw.remaining > 0) {
+            votes.push(votersListRaw.readNumber());
+          }
+          const vsetId = completeUnpackedComplaint.readBigNumber();
+          const remainingWeight = completeUnpackedComplaint.readBigNumber();
+          results.push({
+            id,
+            publicKey,
+            createdAt,
+            severity,
+            paid,
+            suggestedFine,
+            suggestedFinePart,
+            rewardAddress,
+            votes,
+            remainingWeight,
+            vsetId
+          });
+        }
+        return results;
+      }
+    };
+    exports.ElectorContract = ElectorContract;
+  }
+});
+
+// node_modules/@ton/ton/dist/config/ConfigParser.js
+var require_ConfigParser = __commonJS({
+  "node_modules/@ton/ton/dist/config/ConfigParser.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.configParseMasterAddress = configParseMasterAddress;
+    exports.parseValidatorSet = parseValidatorSet;
+    exports.parseBridge = parseBridge;
+    exports.configParseMasterAddressRequired = configParseMasterAddressRequired;
+    exports.configParse5 = configParse5;
+    exports.configParse6 = configParse6;
+    exports.configParse7 = configParse7;
+    exports.configParse9 = configParse9;
+    exports.configParse10 = configParse10;
+    exports.configParse13 = configParse13;
+    exports.configParse14 = configParse14;
+    exports.configParse15 = configParse15;
+    exports.configParse16 = configParse16;
+    exports.configParse17 = configParse17;
+    exports.configParse18 = configParse18;
+    exports.configParse8 = configParse8;
+    exports.configParse40 = configParse40;
+    exports.configParseWorkchainDescriptor = configParseWorkchainDescriptor;
+    exports.configParse12 = configParse12;
+    exports.configParseValidatorSet = configParseValidatorSet;
+    exports.configParseBridge = configParseBridge;
+    exports.loadJettonBridgeParams = loadJettonBridgeParams;
+    exports.configParseGasLimitsPrices = configParseGasLimitsPrices;
+    exports.configParseBlockLimits = configParseBlockLimits;
+    exports.configParseMsgPrices = configParseMsgPrices;
+    exports.configParse28 = configParse28;
+    exports.configParse29 = configParse29;
+    exports.configParse31 = configParse31;
+    exports.configParse44 = configParse44;
+    exports.configParse45 = configParse45;
+    exports.parseProposalSetup = parseProposalSetup;
+    exports.parseVotingSetup = parseVotingSetup;
+    exports.loadConfigParamById = loadConfigParamById;
+    exports.loadConfigParamsAsSlice = loadConfigParamsAsSlice;
+    exports.parseFullConfig = parseFullConfig;
+    exports.parseFullerConfig = parseFullerConfig;
+    var core_1 = require_dist2();
+    function configParseMasterAddress(slice) {
+      if (slice) {
+        return new core_1.Address(-1, slice.loadBuffer(32));
+      } else {
+        return null;
+      }
+    }
+    function readPublicKey(slice) {
+      if (slice.loadUint(32) !== 2390828938) {
+        throw Error("Invalid publicKey");
+      }
+      return slice.loadBuffer(32);
+    }
+    var ValidatorDescriptionDictValue = {
+      serialize(src, builder) {
+        throw Error("not implemented");
+      },
+      parse(src) {
+        const header = src.loadUint(8);
+        if (header === 83) {
+          return {
+            publicKey: readPublicKey(src),
+            weight: src.loadUintBig(64),
+            adnlAddress: null
+          };
+        } else if (header === 115) {
+          return {
+            publicKey: readPublicKey(src),
+            weight: src.loadUintBig(64),
+            adnlAddress: src.loadBuffer(32)
+          };
+        } else {
+          throw Error("Invalid validator description dict");
+        }
+      }
+    };
+    function parseValidatorSet(slice) {
+      const header = slice.loadUint(8);
+      if (header === 17) {
+        const timeSince = slice.loadUint(32);
+        const timeUntil = slice.loadUint(32);
+        const total = slice.loadUint(16);
+        const main = slice.loadUint(16);
+        const list = slice.loadDictDirect(core_1.Dictionary.Keys.Uint(16), ValidatorDescriptionDictValue);
+        return {
+          timeSince,
+          timeUntil,
+          total,
+          main,
+          totalWeight: null,
+          list
+        };
+      } else if (header === 18) {
+        const timeSince = slice.loadUint(32);
+        const timeUntil = slice.loadUint(32);
+        const total = slice.loadUint(16);
+        const main = slice.loadUint(16);
+        const totalWeight = slice.loadUintBig(64);
+        const list = slice.loadDict(core_1.Dictionary.Keys.Uint(16), ValidatorDescriptionDictValue);
+        return {
+          timeSince,
+          timeUntil,
+          total,
+          main,
+          totalWeight,
+          list
+        };
+      }
+      return null;
+    }
+    function parseBridge(slice) {
+      const bridgeAddress = new core_1.Address(-1, slice.loadBuffer(32));
+      const oracleMultisigAddress = new core_1.Address(-1, slice.loadBuffer(32));
+      const oraclesDict = slice.loadDict(core_1.Dictionary.Keys.Buffer(32), core_1.Dictionary.Values.Buffer(32));
+      const oracles = /* @__PURE__ */ new Map();
+      for (const [local, remote] of oraclesDict) {
+        oracles.set(new core_1.Address(-1, local).toString(), remote);
+      }
+      const externalChainAddress = slice.loadBuffer(32);
+      return {
+        bridgeAddress,
+        oracleMultisigAddress,
+        oracles,
+        externalChainAddress
+      };
+    }
+    function configParseMasterAddressRequired(slice) {
+      if (!slice) {
+        throw Error("Invalid master address");
+      }
+      return configParseMasterAddress(slice);
+    }
+    function configParse5(slice) {
+      if (!slice) {
+        throw Error("No config5 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic === 1) {
+        const blackholeAddr = slice.loadBit() ? new core_1.Address(-1, slice.loadBuffer(32)) : null;
+        const feeBurnNominator = slice.loadUint(32);
+        const feeBurnDenominator = slice.loadUint(32);
+        return {
+          blackholeAddr,
+          feeBurnNominator,
+          feeBurnDenominator
+        };
+      }
+      throw new Error("Invalid config5");
+    }
+    function configParse6(slice) {
+      if (!slice) {
+        return null;
+      }
+      const mintNewPrice = slice.loadCoins();
+      const mintAddPrice = slice.loadCoins();
+      return {
+        mintNewPrice,
+        mintAddPrice
+      };
+    }
+    function configParse7(slice) {
+      if (!slice) {
+        throw Error("No config7 slice");
+      }
+      return {
+        toMint: (0, core_1.loadExtraCurrency)(slice.loadRef())
+      };
+    }
+    function configParse9(slice) {
+      if (!slice) {
+        throw Error("No config9 slice");
+      }
+      return new Set(slice.loadDictDirect(core_1.Dictionary.Keys.Int(32), core_1.Dictionary.Values.Uint(0)).keys());
+    }
+    function configParse10(slice) {
+      if (!slice) {
+        throw Error("No config10 slice");
+      }
+      return new Set(slice.loadDictDirect(core_1.Dictionary.Keys.Int(32), core_1.Dictionary.Values.Uint(0)).keys());
+    }
+    function configParse13(slice) {
+      if (!slice) {
+        throw Error("No config13 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 26) {
+        throw new Error("Invalid config13");
+      }
+      const deposit = slice.loadCoins();
+      const bitPrice = slice.loadCoins();
+      const cellPrice = slice.loadCoins();
+      return {
+        deposit,
+        bitPrice,
+        cellPrice
+      };
+    }
+    function configParse14(slice) {
+      if (!slice) {
+        throw Error("No config14 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 107) {
+        throw new Error("Invalid config14");
+      }
+      const masterchainBlockFee = slice.loadCoins();
+      const workchainBlockFee = slice.loadCoins();
+      return {
+        masterchainBlockFee,
+        workchainBlockFee
+      };
+    }
+    function configParse15(slice) {
+      if (!slice) {
+        throw Error("No config15 slice");
+      }
+      const validatorsElectedFor = slice.loadUint(32);
+      const electorsStartBefore = slice.loadUint(32);
+      const electorsEndBefore = slice.loadUint(32);
+      const stakeHeldFor = slice.loadUint(32);
+      return {
+        validatorsElectedFor,
+        electorsStartBefore,
+        electorsEndBefore,
+        stakeHeldFor
+      };
+    }
+    function configParse16(slice) {
+      if (!slice) {
+        throw Error("No config16 slice");
+      }
+      const maxValidators = slice.loadUint(16);
+      const maxMainValidators = slice.loadUint(16);
+      const minValidators = slice.loadUint(16);
+      return {
+        maxValidators,
+        maxMainValidators,
+        minValidators
+      };
+    }
+    function configParse17(slice) {
+      if (!slice) {
+        throw Error("No config17 slice");
+      }
+      const minStake = slice.loadCoins();
+      const maxStake = slice.loadCoins();
+      const minTotalStake = slice.loadCoins();
+      const maxStakeFactor = slice.loadUint(32);
+      return {
+        minStake,
+        maxStake,
+        minTotalStake,
+        maxStakeFactor
+      };
+    }
+    var StoragePricesDictValue = {
+      serialize(src, builder) {
+        throw Error("not implemented");
+      },
+      parse(src) {
+        const header = src.loadUint(8);
+        if (header !== 204) {
+          throw Error("Invalid storage prices dict");
+        }
+        const utime_since = src.loadUint(32);
+        const bit_price_ps = src.loadUintBig(64);
+        const cell_price_ps = src.loadUintBig(64);
+        const mc_bit_price_ps = src.loadUintBig(64);
+        const mc_cell_price_ps = src.loadUintBig(64);
+        return {
+          utime_since,
+          bit_price_ps,
+          cell_price_ps,
+          mc_bit_price_ps,
+          mc_cell_price_ps
+        };
+      }
+    };
+    function configParse18(slice) {
+      if (!slice) {
+        throw Error("No config18 slice");
+      }
+      return slice.loadDictDirect(core_1.Dictionary.Keys.Buffer(4), StoragePricesDictValue).values();
+    }
+    function configParse8(slice) {
+      if (!slice) {
+        return {
+          version: 0,
+          capabilities: 0n
+        };
+      }
+      const version = slice.loadUint(32);
+      const capabilities = slice.loadUintBig(64);
+      return {
+        version,
+        capabilities
+      };
+    }
+    function configParse40(slice) {
+      if (!slice) {
+        return null;
+      }
+      const header = slice.loadUint(8);
+      if (header !== 1) {
+        throw Error("Invalid config40");
+      }
+      const defaultFlatFine = slice.loadCoins();
+      const defaultProportionaFine = slice.loadCoins();
+      const severityFlatMult = slice.loadUint(16);
+      const severityProportionalMult = slice.loadUint(16);
+      const unfunishableInterval = slice.loadUint(16);
+      const longInterval = slice.loadUint(16);
+      const longFlatMult = slice.loadUint(16);
+      const longProportionalMult = slice.loadUint(16);
+      const mediumInterval = slice.loadUint(16);
+      const mediumFlatMult = slice.loadUint(16);
+      const mediumProportionalMult = slice.loadUint(16);
+      return {
+        defaultFlatFine,
+        defaultProportionaFine,
+        severityFlatMult,
+        severityProportionalMult,
+        unfunishableInterval,
+        longInterval,
+        longFlatMult,
+        longProportionalMult,
+        mediumInterval,
+        mediumFlatMult,
+        mediumProportionalMult
+      };
+    }
+    function configParseWorkchainDescriptor(slice) {
+      const constructorTag = slice.loadUint(8);
+      if (!(constructorTag == 166 || constructorTag == 167)) {
+        throw Error("Invalid workchain descriptor");
+      }
+      const enabledSince = slice.loadUint(32);
+      const actialMinSplit = slice.loadUint(8);
+      const min_split = slice.loadUint(8);
+      const max_split = slice.loadUint(8);
+      const basic = slice.loadBit();
+      const active = slice.loadBit();
+      const accept_msgs = slice.loadBit();
+      const flags = slice.loadUint(13);
+      const zerostateRootHash = slice.loadBuffer(32);
+      const zerostateFileHash = slice.loadBuffer(32);
+      const version = slice.loadUint(32);
+      if (!slice.loadUint(4)) {
+        throw Error("Not basic workchain descriptor");
+      }
+      const vmVersion = slice.loadInt(32);
+      const vmMode = slice.loadUintBig(64);
+      let extension = void 0;
+      if (constructorTag == 167) {
+        const splitMergeTimings = parseWorkchainSplitMergeTimings(slice);
+        const stateSplitDepth = slice.loadUint(8);
+        if (stateSplitDepth > 63) {
+          throw RangeError(`Invalid persistent_state_split_depth: ${stateSplitDepth} expected <= 63`);
+        }
+        extension = {
+          split_merge_timings: splitMergeTimings,
+          persistent_state_split_depth: stateSplitDepth
+        };
+      }
+      return {
+        enabledSince,
+        actialMinSplit,
+        min_split,
+        max_split,
+        basic,
+        active,
+        accept_msgs,
+        flags,
+        zerostateRootHash,
+        zerostateFileHash,
+        version,
+        format: {
+          vmVersion,
+          vmMode
+        },
+        workchain_v2: extension
+      };
+    }
+    function parseWorkchainSplitMergeTimings(slice) {
+      if (slice.loadUint(4) !== 0) {
+        throw Error(`Invalid WcSplitMergeTimings tag expected 0!`);
+      }
+      return {
+        split_merge_delay: slice.loadUint(32),
+        split_merge_interval: slice.loadUint(32),
+        min_split_merge_interval: slice.loadUint(32),
+        max_split_merge_delay: slice.loadUint(32)
+      };
+    }
+    var WorkchainDescriptorDictValue = {
+      serialize(src, builder) {
+        throw Error("not implemented");
+      },
+      parse(src) {
+        return configParseWorkchainDescriptor(src);
+      }
+    };
+    function configParse12(slice) {
+      if (!slice) {
+        throw Error("No config12 slice");
+      }
+      const wd = slice.loadDict(core_1.Dictionary.Keys.Uint(32), WorkchainDescriptorDictValue);
+      if (wd) {
+        return wd;
+      }
+      throw Error("No workchains exist");
+    }
+    function configParseValidatorSet(slice) {
+      if (!slice) {
+        return null;
+      }
+      return parseValidatorSet(slice);
+    }
+    function configParseBridge(slice) {
+      if (!slice) {
+        return null;
+      }
+      return parseBridge(slice);
+    }
+    function loadJettonBridgeParams(slice) {
+      if (!slice) {
+        return null;
+      }
+      const magic = slice.loadUint(8);
+      if (magic === 0) {
+        const bridgeAddress = new core_1.Address(-1, slice.loadBuffer(32));
+        const oracleAddress = new core_1.Address(-1, slice.loadBuffer(32));
+        const oraclesRaw = slice.loadDict(core_1.Dictionary.Keys.Buffer(32), core_1.Dictionary.Values.Buffer(32));
+        const oracles = [...oraclesRaw].map((e2) => ({
+          addr: new core_1.Address(-1, e2[0]),
+          pubkey: e2[1]
+        }));
+        const flags = slice.loadUint(8);
+        const bridgeBurnFee = slice.loadCoins();
+        return {
+          bridgeAddress,
+          oracleAddress,
+          oracles,
+          flags,
+          bridgeBurnFee
+        };
+      }
+      if (magic === 1) {
+        const bridgeAddress = new core_1.Address(-1, slice.loadBuffer(32));
+        const oracleAddress = new core_1.Address(-1, slice.loadBuffer(32));
+        const oraclesRaw = slice.loadDict(core_1.Dictionary.Keys.Buffer(32), core_1.Dictionary.Values.Buffer(32));
+        const oracles = [...oraclesRaw].map((e2) => ({
+          addr: new core_1.Address(-1, e2[0]),
+          pubkey: e2[1]
+        }));
+        const flags = slice.loadUint(8);
+        const pricesRef = slice.loadRef().beginParse();
+        const bridgeBurnFee = pricesRef.loadCoins();
+        const bridgeMintFee = pricesRef.loadCoins();
+        const walletMinTonsForStorage = pricesRef.loadCoins();
+        const walletGasConsumption = pricesRef.loadCoins();
+        const minterMinTonsForStorage = pricesRef.loadCoins();
+        const discoverGasConsumption = pricesRef.loadCoins();
+        const externalChainAddress = slice.loadBuffer(32);
+        return {
+          bridgeAddress,
+          oracleAddress,
+          oracles,
+          flags,
+          jettonBridgePrices: {
+            bridgeBurnFee,
+            bridgeMintFee,
+            walletMinTonsForStorage,
+            walletGasConsumption,
+            minterMinTonsForStorage,
+            discoverGasConsumption
+          },
+          externalChainAddress
+        };
+      }
+      throw new Error("Invalid msg prices param");
+    }
+    function parseGasLimitsInternal(slice) {
+      const tag = slice.loadUint(8);
+      if (tag === 222) {
+        const gasPrice = slice.loadUintBig(64);
+        const gasLimit = slice.loadUintBig(64);
+        const specialGasLimit = slice.loadUintBig(64);
+        const gasCredit = slice.loadUintBig(64);
+        const blockGasLimit = slice.loadUintBig(64);
+        const freezeDueLimit = slice.loadUintBig(64);
+        const deleteDueLimit = slice.loadUintBig(64);
+        return {
+          gasPrice,
+          gasLimit,
+          specialGasLimit,
+          gasCredit,
+          blockGasLimit,
+          freezeDueLimit,
+          deleteDueLimit
+        };
+      } else if (tag === 221) {
+        const gasPrice = slice.loadUintBig(64);
+        const gasLimit = slice.loadUintBig(64);
+        const gasCredit = slice.loadUintBig(64);
+        const blockGasLimit = slice.loadUintBig(64);
+        const freezeDueLimit = slice.loadUintBig(64);
+        const deleteDueLimit = slice.loadUintBig(64);
+        return {
+          gasPrice,
+          gasLimit,
+          gasCredit,
+          blockGasLimit,
+          freezeDueLimit,
+          deleteDueLimit
+        };
+      } else {
+        throw Error("Invalid gas limits internal");
+      }
+    }
+    function configParseGasLimitsPrices(slice) {
+      if (!slice) {
+        throw Error("No gas limits slice");
+      }
+      const tag = slice.loadUint(8);
+      if (tag === 209) {
+        const flatLimit = slice.loadUintBig(64);
+        const flatGasPrice = slice.loadUintBig(64);
+        const other = parseGasLimitsInternal(slice);
+        return {
+          flatLimit,
+          flatGasPrice,
+          other
+        };
+      } else {
+        throw Error("Invalid gas limits");
+      }
+    }
+    function configParseLimitParams(slice) {
+      const paramsLimitTag = slice.loadUint(8);
+      if (paramsLimitTag !== 195) {
+        throw Error("Invalid params limit slice");
+      }
+      const underload = slice.loadUint(32);
+      const softLimit = slice.loadUint(32);
+      const hardLimit = slice.loadUint(32);
+      if (underload > softLimit || softLimit > hardLimit) {
+        throw Error("Incosistent limitParams");
+      }
+      return {
+        underload,
+        softLimit,
+        hardLimit
+      };
+    }
+    function configParseBlockLimits(slice) {
+      if (!slice) {
+        throw Error("No block limits slice");
+      }
+      const blockLimitTag = slice.loadUint(8);
+      if (blockLimitTag === 93) {
+        const bytes = configParseLimitParams(slice);
+        const gas = configParseLimitParams(slice);
+        const ltDelta = configParseLimitParams(slice);
+        return {
+          bytes,
+          gas,
+          ltDelta
+        };
+      }
+      if (blockLimitTag === 94) {
+        const bytes = configParseLimitParams(slice);
+        const gas = configParseLimitParams(slice);
+        const ltDelta = configParseLimitParams(slice);
+        const collatedData = configParseLimitParams(slice);
+        const importedMsgQueueTag = slice.loadUint(8);
+        if (importedMsgQueueTag !== 211) {
+          throw Error("Invalid importedMsgQueue");
+        }
+        const maxBytes = slice.loadUint(32);
+        const maxMsgs = slice.loadUint(32);
+        return {
+          bytes,
+          gas,
+          ltDelta,
+          collatedData,
+          importedMsgQueue: {
+            maxBytes,
+            maxMsgs
+          }
+        };
+      }
+      throw Error("Invalid block limits");
+    }
+    function configParseMsgPrices(slice) {
+      if (!slice) {
+        throw new Error("No msg prices slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 234) {
+        throw new Error("Invalid msg prices param");
+      }
+      return {
+        lumpPrice: slice.loadUintBig(64),
+        bitPrice: slice.loadUintBig(64),
+        cellPrice: slice.loadUintBig(64),
+        ihrPriceFactor: slice.loadUint(32),
+        firstFrac: slice.loadUint(16),
+        nextFrac: slice.loadUint(16)
+      };
+    }
+    function configParse28(slice) {
+      if (!slice) {
+        throw new Error("No config28 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic === 193) {
+        const masterCatchainLifetime = slice.loadUint(32);
+        const shardCatchainLifetime = slice.loadUint(32);
+        const shardValidatorsLifetime = slice.loadUint(32);
+        const shardValidatorsCount = slice.loadUint(32);
+        return {
+          masterCatchainLifetime,
+          shardCatchainLifetime,
+          shardValidatorsLifetime,
+          shardValidatorsCount
+        };
+      }
+      if (magic === 194) {
+        const flags = slice.loadUint(7);
+        const suffleMasterValidators = slice.loadBit();
+        const masterCatchainLifetime = slice.loadUint(32);
+        const shardCatchainLifetime = slice.loadUint(32);
+        const shardValidatorsLifetime = slice.loadUint(32);
+        const shardValidatorsCount = slice.loadUint(32);
+        return {
+          flags,
+          suffleMasterValidators,
+          masterCatchainLifetime,
+          shardCatchainLifetime,
+          shardValidatorsLifetime,
+          shardValidatorsCount
+        };
+      }
+      throw new Error("Invalid config28");
+    }
+    function configParse29(slice) {
+      if (!slice) {
+        throw new Error("No config29 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic === 214) {
+        const roundCandidates = slice.loadUint(32);
+        const nextCandidateDelay = slice.loadUint(32);
+        const consensusTimeout = slice.loadUint(32);
+        const fastAttempts = slice.loadUint(32);
+        const attemptDuration = slice.loadUint(32);
+        const catchainMaxDeps = slice.loadUint(32);
+        const maxBlockBytes = slice.loadUint(32);
+        const maxColaltedBytes = slice.loadUint(32);
+        return {
+          roundCandidates,
+          nextCandidateDelay,
+          consensusTimeout,
+          fastAttempts,
+          attemptDuration,
+          catchainMaxDeps,
+          maxBlockBytes,
+          maxColaltedBytes
+        };
+      } else if (magic === 215) {
+        const flags = slice.loadUint(7);
+        const newCatchainIds = slice.loadBit();
+        const roundCandidates = slice.loadUint(8);
+        const nextCandidateDelay = slice.loadUint(32);
+        const consensusTimeout = slice.loadUint(32);
+        const fastAttempts = slice.loadUint(32);
+        const attemptDuration = slice.loadUint(32);
+        const catchainMaxDeps = slice.loadUint(32);
+        const maxBlockBytes = slice.loadUint(32);
+        const maxColaltedBytes = slice.loadUint(32);
+        return {
+          flags,
+          newCatchainIds,
+          roundCandidates,
+          nextCandidateDelay,
+          consensusTimeout,
+          fastAttempts,
+          attemptDuration,
+          catchainMaxDeps,
+          maxBlockBytes,
+          maxColaltedBytes
+        };
+      } else if (magic === 216) {
+        const flags = slice.loadUint(7);
+        const newCatchainIds = slice.loadBit();
+        const roundCandidates = slice.loadUint(8);
+        const nextCandidateDelay = slice.loadUint(32);
+        const consensusTimeout = slice.loadUint(32);
+        const fastAttempts = slice.loadUint(32);
+        const attemptDuration = slice.loadUint(32);
+        const catchainMaxDeps = slice.loadUint(32);
+        const maxBlockBytes = slice.loadUint(32);
+        const maxColaltedBytes = slice.loadUint(32);
+        const protoVersion = slice.loadUint(16);
+        return {
+          flags,
+          newCatchainIds,
+          roundCandidates,
+          nextCandidateDelay,
+          consensusTimeout,
+          fastAttempts,
+          attemptDuration,
+          catchainMaxDeps,
+          maxBlockBytes,
+          maxColaltedBytes,
+          protoVersion
+        };
+      } else if (magic === 217) {
+        const flags = slice.loadUint(7);
+        const newCatchainIds = slice.loadBit();
+        const roundCandidates = slice.loadUint(8);
+        const nextCandidateDelay = slice.loadUint(32);
+        const consensusTimeout = slice.loadUint(32);
+        const fastAttempts = slice.loadUint(32);
+        const attemptDuration = slice.loadUint(32);
+        const catchainMaxDeps = slice.loadUint(32);
+        const maxBlockBytes = slice.loadUint(32);
+        const maxColaltedBytes = slice.loadUint(32);
+        const protoVersion = slice.loadUint(16);
+        const catchainMaxBlocksCoeff = slice.loadUint(32);
+        return {
+          flags,
+          newCatchainIds,
+          roundCandidates,
+          nextCandidateDelay,
+          consensusTimeout,
+          fastAttempts,
+          attemptDuration,
+          catchainMaxDeps,
+          maxBlockBytes,
+          maxColaltedBytes,
+          protoVersion,
+          catchainMaxBlocksCoeff
+        };
+      }
+      throw new Error("Invalid config29");
+    }
+    function configParse31(slice) {
+      if (!slice) {
+        throw Error("No config31 slice");
+      }
+      const rawAddrsDict = slice.loadDict(core_1.Dictionary.Keys.Buffer(32), core_1.Dictionary.Values.Uint(0));
+      return [...rawAddrsDict].map((e2) => new core_1.Address(-1, e2[0]));
+    }
+    function configParse44(slice) {
+      if (!slice) {
+        throw Error("No config44 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 0) {
+        throw new Error("Invalid config44");
+      }
+      const rawAddrsDict = slice.loadDict(core_1.Dictionary.Keys.Buffer(36), core_1.Dictionary.Values.Uint(0));
+      const suspendedUntil = slice.loadUint(32);
+      const constructedAddrs = [...rawAddrsDict].map((e2) => new core_1.Address(e2[0].readInt32BE(), e2[0].subarray(4)));
+      return {
+        addresses: constructedAddrs,
+        suspendedUntil
+      };
+    }
+    var PrecompiledContractsDictValue = {
+      serialize: () => {
+        throw Error("not implemented");
+      },
+      parse: (src) => {
+        const tag = src.loadUint(8);
+        if (tag !== 176) {
+          throw new Error("Invalid precompiled contracts dict");
+        }
+        return src.loadUintBig(64);
+      }
+    };
+    function configParse45(slice) {
+      if (!slice) {
+        throw Error("No config45 slice");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 192) {
+        throw new Error("Invalid config45");
+      }
+      const precompiledContracts = slice.loadDict(core_1.Dictionary.Keys.Buffer(32), PrecompiledContractsDictValue);
+      return [...precompiledContracts].map((e2) => ({
+        hash: e2[0],
+        gasUsed: e2[1]
+      }));
+    }
+    function parseProposalSetup(slice) {
+      const magic = slice.loadUint(8);
+      if (magic !== 54) {
+        throw new Error("Invalid proposal setup");
+      }
+      const minTotalRounds = slice.loadUint(8);
+      const maxTotalRounds = slice.loadUint(8);
+      const minWins = slice.loadUint(8);
+      const maxLoses = slice.loadUint(8);
+      const minStoreSec = slice.loadUint(32);
+      const maxStoreSec = slice.loadUint(32);
+      const bitPrice = slice.loadUint(32);
+      const cellPrice = slice.loadUint(32);
+      return {
+        minTotalRounds,
+        maxTotalRounds,
+        minWins,
+        maxLoses,
+        minStoreSec,
+        maxStoreSec,
+        bitPrice,
+        cellPrice
+      };
+    }
+    function parseVotingSetup(slice) {
+      if (!slice) {
+        throw new Error("No voting setup");
+      }
+      const magic = slice.loadUint(8);
+      if (magic !== 145) {
+        throw new Error("Invalid voting setup");
+      }
+      const normalParams = parseProposalSetup(slice.loadRef().beginParse());
+      const criticalParams = parseProposalSetup(slice.loadRef().beginParse());
+      return { normalParams, criticalParams };
+    }
+    function loadConfigParams(configBase64) {
+      const comfigMap = core_1.Cell.fromBase64(configBase64).beginParse().loadDictDirect(core_1.Dictionary.Keys.Int(32), core_1.Dictionary.Values.Cell());
+      return comfigMap;
+    }
+    function loadConfigParamById(configBase64, id) {
+      return loadConfigParams(configBase64).get(id);
+    }
+    function loadConfigParamsAsSlice(configBase64) {
+      const pramsAsCells = loadConfigParams(configBase64);
+      const params = /* @__PURE__ */ new Map();
+      for (const [key, value] of pramsAsCells) {
+        params.set(key, value.beginParse());
+      }
+      return params;
+    }
+    function parseFullConfig(configs) {
+      return {
+        configAddress: configParseMasterAddressRequired(configs.get(0)),
+        electorAddress: configParseMasterAddressRequired(configs.get(1)),
+        minterAddress: configParseMasterAddress(configs.get(2)),
+        feeCollectorAddress: configParseMasterAddress(configs.get(3)),
+        dnsRootAddress: configParseMasterAddress(configs.get(4)),
+        burningConfig: configParse5(configs.get(5)),
+        globalVersion: configParse8(configs.get(8)),
+        workchains: configParse12(configs.get(12)),
+        voting: parseVotingSetup(configs.get(11)),
+        validators: {
+          ...configParse15(configs.get(15)),
+          ...configParse16(configs.get(16)),
+          ...configParse17(configs.get(17))
+        },
+        storagePrices: configParse18(configs.get(18)),
+        gasPrices: {
+          masterchain: configParseGasLimitsPrices(configs.get(20)),
+          workchain: configParseGasLimitsPrices(configs.get(21))
+        },
+        msgPrices: {
+          masterchain: configParseMsgPrices(configs.get(24)),
+          workchain: configParseMsgPrices(configs.get(25))
+        },
+        validatorSets: {
+          prevValidators: configParseValidatorSet(configs.get(32)),
+          prevTempValidators: configParseValidatorSet(configs.get(33)),
+          currentValidators: configParseValidatorSet(configs.get(34)),
+          currentTempValidators: configParseValidatorSet(configs.get(35)),
+          nextValidators: configParseValidatorSet(configs.get(36)),
+          nextTempValidators: configParseValidatorSet(configs.get(37))
+        },
+        validatorsPunish: configParse40(configs.get(40)),
+        bridges: {
+          ethereum: configParseBridge(configs.get(71)),
+          binance: configParseBridge(configs.get(72)),
+          polygon: configParseBridge(configs.get(73))
+        },
+        catchain: configParse28(configs.get(28)),
+        consensus: configParse29(configs.get(29))
+      };
+    }
+    function parseFullerConfig(configs) {
+      return {
+        configAddress: configParseMasterAddressRequired(configs.get(0)),
+        electorAddress: configParseMasterAddressRequired(configs.get(1)),
+        minterAddress: configParseMasterAddress(configs.get(2)),
+        feeCollectorAddress: configParseMasterAddress(configs.get(3)),
+        dnsRootAddress: configParseMasterAddress(configs.get(4)),
+        burningConfig: configParse5(configs.get(5)),
+        extraCurrenciesMintPrices: configParse6(configs.get(6)),
+        extraCurrencies: configParse7(configs.get(7)),
+        globalVersion: configParse8(configs.get(8)),
+        configMandatoryParams: configParse9(configs.get(9)),
+        configCriticalParams: configParse10(configs.get(10)),
+        voting: parseVotingSetup(configs.get(11)),
+        workchains: configParse12(configs.get(12)),
+        complaintCost: configParse13(configs.get(13)),
+        blockCreationRewards: configParse14(configs.get(14)),
+        validators: {
+          ...configParse15(configs.get(15)),
+          ...configParse16(configs.get(16)),
+          ...configParse17(configs.get(17))
+        },
+        storagePrices: configParse18(configs.get(18)),
+        gasPrices: {
+          masterchain: configParseGasLimitsPrices(configs.get(20)),
+          workchain: configParseGasLimitsPrices(configs.get(21))
+        },
+        blockLimits: {
+          masterchain: configParseBlockLimits(configs.get(22)),
+          workchain: configParseBlockLimits(configs.get(23))
+        },
+        msgPrices: {
+          masterchain: configParseMsgPrices(configs.get(24)),
+          workchain: configParseMsgPrices(configs.get(25))
+        },
+        catchain: configParse28(configs.get(28)),
+        consensus: configParse29(configs.get(29)),
+        fundamentalSmcAddr: configParse31(configs.get(31)),
+        validatorSets: {
+          prevValidators: configParseValidatorSet(configs.get(32)),
+          prevTempValidators: configParseValidatorSet(configs.get(33)),
+          currentValidators: configParseValidatorSet(configs.get(34)),
+          currentTempValidators: configParseValidatorSet(configs.get(35)),
+          nextValidators: configParseValidatorSet(configs.get(36)),
+          nextTempValidators: configParseValidatorSet(configs.get(37))
+        },
+        validatorsPunish: configParse40(configs.get(40)),
+        suspended: configParse44(configs.get(44)),
+        precompiledContracts: configParse45(configs.get(45)),
+        bridges: {
+          ethereum: configParseBridge(configs.get(71)),
+          binance: configParseBridge(configs.get(72)),
+          polygon: configParseBridge(configs.get(73))
+        },
+        tokenBridges: {
+          ethereum: loadJettonBridgeParams(configs.get(79)),
+          binance: loadJettonBridgeParams(configs.get(81)),
+          polygon: loadJettonBridgeParams(configs.get(82))
+        }
+      };
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/utils/fees.js
+var require_fees = __commonJS({
+  "node_modules/@ton/ton/dist/utils/fees.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.computeStorageFees = computeStorageFees;
+    exports.computeFwdFees = computeFwdFees;
+    exports.computeGasPrices = computeGasPrices;
+    exports.computeExternalMessageFees = computeExternalMessageFees;
+    exports.computeMessageForwardFees = computeMessageForwardFees;
+    var core_1 = require_dist2();
+    function computeStorageFees(data) {
+      const { lastPaid, now, storagePrices, storageStat, special, masterchain } = data;
+      if (now <= lastPaid || storagePrices.length === 0 || now < storagePrices[0].utime_since || special) {
+        return BigInt(0);
+      }
+      let upto = Math.max(lastPaid, storagePrices[0].utime_since);
+      let total = BigInt(0);
+      for (let i2 = 0; i2 < storagePrices.length && upto < now; i2++) {
+        let valid_until = i2 < storagePrices.length - 1 ? Math.min(now, storagePrices[i2 + 1].utime_since) : now;
+        let payment = BigInt(0);
+        if (upto < valid_until) {
+          let delta = valid_until - upto;
+          payment += BigInt(storageStat.cells) * (masterchain ? storagePrices[i2].mc_cell_price_ps : storagePrices[i2].cell_price_ps);
+          payment += BigInt(storageStat.bits) * (masterchain ? storagePrices[i2].mc_bit_price_ps : storagePrices[i2].bit_price_ps);
+          payment = payment * BigInt(delta);
+        }
+        upto = valid_until;
+        total += payment;
+      }
+      return shr16ceil(total);
+    }
+    function computeFwdFees(msgPrices, cells, bits) {
+      return msgPrices.lumpPrice + shr16ceil(msgPrices.bitPrice * bits + msgPrices.cellPrice * cells);
+    }
+    function computeGasPrices(gasUsed, prices) {
+      if (gasUsed <= prices.flatLimit) {
+        return prices.flatPrice;
+      } else {
+        return prices.flatPrice + (prices.price * (gasUsed - prices.flatLimit) >> 16n);
+      }
+    }
+    function computeExternalMessageFees(msgPrices, cell) {
+      let storageStats = collectCellStats(cell);
+      storageStats.bits -= cell.bits.length;
+      storageStats.cells -= 1;
+      return computeFwdFees(msgPrices, BigInt(storageStats.cells), BigInt(storageStats.bits));
+    }
+    function computeMessageForwardFees(msgPrices, cell) {
+      let msg = (0, core_1.loadMessageRelaxed)(cell.beginParse());
+      let storageStats = { bits: 0, cells: 0 };
+      if (msg.init) {
+        const rawBuilder = new core_1.Cell().asBuilder();
+        (0, core_1.storeStateInit)(msg.init)(rawBuilder);
+        const raw = rawBuilder.endCell();
+        let c2 = collectCellStats(raw);
+        c2.bits -= raw.bits.length;
+        c2.cells -= 1;
+        storageStats.bits += c2.bits;
+        storageStats.cells += c2.cells;
+      }
+      let bc = collectCellStats(msg.body);
+      bc.bits -= msg.body.bits.length;
+      bc.cells -= 1;
+      storageStats.bits += bc.bits;
+      storageStats.cells += bc.cells;
+      let fees = computeFwdFees(msgPrices, BigInt(storageStats.cells), BigInt(storageStats.bits));
+      let res = fees * BigInt(msgPrices.firstFrac) >> 16n;
+      let remaining = fees - res;
+      return { fees: res, remaining };
+    }
+    function collectCellStats(cell) {
+      let bits = cell.bits.length;
+      let cells = 1;
+      for (let ref of cell.refs) {
+        let r = collectCellStats(ref);
+        cells += r.cells;
+        bits += r.bits;
+      }
+      return { bits, cells };
+    }
+    function shr16ceil(src) {
+      let rem = src % 65536n;
+      let res = src >> 16n;
+      if (rem !== 0n) {
+        res += 1n;
+      }
+      return res;
+    }
+  }
+});
+
+// node_modules/@ton/ton/dist/index.js
+var require_dist3 = __commonJS({
+  "node_modules/@ton/ton/dist/index.js"(exports) {
+    "use strict";
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+        desc = { enumerable: true, get: function() {
+          return m[k];
+        } };
+      }
+      Object.defineProperty(o2, k2, desc);
+    }) : (function(o2, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o2[k2] = m[k];
+    }));
+    var __exportStar = exports && exports.__exportStar || function(m, exports2) {
+      for (var p2 in m) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p2)) __createBinding(exports2, m, p2);
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.computeStorageFees = exports.computeMessageForwardFees = exports.computeGasPrices = exports.computeFwdFees = exports.computeExternalMessageFees = exports.loadConfigParamsAsSlice = exports.loadConfigParamById = exports.parseFullerConfig = exports.parseFullConfig = exports.parseVotingSetup = exports.parseValidatorSet = exports.parseProposalSetup = exports.parseBridge = exports.configParseWorkchainDescriptor = exports.configParseValidatorSet = exports.configParseMsgPrices = exports.configParseMasterAddressRequired = exports.configParseMasterAddress = exports.configParseGasLimitsPrices = exports.configParseBridge = exports.configParse40 = exports.configParse29 = exports.configParse28 = exports.configParse18 = exports.configParse17 = exports.configParse16 = exports.configParse15 = exports.configParse13 = exports.configParse12 = exports.configParse8 = exports.configParse5 = exports.ElectorContract = exports.MultisigWallet = exports.MultisigOrderBuilder = exports.MultisigOrder = exports.JettonWallet = exports.JettonMaster = exports.WalletContractV5R1 = exports.WalletContractV5Beta = exports.WalletContractV4 = exports.WalletContractV3R2 = exports.WalletContractV3R1 = exports.WalletContractV2R2 = exports.WalletContractV2R1 = exports.WalletContractV1R3 = exports.WalletContractV1R2 = exports.WalletContractV1R1 = exports.TonClient4 = exports.TonClient = exports.HttpApi = void 0;
+    __exportStar(require_dist2(), exports);
+    var HttpApi_1 = require_HttpApi();
+    Object.defineProperty(exports, "HttpApi", { enumerable: true, get: function() {
+      return HttpApi_1.HttpApi;
+    } });
+    var TonClient_1 = require_TonClient();
+    Object.defineProperty(exports, "TonClient", { enumerable: true, get: function() {
+      return TonClient_1.TonClient;
+    } });
+    var TonClient4_1 = require_TonClient4();
+    Object.defineProperty(exports, "TonClient4", { enumerable: true, get: function() {
+      return TonClient4_1.TonClient4;
+    } });
+    var WalletContractV1R1_1 = require_WalletContractV1R1();
+    Object.defineProperty(exports, "WalletContractV1R1", { enumerable: true, get: function() {
+      return WalletContractV1R1_1.WalletContractV1R1;
+    } });
+    var WalletContractV1R2_1 = require_WalletContractV1R2();
+    Object.defineProperty(exports, "WalletContractV1R2", { enumerable: true, get: function() {
+      return WalletContractV1R2_1.WalletContractV1R2;
+    } });
+    var WalletContractV1R3_1 = require_WalletContractV1R3();
+    Object.defineProperty(exports, "WalletContractV1R3", { enumerable: true, get: function() {
+      return WalletContractV1R3_1.WalletContractV1R3;
+    } });
+    var WalletContractV2R1_1 = require_WalletContractV2R1();
+    Object.defineProperty(exports, "WalletContractV2R1", { enumerable: true, get: function() {
+      return WalletContractV2R1_1.WalletContractV2R1;
+    } });
+    var WalletContractV2R2_1 = require_WalletContractV2R2();
+    Object.defineProperty(exports, "WalletContractV2R2", { enumerable: true, get: function() {
+      return WalletContractV2R2_1.WalletContractV2R2;
+    } });
+    var WalletContractV3R1_1 = require_WalletContractV3R1();
+    Object.defineProperty(exports, "WalletContractV3R1", { enumerable: true, get: function() {
+      return WalletContractV3R1_1.WalletContractV3R1;
+    } });
+    var WalletContractV3R2_1 = require_WalletContractV3R2();
+    Object.defineProperty(exports, "WalletContractV3R2", { enumerable: true, get: function() {
+      return WalletContractV3R2_1.WalletContractV3R2;
+    } });
+    var WalletContractV4_1 = require_WalletContractV42();
+    Object.defineProperty(exports, "WalletContractV4", { enumerable: true, get: function() {
+      return WalletContractV4_1.WalletContractV4;
+    } });
+    var WalletContractV5Beta_1 = require_WalletContractV5Beta2();
+    Object.defineProperty(exports, "WalletContractV5Beta", { enumerable: true, get: function() {
+      return WalletContractV5Beta_1.WalletContractV5Beta;
+    } });
+    var WalletContractV5R1_1 = require_WalletContractV5R12();
+    Object.defineProperty(exports, "WalletContractV5R1", { enumerable: true, get: function() {
+      return WalletContractV5R1_1.WalletContractV5R1;
+    } });
+    var JettonMaster_1 = require_JettonMaster();
+    Object.defineProperty(exports, "JettonMaster", { enumerable: true, get: function() {
+      return JettonMaster_1.JettonMaster;
+    } });
+    var JettonWallet_1 = require_JettonWallet();
+    Object.defineProperty(exports, "JettonWallet", { enumerable: true, get: function() {
+      return JettonWallet_1.JettonWallet;
+    } });
+    var MultisigOrder_1 = require_MultisigOrder();
+    Object.defineProperty(exports, "MultisigOrder", { enumerable: true, get: function() {
+      return MultisigOrder_1.MultisigOrder;
+    } });
+    var MultisigOrderBuilder_1 = require_MultisigOrderBuilder();
+    Object.defineProperty(exports, "MultisigOrderBuilder", { enumerable: true, get: function() {
+      return MultisigOrderBuilder_1.MultisigOrderBuilder;
+    } });
+    var MultisigWallet_1 = require_MultisigWallet();
+    Object.defineProperty(exports, "MultisigWallet", { enumerable: true, get: function() {
+      return MultisigWallet_1.MultisigWallet;
+    } });
+    var ElectorContract_1 = require_ElectorContract();
+    Object.defineProperty(exports, "ElectorContract", { enumerable: true, get: function() {
+      return ElectorContract_1.ElectorContract;
+    } });
+    var ConfigParser_1 = require_ConfigParser();
+    Object.defineProperty(exports, "configParse5", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse5;
+    } });
+    Object.defineProperty(exports, "configParse8", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse8;
+    } });
+    Object.defineProperty(exports, "configParse12", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse12;
+    } });
+    Object.defineProperty(exports, "configParse13", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse13;
+    } });
+    Object.defineProperty(exports, "configParse15", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse15;
+    } });
+    Object.defineProperty(exports, "configParse16", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse16;
+    } });
+    Object.defineProperty(exports, "configParse17", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse17;
+    } });
+    Object.defineProperty(exports, "configParse18", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse18;
+    } });
+    Object.defineProperty(exports, "configParse28", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse28;
+    } });
+    Object.defineProperty(exports, "configParse29", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse29;
+    } });
+    Object.defineProperty(exports, "configParse40", { enumerable: true, get: function() {
+      return ConfigParser_1.configParse40;
+    } });
+    Object.defineProperty(exports, "configParseBridge", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseBridge;
+    } });
+    Object.defineProperty(exports, "configParseGasLimitsPrices", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseGasLimitsPrices;
+    } });
+    Object.defineProperty(exports, "configParseMasterAddress", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseMasterAddress;
+    } });
+    Object.defineProperty(exports, "configParseMasterAddressRequired", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseMasterAddressRequired;
+    } });
+    Object.defineProperty(exports, "configParseMsgPrices", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseMsgPrices;
+    } });
+    Object.defineProperty(exports, "configParseValidatorSet", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseValidatorSet;
+    } });
+    Object.defineProperty(exports, "configParseWorkchainDescriptor", { enumerable: true, get: function() {
+      return ConfigParser_1.configParseWorkchainDescriptor;
+    } });
+    Object.defineProperty(exports, "parseBridge", { enumerable: true, get: function() {
+      return ConfigParser_1.parseBridge;
+    } });
+    Object.defineProperty(exports, "parseProposalSetup", { enumerable: true, get: function() {
+      return ConfigParser_1.parseProposalSetup;
+    } });
+    Object.defineProperty(exports, "parseValidatorSet", { enumerable: true, get: function() {
+      return ConfigParser_1.parseValidatorSet;
+    } });
+    Object.defineProperty(exports, "parseVotingSetup", { enumerable: true, get: function() {
+      return ConfigParser_1.parseVotingSetup;
+    } });
+    Object.defineProperty(exports, "parseFullConfig", { enumerable: true, get: function() {
+      return ConfigParser_1.parseFullConfig;
+    } });
+    Object.defineProperty(exports, "parseFullerConfig", { enumerable: true, get: function() {
+      return ConfigParser_1.parseFullerConfig;
+    } });
+    Object.defineProperty(exports, "loadConfigParamById", { enumerable: true, get: function() {
+      return ConfigParser_1.loadConfigParamById;
+    } });
+    Object.defineProperty(exports, "loadConfigParamsAsSlice", { enumerable: true, get: function() {
+      return ConfigParser_1.loadConfigParamsAsSlice;
+    } });
+    var fees_1 = require_fees();
+    Object.defineProperty(exports, "computeExternalMessageFees", { enumerable: true, get: function() {
+      return fees_1.computeExternalMessageFees;
+    } });
+    Object.defineProperty(exports, "computeFwdFees", { enumerable: true, get: function() {
+      return fees_1.computeFwdFees;
+    } });
+    Object.defineProperty(exports, "computeGasPrices", { enumerable: true, get: function() {
+      return fees_1.computeGasPrices;
+    } });
+    Object.defineProperty(exports, "computeMessageForwardFees", { enumerable: true, get: function() {
+      return fees_1.computeMessageForwardFees;
+    } });
+    Object.defineProperty(exports, "computeStorageFees", { enumerable: true, get: function() {
+      return fees_1.computeStorageFees;
+    } });
+  }
+});
+
 // src/shim.js
 var import_buffer = __toESM(require_buffer(), 1);
 if (!globalThis.Buffer) globalThis.Buffer = import_buffer.Buffer;
@@ -24980,12 +38997,12 @@ function codesOf(table) {
 var RPC_WALLET_ERROR_CODES = codesOf(RPC_WALLET_ERRORS);
 var CONNECT_WALLET_ERROR_CODES = codesOf(CONNECT_WALLET_ERRORS);
 function walletResponseToError(error, table, context = {}) {
-  var _a2, _b;
+  var _a6, _b;
   const attached = attachedErrorOf(error);
   if (attached) {
     return attached;
   }
-  const walletError = { code: error.code, message: (_a2 = error.message) !== null && _a2 !== void 0 ? _a2 : "" };
+  const walletError = { code: error.code, message: (_a6 = error.message) !== null && _a6 !== void 0 ? _a6 : "" };
   if (error.data !== void 0) {
     walletError.data = error.data;
   }
@@ -25148,8 +39165,8 @@ ParseHexError.errorName = "ParseHexError";
 function delay(timeout2, options) {
   return __awaiter(this, void 0, void 0, function* () {
     return new Promise((resolve, reject) => {
-      var _a2, _b;
-      if ((_a2 = void 0) === null || _a2 === void 0 ? void 0 : _a2.aborted) {
+      var _a6, _b;
+      if ((_a6 = void 0) === null || _a6 === void 0 ? void 0 : _a6.aborted) {
         reject(new TonConnectError("Delay aborted"));
         return;
       }
@@ -25172,8 +39189,8 @@ function createAbortController(signal) {
 }
 function callForSuccess(fn, options) {
   return __awaiter(this, void 0, void 0, function* () {
-    var _a2, _b;
-    const attempts = (_a2 = options === null || options === void 0 ? void 0 : options.attempts) !== null && _a2 !== void 0 ? _a2 : 10;
+    var _a6, _b;
+    const attempts = (_a6 = options === null || options === void 0 ? void 0 : options.attempts) !== null && _a6 !== void 0 ? _a6 : 10;
     const delayMs = (_b = options === null || options === void 0 ? void 0 : options.delayMs) !== null && _b !== void 0 ? _b : 200;
     const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
     if (typeof fn !== "function") {
@@ -25202,7 +39219,7 @@ function logDebug(...args) {
   {
     try {
       console.debug("[TON_CONNECT_SDK]", ...args);
-    } catch (_a2) {
+    } catch (_a6) {
     }
   }
 }
@@ -25210,7 +39227,7 @@ function logError(...args) {
   {
     try {
       console.error("[TON_CONNECT_SDK]", ...args);
-    } catch (_a2) {
+    } catch (_a6) {
     }
   }
 }
@@ -25218,7 +39235,7 @@ function logWarning(...args) {
   {
     try {
       console.warn("[TON_CONNECT_SDK]", ...args);
-    } catch (_a2) {
+    } catch (_a6) {
     }
   }
 }
@@ -25365,9 +39382,9 @@ var BridgeGateway = class {
   }
   registerSession(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c;
+      var _a6, _b, _c;
       try {
-        (_a2 = this.analytics) === null || _a2 === void 0 ? void 0 : _a2.emitBridgeClientConnectStarted({
+        (_a6 = this.analytics) === null || _a6 === void 0 ? void 0 : _a6.emitBridgeClientConnectStarted({
           trace_id: options === null || options === void 0 ? void 0 : options.traceId
         });
         const connectionStarted = Date.now();
@@ -25388,7 +39405,7 @@ var BridgeGateway = class {
   }
   send(message, receiver, topic, ttlOrOptions) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
+      var _a6;
       const options = {};
       if (typeof ttlOrOptions === "number") {
         options.ttl = ttlOrOptions;
@@ -25413,7 +39430,7 @@ var BridgeGateway = class {
           throw new TonConnectError(`Bridge send failed, status ${response.status}`);
         }
       }), {
-        attempts: (_a2 = options === null || options === void 0 ? void 0 : options.attempts) !== null && _a2 !== void 0 ? _a2 : Number.MAX_SAFE_INTEGER,
+        attempts: (_a6 = options === null || options === void 0 ? void 0 : options.attempts) !== null && _a6 !== void 0 ? _a6 : Number.MAX_SAFE_INTEGER,
         delayMs: this.defaultResendDelay,
         signal: options === null || options === void 0 ? void 0 : options.signal
       });
@@ -25463,7 +39480,7 @@ var BridgeGateway = class {
   }
   errorsHandler(eventSource, e2) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
+      var _a6;
       if (this.isReady) {
         try {
           this.errorsListener(e2);
@@ -25474,7 +39491,7 @@ var BridgeGateway = class {
       if (this.isClosed) {
         eventSource.close();
         try {
-          (_a2 = this.connectFailureListener) === null || _a2 === void 0 ? void 0 : _a2.call(this);
+          (_a6 = this.connectFailureListener) === null || _a6 === void 0 ? void 0 : _a6.call(this);
         } catch (e3) {
         }
         for (; ; ) {
@@ -25588,8 +39605,8 @@ function isPendingConnectionHttpRaw(connection) {
   return !("connectEvent" in connection);
 }
 function isExpiredPendingConnectionHttpRaw(connection) {
-  var _a2;
-  return Date.now() - ((_a2 = connection.createdAt) !== null && _a2 !== void 0 ? _a2 : 0) > CONNECTION_HTTP_EXPIRATION_TIME;
+  var _a6;
+  return Date.now() - ((_a6 = connection.createdAt) !== null && _a6 !== void 0 ? _a6 : 0) > CONNECTION_HTTP_EXPIRATION_TIME;
 }
 var getRandomValues;
 var rnds8 = new Uint8Array(16);
@@ -25611,10 +39628,10 @@ function unsafeStringify(arr, offset = 0) {
 }
 var _state = {};
 function UUIDv7(options, buf, offset) {
-  var _a2, _b, _c;
+  var _a6, _b, _c;
   let bytes;
   if (options) {
-    bytes = v7Bytes((_c = (_a2 = options.random) !== null && _a2 !== void 0 ? _a2 : (_b = options.rng) === null || _b === void 0 ? void 0 : _b.call(options)) !== null && _c !== void 0 ? _c : rng(), options.msecs, options.seq, buf, offset);
+    bytes = v7Bytes((_c = (_a6 = options.random) !== null && _a6 !== void 0 ? _a6 : (_b = options.rng) === null || _b === void 0 ? void 0 : _b.call(options)) !== null && _c !== void 0 ? _c : rng(), options.msecs, options.seq, buf, offset);
   } else {
     const now = Date.now();
     const rnds = rng();
@@ -25624,8 +39641,8 @@ function UUIDv7(options, buf, offset) {
   return buf !== null && buf !== void 0 ? buf : unsafeStringify(bytes);
 }
 function updateV7State(state2, now, rnds) {
-  var _a2, _b;
-  (_a2 = state2.msecs) !== null && _a2 !== void 0 ? _a2 : state2.msecs = -Infinity;
+  var _a6, _b;
+  (_a6 = state2.msecs) !== null && _a6 !== void 0 ? _a6 : state2.msecs = -Infinity;
   (_b = state2.seq) !== null && _b !== void 0 ? _b : state2.seq = 0;
   if (now > state2.msecs) {
     state2.seq = rnds[6] << 23 | rnds[7] << 16 | rnds[8] << 8 | rnds[9];
@@ -25749,7 +39766,7 @@ var BridgeProvider = class _BridgeProvider {
     });
   }
   constructor(connectionStorage, walletConnectionSource, analyticsManager) {
-    var _a2;
+    var _a6;
     this.connectionStorage = connectionStorage;
     this.walletConnectionSource = walletConnectionSource;
     this.analyticsManager = analyticsManager;
@@ -25765,7 +39782,7 @@ var BridgeProvider = class _BridgeProvider {
     this.defaultRetryTimeoutMS = 2e3;
     this.maxUrlLength = 1024;
     this.optionalOpenGateways = 3;
-    this.analytics = (_a2 = this.analyticsManager) === null || _a2 === void 0 ? void 0 : _a2.scoped();
+    this.analytics = (_a6 = this.analyticsManager) === null || _a6 === void 0 ? void 0 : _a6.scoped();
     void this.connectionStorage.getRemoteWallets().then((wallets) => {
       this.remoteWallets = wallets;
     });
@@ -25775,15 +39792,15 @@ var BridgeProvider = class _BridgeProvider {
    * as, else the one the user picked, else the only entry on that bridge.
    */
   identifyConnectedWallet(bridgeUrl, deviceAppName) {
-    var _a2, _b, _c;
+    var _a6, _b, _c;
     const walletsOnBridge = this.remoteWallets.filter((wallet2) => wallet2.bridgeUrl === bridgeUrl);
     const source = this.walletConnectionSource;
     const pickedWallet = Array.isArray(source) ? void 0 : walletsOnBridge.find((wallet2) => wallet2.universalLink === source.universalLink);
-    return (_c = (_b = (_a2 = walletsOnBridge.find((wallet2) => wallet2.appName === deviceAppName)) !== null && _a2 !== void 0 ? _a2 : pickedWallet) !== null && _b !== void 0 ? _b : walletsOnBridge.length === 1 ? walletsOnBridge[0] : void 0) === null || _c === void 0 ? void 0 : _c.appName;
+    return (_c = (_b = (_a6 = walletsOnBridge.find((wallet2) => wallet2.appName === deviceAppName)) !== null && _a6 !== void 0 ? _a6 : pickedWallet) !== null && _b !== void 0 ? _b : walletsOnBridge.length === 1 ? walletsOnBridge[0] : void 0) === null || _c === void 0 ? void 0 : _c.appName;
   }
   connect(message, options) {
-    var _a2, _b, _c, _d;
-    const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+    var _a6, _b, _c, _d;
+    const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
     const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
     (_b = this.abortController) === null || _b === void 0 ? void 0 : _b.abort();
     this.abortController = abortController;
@@ -25802,9 +39819,9 @@ var BridgeProvider = class _BridgeProvider {
         return;
       }
       yield callForSuccess((_options) => {
-        var _a3;
+        var _a7;
         return this.openGateways(sessionCrypto, {
-          openingDeadlineMS: (_a3 = options === null || options === void 0 ? void 0 : options.openingDeadlineMS) !== null && _a3 !== void 0 ? _a3 : this.defaultOpeningDeadlineMS,
+          openingDeadlineMS: (_a7 = options === null || options === void 0 ? void 0 : options.openingDeadlineMS) !== null && _a7 !== void 0 ? _a7 : this.defaultOpeningDeadlineMS,
           signal: _options === null || _options === void 0 ? void 0 : _options.signal,
           traceId
         });
@@ -25832,8 +39849,8 @@ var BridgeProvider = class _BridgeProvider {
   }
   restoreConnection(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b, _c;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
       (_b = this.abortController) === null || _b === void 0 ? void 0 : _b.abort();
       this.abortController = abortController;
@@ -25890,7 +39907,7 @@ var BridgeProvider = class _BridgeProvider {
     });
   }
   sendRequest(request, optionsOrOnRequestSent) {
-    var _a2;
+    var _a6;
     const options = {};
     if (typeof optionsOrOnRequestSent === "function") {
       options.onRequestSent = optionsOrOnRequestSent;
@@ -25900,9 +39917,9 @@ var BridgeProvider = class _BridgeProvider {
       options.attempts = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.attempts;
       options.traceId = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.traceId;
     }
-    (_a2 = options.traceId) !== null && _a2 !== void 0 ? _a2 : options.traceId = UUIDv7();
+    (_a6 = options.traceId) !== null && _a6 !== void 0 ? _a6 : options.traceId = UUIDv7();
     return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
-      var _a3, _b;
+      var _a7, _b;
       if (!this.gateway || !this.session || !("walletPublicKey" in this.session)) {
         throw new TonConnectError("Trying to send bridge request without session");
       }
@@ -25911,7 +39928,7 @@ var BridgeProvider = class _BridgeProvider {
       logDebug("Send http-bridge request:", Object.assign(Object.assign({}, request), { id }));
       const encodedRequest = this.session.sessionCrypto.encrypt(JSON.stringify(Object.assign(Object.assign({}, request), { id })), hexToByteArray(this.session.walletPublicKey));
       try {
-        (_a3 = this.analytics) === null || _a3 === void 0 ? void 0 : _a3.emitBridgeClientMessageSent({
+        (_a7 = this.analytics) === null || _a7 === void 0 ? void 0 : _a7.emitBridgeClientMessageSent({
           bridge_url: this.gateway.bridgeUrl,
           client_id: this.session.sessionCrypto.sessionId,
           wallet_id: this.session.walletPublicKey,
@@ -25939,8 +39956,8 @@ var BridgeProvider = class _BridgeProvider {
   }
   disconnect(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       return new Promise((resolve) => __awaiter(this, void 0, void 0, function* () {
         let called = false;
         let timeoutId = null;
@@ -25981,8 +39998,8 @@ var BridgeProvider = class _BridgeProvider {
     return () => this.listeners = this.listeners.filter((listener) => listener !== callback);
   }
   pause() {
-    var _a2;
-    (_a2 = this.gateway) === null || _a2 === void 0 ? void 0 : _a2.pause();
+    var _a6;
+    (_a6 = this.gateway) === null || _a6 === void 0 ? void 0 : _a6.pause();
     this.pendingGateways.forEach((bridge) => bridge.pause());
   }
   unPause() {
@@ -26014,8 +40031,8 @@ var BridgeProvider = class _BridgeProvider {
   }
   gatewayListener(bridgeIncomingMessage) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c;
-      const traceId = (_a2 = bridgeIncomingMessage.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b, _c;
+      const traceId = (_a6 = bridgeIncomingMessage.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       let walletMessage;
       try {
         walletMessage = JSON.parse(this.session.sessionCrypto.decrypt(Base64.decode(bridgeIncomingMessage.message).toUint8Array(), hexToByteArray(bridgeIncomingMessage.from)));
@@ -26078,7 +40095,7 @@ var BridgeProvider = class _BridgeProvider {
   }
   updateSession(connectEvent, walletPublicKey) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
+      var _a6;
       this.session = Object.assign(Object.assign({}, this.session), { walletPublicKey });
       const tonAddrItem = connectEvent.payload.items.find((item) => item.name === "ton_addr");
       const connectEventToSave = Object.assign(Object.assign({}, connectEvent), { payload: Object.assign(Object.assign({}, connectEvent.payload), { items: [tonAddrItem] }) });
@@ -26088,7 +40105,7 @@ var BridgeProvider = class _BridgeProvider {
         lastWalletEventId: connectEvent.id,
         connectEvent: connectEventToSave,
         nextRpcRequestId: 0,
-        walletAppName: (_a2 = this.identifyConnectedWallet(this.session.bridgeUrl, connectEvent.payload.device.appName)) !== null && _a2 !== void 0 ? _a2 : this.walletAppName
+        walletAppName: (_a6 = this.identifyConnectedWallet(this.session.bridgeUrl, connectEvent.payload.device.appName)) !== null && _a6 !== void 0 ? _a6 : this.walletAppName
       });
     });
   }
@@ -26100,8 +40117,8 @@ var BridgeProvider = class _BridgeProvider {
   }
   openGateways(sessionCrypto, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       if (Array.isArray(this.walletConnectionSource)) {
         this.pendingGateways.map((bridge) => bridge.close().catch());
         this.pendingGateways = this.walletConnectionSource.map((source) => {
@@ -26115,12 +40132,12 @@ var BridgeProvider = class _BridgeProvider {
         yield waitForSome(this.pendingGateways.map((bridge) => {
           const failedToConnect = new Promise((resolve) => bridge.setConnectFailureListener(resolve));
           const opened = callForSuccess((_options) => {
-            var _a3;
+            var _a7;
             if (!this.pendingGateways.some((item) => item === bridge)) {
               return Promise.resolve();
             }
             return bridge.registerSession({
-              openingDeadlineMS: (_a3 = options === null || options === void 0 ? void 0 : options.openingDeadlineMS) !== null && _a3 !== void 0 ? _a3 : this.defaultOpeningDeadlineMS,
+              openingDeadlineMS: (_a7 = options === null || options === void 0 ? void 0 : options.openingDeadlineMS) !== null && _a7 !== void 0 ? _a7 : this.defaultOpeningDeadlineMS,
               signal: _options.signal,
               traceId
             });
@@ -26147,8 +40164,8 @@ var BridgeProvider = class _BridgeProvider {
     });
   }
   closeGateways(options) {
-    var _a2;
-    (_a2 = this.gateway) === null || _a2 === void 0 ? void 0 : _a2.close();
+    var _a6;
+    (_a6 = this.gateway) === null || _a6 === void 0 ? void 0 : _a6.close();
     this.pendingGateways.filter((item) => item !== (options === null || options === void 0 ? void 0 : options.except)).forEach((bridge) => bridge.close());
     this.pendingGateways = [];
   }
@@ -26197,7 +40214,7 @@ function legacyWalletErrorFrom(reason, knownCodes) {
       return typeof message === "string" && CANONICAL_CODE.test(message) ? known({ code: Number(message), message }, knownCodes) : void 0;
     }
     return void 0;
-  } catch (_a2) {
+  } catch (_a6) {
     return void 0;
   }
 }
@@ -26222,7 +40239,7 @@ function isJSBridgeWithMetadata(value) {
       "about_url",
       "platforms"
     ]);
-  } catch (_a2) {
+  } catch (_a6) {
     return false;
   }
 }
@@ -26243,16 +40260,16 @@ var InMemoryStorage = class _InMemoryStorage {
     this.storage = {};
   }
   getItem(key) {
-    var _a2;
-    return (_a2 = this.storage[key]) !== null && _a2 !== void 0 ? _a2 : null;
+    var _a6;
+    return (_a6 = this.storage[key]) !== null && _a6 !== void 0 ? _a6 : null;
   }
   key(index) {
-    var _a2;
+    var _a6;
     const keys = Object.keys(this.storage);
     if (index < 0 || index >= keys.length) {
       return null;
     }
-    return (_a2 = keys[index]) !== null && _a2 !== void 0 ? _a2 : null;
+    return (_a6 = keys[index]) !== null && _a6 !== void 0 ? _a6 : null;
   }
   removeItem(key) {
     delete this.storage[key];
@@ -26274,16 +40291,16 @@ function getDocument() {
   return document;
 }
 function getWebPageManifest() {
-  var _a2;
-  const origin = (_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.location.origin;
+  var _a6;
+  const origin = (_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.location.origin;
   if (origin) {
     return origin + "/tonconnect-manifest.json";
   }
   return "";
 }
 function getOriginWithPath() {
-  var _a2, _b, _c, _d;
-  const origin = (_b = (_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.location) === null || _b === void 0 ? void 0 : _b.origin;
+  var _a6, _b, _c, _d;
+  const origin = (_b = (_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.location) === null || _b === void 0 ? void 0 : _b.origin;
   const path = (_d = (_c = getWindow()) === null || _c === void 0 ? void 0 : _c.location) === null || _d === void 0 ? void 0 : _d.pathname;
   if (origin && path) {
     return origin + path;
@@ -26302,7 +40319,7 @@ function tryGetLocalStorage() {
 function isLocalStorageAvailable() {
   try {
     return typeof localStorage !== "undefined";
-  } catch (_a2) {
+  } catch (_a6) {
     return false;
   }
 }
@@ -26316,7 +40333,7 @@ function getDomain() {
     } else {
       return null;
     }
-  } catch (_a2) {
+  } catch (_a6) {
     return null;
   }
 }
@@ -26327,7 +40344,7 @@ function getWindowEntries() {
   }
   try {
     return Object.entries(window2);
-  } catch (_a2) {
+  } catch (_a6) {
     return [];
   }
 }
@@ -26350,41 +40367,41 @@ function toUserFriendlyAddress(hexAddress, testOnly = false) {
   let addressBase64 = Base64.encode(addressWithChecksum);
   return addressBase64.replace(/\+/g, "-").replace(/\//g, "_");
 }
-function isValidUserFriendlyAddress(address) {
+function isValidUserFriendlyAddress(address4) {
   try {
-    parseUserFriendlyAddress(address);
+    parseUserFriendlyAddress(address4);
     return true;
-  } catch (_a2) {
+  } catch (_a6) {
     return false;
   }
 }
-function isValidRawAddress(address) {
+function isValidRawAddress(address4) {
   try {
-    parseHexAddress(address);
+    parseHexAddress(address4);
     return true;
-  } catch (_a2) {
+  } catch (_a6) {
     return false;
   }
 }
 function toRawAddress({ wc, hex }) {
   return `${wc}:${hex}`;
 }
-function parseUserFriendlyAddress(address) {
-  const base64 = address.replace(/-/g, "+").replace(/_/g, "/");
+function parseUserFriendlyAddress(address4) {
+  const base64 = address4.replace(/-/g, "+").replace(/_/g, "/");
   let decoded;
   try {
     decoded = Base64.decode(base64).toUint8Array();
-  } catch (_a2) {
-    throw new WrongAddressError(`Invalid base64 encoding in address: ${address}`);
+  } catch (_a6) {
+    throw new WrongAddressError(`Invalid base64 encoding in address: ${address4}`);
   }
   if (decoded.length !== 36) {
-    throw new WrongAddressError(`Invalid address length: ${address}`);
+    throw new WrongAddressError(`Invalid address length: ${address4}`);
   }
   const addr = decoded.slice(0, 34);
   const checksum = decoded.slice(34, 36);
   const calculatedChecksum = crc16(addr);
   if (!checksum.every((byte, i2) => byte === calculatedChecksum[i2])) {
-    throw new WrongAddressError(`Invalid checksum in address: ${address}`);
+    throw new WrongAddressError(`Invalid checksum in address: ${address4}`);
   }
   let tag = addr[0];
   let isTestOnly = false;
@@ -26982,7 +40999,7 @@ function validateTonProofItemReply(data) {
       if (actualLength !== domain.lengthBytes) {
         return "'proof.domain.lengthBytes' does not match 'proof.domain.value'";
       }
-    } catch (_a2) {
+    } catch (_a6) {
     }
     if (!isValidString(proof.payload)) {
       return "Invalid 'proof.payload'";
@@ -27064,7 +41081,7 @@ function walletResponseFrom(value) {
     }
     const result = value.result;
     return result === void 0 || result === null ? void 0 : Object.assign(Object.assign({}, value), { result });
-  } catch (_a2) {
+  } catch (_a6) {
     return void 0;
   }
 }
@@ -27082,7 +41099,7 @@ function connectEventFrom(value) {
       return payload ? Object.assign(Object.assign({}, value), { payload }) : void 0;
     }
     return void 0;
-  } catch (_a2) {
+  } catch (_a6) {
     return void 0;
   }
 }
@@ -27149,8 +41166,8 @@ var InjectedProvider = class _InjectedProvider {
   }
   restoreConnection(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b, _c, _d;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       try {
         logDebug(`Injected Provider restoring connection...`);
         (_b = this.analytics) === null || _b === void 0 ? void 0 : _b.emitJsBridgeCall({
@@ -27198,8 +41215,8 @@ var InjectedProvider = class _InjectedProvider {
   }
   disconnect(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       return new Promise((resolve, reject) => {
         let finalized = false;
         const finalize = () => {
@@ -27228,10 +41245,10 @@ var InjectedProvider = class _InjectedProvider {
     });
   }
   closeAllListeners() {
-    var _a2;
+    var _a6;
     this.listenSubscriptions = false;
     this.listeners = [];
-    (_a2 = this.unsubscribeCallback) === null || _a2 === void 0 ? void 0 : _a2.call(this);
+    (_a6 = this.unsubscribeCallback) === null || _a6 === void 0 ? void 0 : _a6.call(this);
   }
   listen(eventsCallback) {
     this.listeners.push(eventsCallback);
@@ -27239,7 +41256,7 @@ var InjectedProvider = class _InjectedProvider {
   }
   sendRequest(request, optionsOrOnRequestSent) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c;
+      var _a6, _b, _c;
       const options = {};
       if (typeof optionsOrOnRequestSent === "function") {
         options.onRequestSent = optionsOrOnRequestSent;
@@ -27248,7 +41265,7 @@ var InjectedProvider = class _InjectedProvider {
         options.onRequestSent = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.onRequestSent;
         options.signal = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.signal;
         options.attempts = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.attempts;
-        options.traceId = (_a2 = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+        options.traceId = (_a6 = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       }
       let id;
       let pending;
@@ -27266,10 +41283,10 @@ var InjectedProvider = class _InjectedProvider {
         });
       }
       const settled = pending.then((answer) => {
-        var _a3, _b2;
+        var _a7, _b2;
         const response = walletResponseFrom(answer);
         if (!response) {
-          (_a3 = this.analytics) === null || _a3 === void 0 ? void 0 : _a3.emitJsBridgeError({
+          (_a7 = this.analytics) === null || _a7 === void 0 ? void 0 : _a7.emitJsBridgeError({
             js_bridge_method: "send",
             error_message: describeRejection(answer)
           });
@@ -27281,8 +41298,8 @@ var InjectedProvider = class _InjectedProvider {
         logDebug("Wallet message received:", answer);
         return response;
       }, (reason) => {
-        var _a3;
-        (_a3 = this.analytics) === null || _a3 === void 0 ? void 0 : _a3.emitJsBridgeError({
+        var _a7;
+        (_a7 = this.analytics) === null || _a7 === void 0 ? void 0 : _a7.emitJsBridgeError({
           js_bridge_method: "send",
           error_message: describeRejection(reason)
         });
@@ -27306,8 +41323,8 @@ var InjectedProvider = class _InjectedProvider {
   }
   _connect(protocolVersion, message, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d, _e;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b, _c, _d, _e;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       let answer;
       try {
         logDebug(`Injected Provider connect request: protocolVersion: ${protocolVersion}, message:`, message);
@@ -27391,9 +41408,9 @@ var InjectedProvider = class _InjectedProvider {
     this.listeners.forEach((listener) => listener(Object.assign(Object.assign({}, connectEventError), { traceId })));
   }
   makeSubscriptions(options) {
-    var _a2, _b, _c;
+    var _a6, _b, _c;
     this.listenSubscriptions = true;
-    (_a2 = this.analytics) === null || _a2 === void 0 ? void 0 : _a2.emitJsBridgeCall({
+    (_a6 = this.analytics) === null || _a6 === void 0 ? void 0 : _a6.emitJsBridgeCall({
       js_bridge_method: "listen",
       trace_id: options.traceId
     });
@@ -27419,12 +41436,12 @@ var InjectedProvider = class _InjectedProvider {
     }
   }
   onWalletEvent(e2) {
-    var _a2;
+    var _a6;
     logDebug("Wallet message received:", e2);
     if (typeof e2 !== "object" || e2 === null) {
       return;
     }
-    const traceId = (_a2 = e2.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+    const traceId = (_a6 = e2.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
     if (this.listenSubscriptions) {
       try {
         this.emitWalletEvent(e2, traceId);
@@ -27448,7 +41465,7 @@ InjectedProvider.window = getWindow();
 function describeRejection(reason) {
   try {
     return String(reason);
-  } catch (_a2) {
+  } catch (_a6) {
     try {
       return Object.prototype.toString.call(reason);
     } catch (_b) {
@@ -28528,13 +42545,13 @@ function isQaModeEnabled() {
 }
 var WalletsListManager = class {
   constructor(options) {
-    var _a2;
+    var _a6;
     this.walletsListDTOCache = null;
     this.walletsListDTOCacheCreationTimestamp = null;
     if (isQaModeEnabled()) {
       this.walletsListSource = "https://raw.githubusercontent.com/ton-connect/wallets-list-staging/refs/heads/main/wallets-v2.json";
     } else {
-      this.walletsListSource = (_a2 = options === null || options === void 0 ? void 0 : options.walletsListSource) !== null && _a2 !== void 0 ? _a2 : "https://config.ton.org/wallets-v2.json";
+      this.walletsListSource = (_a6 = options === null || options === void 0 ? void 0 : options.walletsListSource) !== null && _a6 !== void 0 ? _a6 : "https://config.ton.org/wallets-v2.json";
     }
     this.cacheTTLMs = options === null || options === void 0 ? void 0 : options.cacheTTLMs;
     this.onDownloadDurationMeasured = options === null || options === void 0 ? void 0 : options.onDownloadDurationMeasured;
@@ -28587,7 +42604,7 @@ var WalletsListManager = class {
   }
   fetchWalletsListFromSource() {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b;
+      var _a6, _b;
       let walletsList = [];
       const startTime = performance.now();
       try {
@@ -28603,7 +42620,7 @@ var WalletsListManager = class {
         }
         const endTime = performance.now();
         const duration = Math.round(endTime - startTime);
-        (_a2 = this.onDownloadDurationMeasured) === null || _a2 === void 0 ? void 0 : _a2.call(this, duration);
+        (_a6 = this.onDownloadDurationMeasured) === null || _a6 === void 0 ? void 0 : _a6.call(this, duration);
       } catch (e2) {
         logError(e2);
         walletsList = FALLBACK_WALLETS_LIST;
@@ -28702,7 +42719,7 @@ var WalletsListManager = class {
   }
 };
 function checkSendTransactionSupport(features, options) {
-  var _a2;
+  var _a6;
   const supportsDeprecatedSendTransactionFeature = features.includes("SendTransaction");
   const sendTransactionFeature = findFeature(features, "SendTransaction");
   const requiredFeature = {
@@ -28724,7 +42741,7 @@ function checkSendTransactionSupport(features, options) {
       });
     }
   }
-  if ((_a2 = options.requiredItemTypes) === null || _a2 === void 0 ? void 0 : _a2.length) {
+  if ((_a6 = options.requiredItemTypes) === null || _a6 === void 0 ? void 0 : _a6.length) {
     if (!(sendTransactionFeature === null || sendTransactionFeature === void 0 ? void 0 : sendTransactionFeature.itemTypes)) {
       throw new WalletNotSupportFeatureError(`Wallet doesn't support structured items in SendTransaction.`, {
         cause: {
@@ -28775,7 +42792,7 @@ function checkSignDataSupport(features, options) {
   }
 }
 function checkSignMessageSupport(features, options) {
-  var _a2;
+  var _a6;
   const signMessageFeature = findFeature(features, "SignMessage");
   const requiredFeature = {
     minMessages: options.requiredMessagesNumber,
@@ -28794,7 +42811,7 @@ function checkSignMessageSupport(features, options) {
       }
     });
   }
-  if ((_a2 = options.requiredItemTypes) === null || _a2 === void 0 ? void 0 : _a2.length) {
+  if ((_a6 = options.requiredItemTypes) === null || _a6 === void 0 ? void 0 : _a6.length) {
     if (!signMessageFeature.itemTypes) {
       throw new WalletNotSupportFeatureError(`Wallet doesn't support structured items in SignMessage.`, {
         cause: {
@@ -28867,17 +42884,17 @@ function findFeature(features, requiredFeatureName) {
   return features.find((f) => f && typeof f === "object" && f.name === requiredFeatureName);
 }
 function checkSendTransaction(feature, requiredFeature) {
-  var _a2;
+  var _a6;
   const correctMessagesNumber = requiredFeature.minMessages === void 0 || requiredFeature.minMessages <= feature.maxMessages;
   const correctExtraCurrency = !requiredFeature.extraCurrencyRequired || feature.extraCurrencySupported;
-  const correctItemTypes = !((_a2 = requiredFeature.itemTypes) === null || _a2 === void 0 ? void 0 : _a2.length) || feature.itemTypes && requiredFeature.itemTypes.every((t2) => feature.itemTypes.includes(t2));
+  const correctItemTypes = !((_a6 = requiredFeature.itemTypes) === null || _a6 === void 0 ? void 0 : _a6.length) || feature.itemTypes && requiredFeature.itemTypes.every((t2) => feature.itemTypes.includes(t2));
   return !!(correctMessagesNumber && correctExtraCurrency && correctItemTypes);
 }
 function checkSignMessage(feature, requiredFeature) {
-  var _a2;
+  var _a6;
   const correctMessagesNumber = requiredFeature.minMessages === void 0 || requiredFeature.minMessages <= feature.maxMessages;
   const correctExtraCurrency = !requiredFeature.extraCurrencyRequired || feature.extraCurrencySupported;
-  const correctItemTypes = !((_a2 = requiredFeature.itemTypes) === null || _a2 === void 0 ? void 0 : _a2.length) || feature.itemTypes && requiredFeature.itemTypes.every((t2) => feature.itemTypes.includes(t2));
+  const correctItemTypes = !((_a6 = requiredFeature.itemTypes) === null || _a6 === void 0 ? void 0 : _a6.length) || feature.itemTypes && requiredFeature.itemTypes.every((t2) => feature.itemTypes.includes(t2));
   return !!(correctMessagesNumber && correctExtraCurrency && correctItemTypes);
 }
 function checkSignData(feature, requiredFeature) {
@@ -28901,8 +42918,8 @@ function createVersionInfo(version) {
   };
 }
 function createConnectionInfo(version, wallet2, sessionInfo) {
-  var _a2, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
-  const isTonProof = ((_a2 = wallet2 === null || wallet2 === void 0 ? void 0 : wallet2.connectItems) === null || _a2 === void 0 ? void 0 : _a2.tonProof) && "proof" in wallet2.connectItems.tonProof;
+  var _a6, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+  const isTonProof = ((_a6 = wallet2 === null || wallet2 === void 0 ? void 0 : wallet2.connectItems) === null || _a6 === void 0 ? void 0 : _a6.tonProof) && "proof" in wallet2.connectItems.tonProof;
   const authType = isTonProof ? "ton_proof" : "ton_addr";
   return {
     wallet_address: (_c = (_b = wallet2 === null || wallet2 === void 0 ? void 0 : wallet2.account) === null || _b === void 0 ? void 0 : _b.address) !== null && _c !== void 0 ? _c : null,
@@ -28944,14 +42961,14 @@ function createConnectionCompletedEvent(version, wallet2, sessionInfo, traceId, 
   return Object.assign({ type: "connection-completed", is_success: true, is_restore: !!isRestore, trace_id: traceId !== null && traceId !== void 0 ? traceId : null }, createConnectionInfo(version, wallet2, sessionInfo));
 }
 function createConnectionErrorEvent(version, error_message, errorCode, sessionInfo, traceId) {
-  var _a2, _b;
+  var _a6, _b;
   return {
     type: "connection-error",
     is_success: false,
     error_message,
     error_code: errorCode !== null && errorCode !== void 0 ? errorCode : null,
     trace_id: traceId !== null && traceId !== void 0 ? traceId : null,
-    custom_data: Object.assign({ client_id: (_a2 = sessionInfo === null || sessionInfo === void 0 ? void 0 : sessionInfo.clientId) !== null && _a2 !== void 0 ? _a2 : null, wallet_id: (_b = sessionInfo === null || sessionInfo === void 0 ? void 0 : sessionInfo.walletId) !== null && _b !== void 0 ? _b : null }, createVersionInfo(version))
+    custom_data: Object.assign({ client_id: (_a6 = sessionInfo === null || sessionInfo === void 0 ? void 0 : sessionInfo.clientId) !== null && _a6 !== void 0 ? _a6 : null, wallet_id: (_b = sessionInfo === null || sessionInfo === void 0 ? void 0 : sessionInfo.walletId) !== null && _b !== void 0 ? _b : null }, createVersionInfo(version))
   };
 }
 function createConnectionRestoringStartedEvent(version, traceId) {
@@ -28974,28 +42991,28 @@ function createConnectionRestoringErrorEvent(version, errorMessage, traceId) {
   };
 }
 function createTransactionInfo(wallet2, transaction) {
-  var _a2, _b, _c, _d;
+  var _a6, _b, _c, _d;
   return {
-    valid_until: (_a2 = String(transaction.validUntil)) !== null && _a2 !== void 0 ? _a2 : null,
+    valid_until: (_a6 = String(transaction.validUntil)) !== null && _a6 !== void 0 ? _a6 : null,
     from: (_d = (_b = transaction.from) !== null && _b !== void 0 ? _b : (_c = wallet2 === null || wallet2 === void 0 ? void 0 : wallet2.account) === null || _c === void 0 ? void 0 : _c.address) !== null && _d !== void 0 ? _d : null,
     messages: hasMessages(transaction) ? transaction.messages.map((message) => {
-      var _a3, _b2;
+      var _a7, _b2;
       return {
-        address: (_a3 = message.address) !== null && _a3 !== void 0 ? _a3 : null,
+        address: (_a7 = message.address) !== null && _a7 !== void 0 ? _a7 : null,
         amount: (_b2 = message.amount) !== null && _b2 !== void 0 ? _b2 : null
       };
     }) : []
   };
 }
 function createTransactionFullInfo(wallet2, transaction) {
-  var _a2, _b, _c, _d;
+  var _a6, _b, _c, _d;
   return {
-    valid_until: (_a2 = String(transaction.validUntil)) !== null && _a2 !== void 0 ? _a2 : null,
+    valid_until: (_a6 = String(transaction.validUntil)) !== null && _a6 !== void 0 ? _a6 : null,
     from: (_d = (_b = transaction.from) !== null && _b !== void 0 ? _b : (_c = wallet2 === null || wallet2 === void 0 ? void 0 : wallet2.account) === null || _c === void 0 ? void 0 : _c.address) !== null && _d !== void 0 ? _d : null,
     messages: hasMessages(transaction) ? transaction.messages.map((message) => {
-      var _a3, _b2, _c2, _d2;
+      var _a7, _b2, _c2, _d2;
       return {
-        address: (_a3 = message.address) !== null && _a3 !== void 0 ? _a3 : null,
+        address: (_a7 = message.address) !== null && _a7 !== void 0 ? _a7 : null,
         amount: (_b2 = message.amount) !== null && _b2 !== void 0 ? _b2 : null,
         payload: (_c2 = message.payload) !== null && _c2 !== void 0 ? _c2 : null,
         state_init: (_d2 = message.stateInit) !== null && _d2 !== void 0 ? _d2 : null
@@ -29034,7 +43051,7 @@ function createWalletModalOpenedEvent(version, visibleWallets, clientId, traceId
   };
 }
 function createSelectedWalletEvent(version, visibleWallets, lastSelectedWallet, walletsMenu, redirectLink, redirectLinkType, clientId, traceId) {
-  var _a2;
+  var _a6;
   let walletRedirectMethod = redirectLinkType;
   if (!walletRedirectMethod && redirectLink) {
     walletRedirectMethod = isTelegramUrl(redirectLink) ? "tg_link" : "external_link";
@@ -29048,7 +43065,7 @@ function createSelectedWalletEvent(version, visibleWallets, lastSelectedWallet, 
     trace_id: traceId !== null && traceId !== void 0 ? traceId : null,
     wallet_redirect_method: walletRedirectMethod,
     wallet_redirect_link: redirectLink || void 0,
-    wallet_type: (_a2 = lastSelectedWallet === null || lastSelectedWallet === void 0 ? void 0 : lastSelectedWallet.appName) !== null && _a2 !== void 0 ? _a2 : null
+    wallet_type: (_a6 = lastSelectedWallet === null || lastSelectedWallet === void 0 ? void 0 : lastSelectedWallet.appName) !== null && _a6 !== void 0 ? _a6 : null
   };
 }
 function createWalletPreselectedEvent(version, walletAppName, surface, selectionSource, traceId) {
@@ -29360,13 +43377,13 @@ function getDynamicConnectionMetrics() {
 }
 var AnalyticsManager = class _AnalyticsManager {
   constructor(options = {}) {
-    var _a2, _b, _c, _d, _e, _f;
+    var _a6, _b, _c, _d, _e, _f;
     this.events = [];
     this.timeoutId = null;
     this.isProcessing = false;
     this.backoff = 1;
     this.shouldSend = true;
-    this.batchTimeoutMs = (_a2 = options.batchTimeoutMs) !== null && _a2 !== void 0 ? _a2 : 2e3;
+    this.batchTimeoutMs = (_a6 = options.batchTimeoutMs) !== null && _a6 !== void 0 ? _a6 : 2e3;
     this.currentBatchTimeoutMs = this.batchTimeoutMs;
     this.maxBatchSize = (_b = options.maxBatchSize) !== null && _b !== void 0 ? _b : 100;
     this.analyticsUrl = (_c = options.analyticsUrl) !== null && _c !== void 0 ? _c : "https://analytics.ton.org/events";
@@ -29394,11 +43411,11 @@ var AnalyticsManager = class _AnalyticsManager {
     });
   }
   emit(event) {
-    var _a2;
+    var _a6;
     if (this.mode === "off") {
       return;
     }
-    const traceId = (_a2 = event.trace_id) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+    const traceId = (_a6 = event.trace_id) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
     const dynamicMetrics = getDynamicConnectionMetrics();
     const enhancedEvent = Object.assign(Object.assign(Object.assign(Object.assign({}, this.baseEvent), dynamicMetrics), event), { event_id: UUIDv7(), client_timestamp: Math.floor(Date.now() / 1e3), trace_id: traceId });
     const filteredEvent = this.mode === "telemetry" ? this.filterFullModeFields(enhancedEvent) : enhancedEvent;
@@ -29584,9 +43601,9 @@ var BrowserEventDispatcher = class {
    */
   dispatchEvent(eventName, eventDetails) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
+      var _a6;
       const event = new CustomEvent(eventName, { detail: eventDetails });
-      (_a2 = this.window) === null || _a2 === void 0 ? void 0 : _a2.dispatchEvent(event);
+      (_a6 = this.window) === null || _a6 === void 0 ? void 0 : _a6.dispatchEvent(event);
     });
   }
   /**
@@ -29598,11 +43615,11 @@ var BrowserEventDispatcher = class {
    */
   addEventListener(eventName, listener, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2;
-      (_a2 = this.window) === null || _a2 === void 0 ? void 0 : _a2.addEventListener(eventName, listener, options);
+      var _a6;
+      (_a6 = this.window) === null || _a6 === void 0 ? void 0 : _a6.addEventListener(eventName, listener, options);
       return () => {
-        var _a3;
-        return (_a3 = this.window) === null || _a3 === void 0 ? void 0 : _a3.removeEventListener(eventName, listener);
+        var _a7;
+        return (_a7 = this.window) === null || _a7 === void 0 ? void 0 : _a7.removeEventListener(eventName, listener);
       };
     });
   }
@@ -29614,10 +43631,10 @@ function buildVersionInfo(version) {
   };
 }
 function buildTonConnectEvent(detail) {
-  var _a2, _b, _c, _d, _e, _f, _g, _h;
+  var _a6, _b, _c, _d, _e, _f, _g, _h;
   return {
     versions: buildVersionInfo(detail.custom_data),
-    network_id: (_a2 = detail.custom_data.chain_id) !== null && _a2 !== void 0 ? _a2 : "",
+    network_id: (_a6 = detail.custom_data.chain_id) !== null && _a6 !== void 0 ? _a6 : "",
     client_id: (_b = detail.custom_data.client_id) !== null && _b !== void 0 ? _b : "",
     wallet_id: (_c = detail.custom_data.wallet_id) !== null && _c !== void 0 ? _c : "",
     wallet_address: (_d = detail.wallet_address) !== null && _d !== void 0 ? _d : "",
@@ -29629,24 +43646,24 @@ function buildTonConnectEvent(detail) {
 }
 function bindEventsTo(eventDispatcher, analytics) {
   eventDispatcher.addEventListener("ton-connect-ui-wallet-modal-opened", (event) => {
-    var _a2;
+    var _a6;
     const { detail } = event;
     analytics.emitConnectionStarted({
       client_id: detail.client_id || "",
       versions: buildVersionInfo(detail.custom_data),
       main_screen: detail.visible_wallets,
-      trace_id: (_a2 = detail.trace_id) !== null && _a2 !== void 0 ? _a2 : void 0
+      trace_id: (_a6 = detail.trace_id) !== null && _a6 !== void 0 ? _a6 : void 0
     });
   });
   eventDispatcher.addEventListener("ton-connect-ui-selected-wallet", (event) => {
-    var _a2, _b;
+    var _a6, _b;
     const { detail } = event;
     analytics.emitConnectionSelectedWallet({
       client_id: detail.client_id || "",
       versions: buildVersionInfo(detail.custom_data),
       main_screen: detail.visible_wallets,
       wallets_menu: detail.wallets_menu,
-      trace_id: (_a2 = detail.trace_id) !== null && _a2 !== void 0 ? _a2 : void 0,
+      trace_id: (_a6 = detail.trace_id) !== null && _a6 !== void 0 ? _a6 : void 0,
       wallet_app_name: (_b = detail.wallet_type) !== null && _b !== void 0 ? _b : "",
       wallet_redirect_method: detail.wallet_redirect_method,
       wallet_redirect_link: detail.wallet_redirect_link
@@ -29674,27 +43691,27 @@ function bindEventsTo(eventDispatcher, analytics) {
     });
   });
   const forwardConnectionInitiated = (event) => {
-    var _a2;
+    var _a6;
     const { detail } = event;
     analytics.emitConnectionInitiated({
       versions: buildVersionInfo(detail.custom_data),
       connection_source_kind: detail.connection_source_kind,
       bridge_key: detail.bridge_key,
       bridge_url: detail.bridge_url,
-      trace_id: (_a2 = detail.trace_id) !== null && _a2 !== void 0 ? _a2 : void 0
+      trace_id: (_a6 = detail.trace_id) !== null && _a6 !== void 0 ? _a6 : void 0
     });
   };
   eventDispatcher.addEventListener("ton-connect-connection-initiated", forwardConnectionInitiated);
   eventDispatcher.addEventListener("ton-connect-ui-connection-initiated", forwardConnectionInitiated);
   eventDispatcher.addEventListener("ton-connect-connection-link-generated", (event) => {
-    var _a2;
+    var _a6;
     const { detail } = event;
     analytics.emitConnectionLinkGenerated({
       versions: buildVersionInfo(detail.custom_data),
       connection_source_kind: detail.connection_source_kind,
       bridge_key: detail.bridge_key,
       bridge_url: detail.bridge_url,
-      trace_id: (_a2 = detail.trace_id) !== null && _a2 !== void 0 ? _a2 : void 0
+      trace_id: (_a6 = detail.trace_id) !== null && _a6 !== void 0 ? _a6 : void 0
     });
   });
   eventDispatcher.addEventListener("ton-connect-connection-completed", (event) => {
@@ -29702,12 +43719,12 @@ function bindEventsTo(eventDispatcher, analytics) {
     analytics.emitConnectionCompleted(Object.assign(Object.assign({}, buildTonConnectEvent(detail)), { is_restore: detail.is_restore }));
   });
   eventDispatcher.addEventListener("ton-connect-connection-error", (event) => {
-    var _a2, _b;
+    var _a6, _b;
     const { detail } = event;
     analytics.emitConnectionError({
       client_id: detail.custom_data.client_id || "",
       wallet_id: detail.custom_data.wallet_id || "",
-      error_code: (_a2 = detail.error_code) !== null && _a2 !== void 0 ? _a2 : 0,
+      error_code: (_a6 = detail.error_code) !== null && _a6 !== void 0 ? _a6 : 0,
       error_message: detail.error_message,
       trace_id: (_b = detail.trace_id) !== null && _b !== void 0 ? _b : void 0
     });
@@ -29725,17 +43742,17 @@ function bindEventsTo(eventDispatcher, analytics) {
     analytics.emitTransactionSigned(Object.assign(Object.assign({}, buildTonConnectEvent(detail)), { signed_boc: event.detail.signed_transaction }));
   });
   eventDispatcher.addEventListener("ton-connect-transaction-signing-failed", (event) => {
-    var _a2;
+    var _a6;
     const { detail } = event;
     analytics.emitTransactionSigningFailed(Object.assign(Object.assign({}, buildTonConnectEvent(detail)), { valid_until: Number(detail.valid_until), messages: detail.messages.map((message) => {
-      var _a3, _b, _c, _d;
+      var _a7, _b, _c, _d;
       return {
-        address: (_a3 = message.address) !== null && _a3 !== void 0 ? _a3 : "",
+        address: (_a7 = message.address) !== null && _a7 !== void 0 ? _a7 : "",
         amount: (_b = message.amount) !== null && _b !== void 0 ? _b : "",
         payload: (_c = message.payload) !== null && _c !== void 0 ? _c : "",
         state_init: (_d = message.state_init) !== null && _d !== void 0 ? _d : ""
       };
-    }), error_message: detail.error_message, error_code: (_a2 = detail.error_code) !== null && _a2 !== void 0 ? _a2 : 0 }));
+    }), error_message: detail.error_message, error_code: (_a6 = detail.error_code) !== null && _a6 !== void 0 ? _a6 : 0 }));
   });
   eventDispatcher.addEventListener("ton-connect-sign-data-request-initiated", (event) => {
     const { detail } = event;
@@ -29746,7 +43763,7 @@ function bindEventsTo(eventDispatcher, analytics) {
     analytics === null || analytics === void 0 ? void 0 : analytics.emitSignDataRequestCompleted(buildTonConnectEvent(detail));
   });
   eventDispatcher.addEventListener("ton-connect-sign-data-request-failed", (event) => {
-    var _a2;
+    var _a6;
     const { detail } = event;
     let signDataValue = "";
     let signDataSchema = void 0;
@@ -29760,7 +43777,7 @@ function bindEventsTo(eventDispatcher, analytics) {
     if (detail.data.type === "binary") {
       signDataValue = detail.data.bytes;
     }
-    analytics === null || analytics === void 0 ? void 0 : analytics.emitSignDataRequestFailed(Object.assign(Object.assign({}, buildTonConnectEvent(detail)), { sign_data_type: detail.data.type, sign_data_value: signDataValue, sign_data_schema: signDataSchema, error_code: (_a2 = detail.error_code) !== null && _a2 !== void 0 ? _a2 : 0, error_message: detail.error_message }));
+    analytics === null || analytics === void 0 ? void 0 : analytics.emitSignDataRequestFailed(Object.assign(Object.assign({}, buildTonConnectEvent(detail)), { sign_data_type: detail.data.type, sign_data_value: signDataValue, sign_data_schema: signDataSchema, error_code: (_a6 = detail.error_code) !== null && _a6 !== void 0 ? _a6 : 0, error_message: detail.error_message }));
   });
 }
 var LAUNCH_PARAMS_STORAGE_KEY = "ton-connect-session_storage_launchParams";
@@ -29808,9 +43825,9 @@ function urlParseHashParams(locationHash) {
   return params;
 }
 function sessionStorageGet(key) {
-  var _a2, _b, _c;
+  var _a6, _b, _c;
   try {
-    return JSON.parse((_c = (_b = (_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.sessionStorage) === null || _b === void 0 ? void 0 : _b.getItem) === null || _c === void 0 ? void 0 : _c.call(_b, key));
+    return JSON.parse((_c = (_b = (_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.sessionStorage) === null || _b === void 0 ? void 0 : _b.getItem) === null || _c === void 0 ? void 0 : _c.call(_b, key));
   } catch (e2) {
   }
   return null;
@@ -29823,10 +43840,10 @@ function mergeMissing(target, source) {
   }
 }
 function readTappsParams() {
-  var _a2, _b, _c;
+  var _a6, _b, _c;
   let raw;
   try {
-    raw = (_c = (_b = (_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.sessionStorage) === null || _b === void 0 ? void 0 : _b.getItem) === null || _c === void 0 ? void 0 : _c.call(_b, "tapps/launchParams");
+    raw = (_c = (_b = (_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.sessionStorage) === null || _b === void 0 ? void 0 : _b.getItem) === null || _c === void 0 ? void 0 : _c.call(_b, "tapps/launchParams");
   } catch (e2) {
   }
   if (!raw) {
@@ -29843,18 +43860,18 @@ function readTappsParams() {
   return urlParseQueryString(raw);
 }
 function readHashParams() {
-  var _a2, _b, _c, _d;
+  var _a6, _b, _c, _d;
   try {
-    return urlParseHashParams((_d = (_c = (_b = (_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.location) === null || _b === void 0 ? void 0 : _b.hash) === null || _c === void 0 ? void 0 : _c.toString()) !== null && _d !== void 0 ? _d : "");
+    return urlParseHashParams((_d = (_c = (_b = (_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.location) === null || _b === void 0 ? void 0 : _b.hash) === null || _c === void 0 ? void 0 : _c.toString()) !== null && _d !== void 0 ? _d : "");
   } catch (e2) {
     return {};
   }
 }
 function readInitParams() {
-  var _a2, _b, _c, _d;
+  var _a6, _b, _c, _d;
   const initParams = readHashParams();
   mergeMissing(initParams, readTappsParams());
-  mergeMissing(initParams, (_a2 = sessionStorageGet("__telegram__initParams")) !== null && _a2 !== void 0 ? _a2 : {});
+  mergeMissing(initParams, (_a6 = sessionStorageGet("__telegram__initParams")) !== null && _a6 !== void 0 ? _a6 : {});
   mergeMissing(initParams, (_b = sessionStorageGet(LAUNCH_PARAMS_STORAGE_KEY)) !== null && _b !== void 0 ? _b : {});
   try {
     if (Object.keys(initParams).length > 0) {
@@ -29882,7 +43899,7 @@ function readTelegramUser(initParams) {
 }
 var cached;
 function detect() {
-  var _a2, _b, _c;
+  var _a6, _b, _c;
   if (cached) {
     return cached;
   }
@@ -29893,7 +43910,7 @@ function detect() {
     platform2 = initParams.tgWebAppPlatform;
   }
   if (platform2 === "unknown") {
-    platform2 = (_c = (_b = (_a2 = window2 === null || window2 === void 0 ? void 0 : window2.Telegram) === null || _a2 === void 0 ? void 0 : _a2.WebApp) === null || _b === void 0 ? void 0 : _b.platform) !== null && _c !== void 0 ? _c : "unknown";
+    platform2 = (_c = (_b = (_a6 = window2 === null || window2 === void 0 ? void 0 : window2.Telegram) === null || _a6 === void 0 ? void 0 : _a6.WebApp) === null || _b === void 0 ? void 0 : _b.platform) !== null && _c !== void 0 ? _c : "unknown";
   }
   let webAppVersion = "6.0";
   if (initParams.tgWebAppVersion) {
@@ -29913,12 +43930,12 @@ function isTmaPlatform(...platforms) {
   return platforms.includes(detect().platform);
 }
 function isInTMA() {
-  var _a2;
-  return detect().platform !== "unknown" || !!((_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.TelegramWebviewProxy);
+  var _a6;
+  return detect().platform !== "unknown" || !!((_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.TelegramWebviewProxy);
 }
 function isInTelegramBrowser() {
-  var _a2;
-  return (isInTMA() || !!((_a2 = getWindow()) === null || _a2 === void 0 ? void 0 : _a2.TelegramWebview)) && detect().platform === "unknown";
+  var _a6;
+  return (isInTMA() || !!((_a6 = getWindow()) === null || _a6 === void 0 ? void 0 : _a6.TelegramWebview)) && detect().platform === "unknown";
 }
 function getTmaWebAppVersion() {
   return detect().webAppVersion;
@@ -30012,8 +44029,8 @@ var WalletConnectProvider = class _WalletConnectProvider {
     });
   }
   connect(message, options) {
-    var _a2, _b;
-    const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+    var _a6, _b;
+    const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
     const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
     (_b = this.abortController) === null || _b === void 0 ? void 0 : _b.abort();
     this.abortController = abortController;
@@ -30025,9 +44042,9 @@ var WalletConnectProvider = class _WalletConnectProvider {
   }
   _connect(message, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b;
+      var _a6, _b;
       const connector = yield this.initialize();
-      if ((_a2 = options.signal) === null || _a2 === void 0 ? void 0 : _a2.aborted) {
+      if ((_a6 = options.signal) === null || _a6 === void 0 ? void 0 : _a6.aborted) {
         logDebug("WalletConnect connect aborted before start");
         this.clearAbortController(options.abortController);
         return;
@@ -30080,8 +44097,8 @@ var WalletConnectProvider = class _WalletConnectProvider {
   }
   restoreConnection(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
       (_b = this.abortController) === null || _b === void 0 ? void 0 : _b.abort();
       this.abortController = abortController;
@@ -30114,16 +44131,16 @@ var WalletConnectProvider = class _WalletConnectProvider {
     });
   }
   closeConnection() {
-    var _a2;
-    (_a2 = this.abortController) === null || _a2 === void 0 ? void 0 : _a2.abort();
+    var _a6;
+    (_a6 = this.abortController) === null || _a6 === void 0 ? void 0 : _a6.abort();
     this.abortController = void 0;
     void this.disconnect();
   }
   disconnect(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b;
+      var _a6, _b;
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
-      (_a2 = this.abortController) === null || _a2 === void 0 ? void 0 : _a2.abort();
+      (_a6 = this.abortController) === null || _a6 === void 0 ? void 0 : _a6.abort();
       this.abortController = abortController;
       if (abortController.signal.aborted) {
         return;
@@ -30143,7 +44160,7 @@ var WalletConnectProvider = class _WalletConnectProvider {
   }
   sendRequest(request, optionsOrOnRequestSent) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
+      var _a6, _b, _c, _d;
       if (!this.connector) {
         throw new TonConnectError("Wallet Connect not initialized");
       }
@@ -30156,7 +44173,7 @@ var WalletConnectProvider = class _WalletConnectProvider {
         options.attempts = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.attempts;
         options.traceId = optionsOrOnRequestSent === null || optionsOrOnRequestSent === void 0 ? void 0 : optionsOrOnRequestSent.traceId;
       }
-      (_a2 = options.traceId) !== null && _a2 !== void 0 ? _a2 : options.traceId = UUIDv7();
+      (_a6 = options.traceId) !== null && _a6 !== void 0 ? _a6 : options.traceId = UUIDv7();
       try {
         if ((_b = options.signal) === null || _b === void 0 ? void 0 : _b.aborted) {
           throw new TonConnectError("WalletConnect request aborted");
@@ -30255,8 +44272,8 @@ var WalletConnectProvider = class _WalletConnectProvider {
     return () => this.listeners = this.listeners.filter((listener) => listener !== callback);
   }
   buildTonProof(connector) {
-    var _a2, _b, _c;
-    const auth = (_a2 = connector.provider.session.authentication) === null || _a2 === void 0 ? void 0 : _a2[0];
+    var _a6, _b, _c;
+    const auth = (_a6 = connector.provider.session.authentication) === null || _a6 === void 0 ? void 0 : _a6[0];
     const iat = (_b = auth === null || auth === void 0 ? void 0 : auth.p) === null || _b === void 0 ? void 0 : _b.iat;
     const statement = (_c = auth === null || auth === void 0 ? void 0 : auth.p) === null || _c === void 0 ? void 0 : _c.statement;
     if (!iat || !statement) {
@@ -30278,8 +44295,8 @@ var WalletConnectProvider = class _WalletConnectProvider {
   }
   onConnect(connector, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
-      if ((_a2 = options.signal) === null || _a2 === void 0 ? void 0 : _a2.aborted) {
+      var _a6, _b, _c, _d;
+      if ((_a6 = options.signal) === null || _a6 === void 0 ? void 0 : _a6.aborted) {
         logDebug("WalletConnect onConnect aborted");
         return;
       }
@@ -30294,7 +44311,7 @@ var WalletConnectProvider = class _WalletConnectProvider {
         return;
       }
       const account = tonNamespace.accounts[0];
-      const [, network, address] = account.split(":", 3);
+      const [, network, address4] = account.split(":", 3);
       const publicKey = (_c = session.sessionProperties) === null || _c === void 0 ? void 0 : _c.ton_getPublicKey;
       if (!publicKey) {
         yield this.disconnectWithError({
@@ -30328,7 +44345,7 @@ var WalletConnectProvider = class _WalletConnectProvider {
         }
       }));
       const tonProof = (options === null || options === void 0 ? void 0 : options.includeTonProof) ? this.buildTonProof(connector) : void 0;
-      const parsedAddress = isValidUserFriendlyAddress(address) ? toRawAddress(parseUserFriendlyAddress(address)) : address;
+      const parsedAddress = isValidUserFriendlyAddress(address4) ? toRawAddress(parseUserFriendlyAddress(address4)) : address4;
       const features = this.buildFeatureList(tonNamespace.methods);
       const payload = {
         items: [
@@ -30550,8 +44567,8 @@ var TonConnect = class {
    * Current connected account or null if no account is connected.
    */
   get account() {
-    var _a2;
-    return ((_a2 = this._wallet) === null || _a2 === void 0 ? void 0 : _a2.account) || null;
+    var _a6;
+    return ((_a6 = this._wallet) === null || _a6 === void 0 ? void 0 : _a6.account) || null;
   }
   /**
    * Current connected wallet or null if no account is connected.
@@ -30572,7 +44589,7 @@ var TonConnect = class {
    *         `window.location.origin` is not available.
    */
   constructor(options) {
-    var _a2, _b, _c;
+    var _a6, _b, _c;
     this._wallet = null;
     this.provider = null;
     this.statusChangeSubscriptions = [];
@@ -30583,13 +44600,13 @@ var TonConnect = class {
       storage: (options === null || options === void 0 ? void 0 : options.storage) || new DefaultStorage()
     };
     this.walletsRequiredFeatures = options === null || options === void 0 ? void 0 : options.walletsRequiredFeatures;
-    this.environment = (_a2 = options === null || options === void 0 ? void 0 : options.environment) !== null && _a2 !== void 0 ? _a2 : new DefaultEnvironment();
+    this.environment = (_a6 = options === null || options === void 0 ? void 0 : options.environment) !== null && _a6 !== void 0 ? _a6 : new DefaultEnvironment();
     this.walletsList = new WalletsListManager({
       walletsListSource: options === null || options === void 0 ? void 0 : options.walletsListSource,
       cacheTTLMs: options === null || options === void 0 ? void 0 : options.walletsListCacheTTLMs,
       onDownloadDurationMeasured: (duration) => {
-        var _a3;
-        (_a3 = this.analytics) === null || _a3 === void 0 ? void 0 : _a3.setWalletListDownloadDuration(duration);
+        var _a7;
+        (_a7 = this.analytics) === null || _a7 === void 0 ? void 0 : _a7.setWalletListDownloadDuration(duration);
       }
     });
     const eventDispatcher = (_b = options === null || options === void 0 ? void 0 : options.eventDispatcher) !== null && _b !== void 0 ? _b : new BrowserEventDispatcher();
@@ -30633,7 +44650,7 @@ var TonConnect = class {
   }
   // eslint-disable-next-line complexity
   connect(wallet2, requestOrOptions, additionalOptions) {
-    var _a2, _b, _c, _d;
+    var _a6, _b, _c, _d;
     const options = Object.assign({}, additionalOptions);
     if (typeof requestOrOptions === "object" && requestOrOptions !== null) {
       if ("tonProof" in requestOrOptions) {
@@ -30667,7 +44684,7 @@ var TonConnect = class {
       throw new WalletAlreadyConnectedError();
     }
     const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
-    (_a2 = this.abortController) === null || _a2 === void 0 ? void 0 : _a2.abort();
+    (_a6 = this.abortController) === null || _a6 === void 0 ? void 0 : _a6.abort();
     this.abortController = abortController;
     if (abortController.signal.aborted) {
       throw new TonConnectError("Connection was aborted");
@@ -30675,8 +44692,8 @@ var TonConnect = class {
     (_b = this.provider) === null || _b === void 0 ? void 0 : _b.closeConnection();
     this.provider = this.createProvider(wallet2);
     abortController.signal.addEventListener("abort", () => {
-      var _a3;
-      (_a3 = this.provider) === null || _a3 === void 0 ? void 0 : _a3.closeConnection();
+      var _a7;
+      (_a7 = this.provider) === null || _a7 === void 0 ? void 0 : _a7.closeConnection();
       this.provider = null;
     });
     const traceId = (_c = options === null || options === void 0 ? void 0 : options.traceId) !== null && _c !== void 0 ? _c : UUIDv7();
@@ -30705,8 +44722,8 @@ var TonConnect = class {
    */
   restoreConnection(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c;
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      var _a6, _b, _c;
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       this.tracker.trackConnectionRestoringStarted(traceId);
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
       (_b = this.abortController) === null || _b === void 0 ? void 0 : _b.abort();
@@ -30796,7 +44813,7 @@ var TonConnect = class {
   }
   sendTransaction(transaction, optionsOrOnRequestSent) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
+      var _a6, _b, _c, _d;
       const options = {};
       if (typeof optionsOrOnRequestSent === "function") {
         options.onRequestSent = optionsOrOnRequestSent;
@@ -30825,7 +44842,7 @@ var TonConnect = class {
         requiredItemTypes
       });
       const sessionInfo = this.getSessionInfo();
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       this.tracker.trackTransactionSentForSignature(this.wallet, transaction, sessionInfo, traceId);
       const from = transaction.from || this.account.address;
       const network = transaction.network || this.account.chain;
@@ -30886,16 +44903,16 @@ var TonConnect = class {
     });
   }
   extractRequiredFeatures(transaction) {
-    var _a2;
+    var _a6;
     const useItems = hasItems(transaction);
     const requiredMessagesNumber = useItems ? transaction.items.length : transaction.messages.length;
-    const requireExtraCurrencies = useItems ? (_a2 = transaction.items) === null || _a2 === void 0 ? void 0 : _a2.filter((i2) => i2.type === "ton").some((m) => m.extraCurrency && Object.keys(m.extraCurrency).length > 0) : transaction.messages.some((m) => m.extraCurrency && Object.keys(m.extraCurrency).length > 0);
+    const requireExtraCurrencies = useItems ? (_a6 = transaction.items) === null || _a6 === void 0 ? void 0 : _a6.filter((i2) => i2.type === "ton").some((m) => m.extraCurrency && Object.keys(m.extraCurrency).length > 0) : transaction.messages.some((m) => m.extraCurrency && Object.keys(m.extraCurrency).length > 0);
     const requiredItemTypes = useItems ? [...new Set(transaction.items.map((item) => item.type))] : void 0;
     return { requiredMessagesNumber, requireExtraCurrencies, requiredItemTypes };
   }
   signData(data, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
+      var _a6, _b, _c, _d;
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
       if (abortController.signal.aborted) {
         throw new TonConnectError("data sending was aborted");
@@ -30911,7 +44928,7 @@ var TonConnect = class {
       this.checkConnection();
       checkSignDataSupport(this.wallet.device.features, { requiredTypes: [data.type] });
       const sessionInfo = this.getSessionInfo();
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       this.tracker.trackDataSentForSignature(this.wallet, data, sessionInfo, traceId);
       const from = data.from || this.account.address;
       const network = data.network || this.account.chain;
@@ -30944,7 +44961,7 @@ var TonConnect = class {
   }
   signMessage(message, options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b, _c, _d;
+      var _a6, _b, _c, _d;
       const abortController = createAbortController(options === null || options === void 0 ? void 0 : options.signal);
       if (abortController.signal.aborted) {
         throw new TonConnectError("Message signing was aborted");
@@ -30964,7 +44981,7 @@ var TonConnect = class {
         requireExtraCurrencies,
         requiredItemTypes
       });
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       const from = message.from || this.account.address;
       const network = message.network || this.account.chain;
       if (((_b = this.wallet) === null || _b === void 0 ? void 0 : _b.account.chain) && network !== this.wallet.account.chain) {
@@ -31010,7 +45027,7 @@ var TonConnect = class {
    */
   disconnect(options) {
     return __awaiter(this, void 0, void 0, function* () {
-      var _a2, _b;
+      var _a6, _b;
       if (!this.connected) {
         throw new WalletNotConnectedError();
       }
@@ -31020,7 +45037,7 @@ var TonConnect = class {
       if (abortController.signal.aborted) {
         throw new TonConnectError("Disconnect was aborted");
       }
-      const traceId = (_a2 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a2 !== void 0 ? _a2 : UUIDv7();
+      const traceId = (_a6 = options === null || options === void 0 ? void 0 : options.traceId) !== null && _a6 !== void 0 ? _a6 : UUIDv7();
       this.onWalletDisconnected("dapp", { traceId });
       yield (_b = this.provider) === null || _b === void 0 ? void 0 : _b.disconnect({
         signal: abortController.signal,
@@ -31048,14 +45065,14 @@ var TonConnect = class {
         } else {
           return connection.session.sessionCrypto.sessionId;
         }
-      } catch (_a2) {
+      } catch (_a6) {
         return null;
       }
     });
   }
   getSessionInfo() {
-    var _a2;
-    if (((_a2 = this.provider) === null || _a2 === void 0 ? void 0 : _a2.type) !== "http") {
+    var _a6;
+    if (((_a6 = this.provider) === null || _a6 === void 0 ? void 0 : _a6.type) !== "http") {
       return null;
     }
     if (!("session" in this.provider)) {
@@ -31081,8 +45098,8 @@ var TonConnect = class {
       from,
       network,
       valid_until: transaction.validUntil,
-      messages: transaction.messages.map((_a2) => {
-        var { extraCurrency, payload, stateInit } = _a2, msg = __rest(_a2, ["extraCurrency", "payload", "stateInit"]);
+      messages: transaction.messages.map((_a6) => {
+        var { extraCurrency, payload, stateInit } = _a6, msg = __rest(_a6, ["extraCurrency", "payload", "stateInit"]);
         return Object.assign(Object.assign({}, msg), { payload: normalizeBase64(payload), stateInit: normalizeBase64(stateInit), extra_currency: extraCurrency });
       })
     };
@@ -31100,8 +45117,8 @@ var TonConnect = class {
    * or if you use SDK with NodeJS and want to save server resources.
    */
   pauseConnection() {
-    var _a2;
-    if (((_a2 = this.provider) === null || _a2 === void 0 ? void 0 : _a2.type) !== "http") {
+    var _a6;
+    if (((_a6 = this.provider) === null || _a6 === void 0 ? void 0 : _a6.type) !== "http") {
       return;
     }
     this.provider.pause();
@@ -31110,8 +45127,8 @@ var TonConnect = class {
    * Unpause bridge HTTP connection if it is paused.
    */
   unPauseConnection() {
-    var _a2;
-    if (((_a2 = this.provider) === null || _a2 === void 0 ? void 0 : _a2.type) !== "http") {
+    var _a6;
+    if (((_a6 = this.provider) === null || _a6 === void 0 ? void 0 : _a6.type) !== "http") {
       return Promise.resolve();
     }
     return this.provider.unPause();
@@ -31135,9 +45152,9 @@ var TonConnect = class {
     }
   }
   initAnalytics(manifestUrl, eventDispatcher, options) {
-    var _a2;
+    var _a6;
     const analyticsSettings = options === null || options === void 0 ? void 0 : options.analytics;
-    const mode = (_a2 = analyticsSettings === null || analyticsSettings === void 0 ? void 0 : analyticsSettings.mode) !== null && _a2 !== void 0 ? _a2 : "telemetry";
+    const mode = (_a6 = analyticsSettings === null || analyticsSettings === void 0 ? void 0 : analyticsSettings.mode) !== null && _a6 !== void 0 ? _a6 : "telemetry";
     if (mode === "off") {
       return;
     }
@@ -31192,7 +45209,7 @@ var TonConnect = class {
     }
   }
   onWalletConnected(connectEvent, options) {
-    var _a2, _b;
+    var _a6, _b;
     const method = this.pendingEmbeddedRequestMethod;
     this.pendingEmbeddedRequestMethod = void 0;
     const tonAccountItem = connectEvent.items.find((item) => item.name === "ton_addr");
@@ -31202,7 +45219,7 @@ var TonConnect = class {
     }
     const hasRequiredFeatures = checkRequiredWalletFeatures(connectEvent.device.features, this.walletsRequiredFeatures);
     if (!hasRequiredFeatures) {
-      (_a2 = this.provider) === null || _a2 === void 0 ? void 0 : _a2.disconnect().catch((e2) => logDebug(e2));
+      (_a6 = this.provider) === null || _a6 === void 0 ? void 0 : _a6.disconnect().catch((e2) => logDebug(e2));
       this.onWalletConnectError(new WalletMissingRequiredFeaturesError("Wallet does not support required features", { cause: { connectEvent } }));
       return;
     }
@@ -31333,15 +45350,15 @@ var __getOwnPropSymbols = Object.getOwnPropertySymbols;
 var __hasOwnProp2 = Object.prototype.hasOwnProperty;
 var __propIsEnum = Object.prototype.propertyIsEnumerable;
 var __pow = Math.pow;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp2 = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __spreadValues = (a2, b) => {
   for (var prop in b || (b = {}))
     if (__hasOwnProp2.call(b, prop))
-      __defNormalProp(a2, prop, b[prop]);
+      __defNormalProp2(a2, prop, b[prop]);
   if (__getOwnPropSymbols)
     for (var prop of __getOwnPropSymbols(b)) {
       if (__propIsEnum.call(b, prop))
-        __defNormalProp(a2, prop, b[prop]);
+        __defNormalProp2(a2, prop, b[prop]);
     }
   return a2;
 };
@@ -32221,8 +46238,8 @@ function Switch(props) {
     const child = mp.children;
     const fn = typeof child === "function" && child.length > 0;
     return fn ? untrack(() => child(mp.keyed ? conditionValue() : () => {
-      var _a2;
-      if (((_a2 = untrack(switchFunc)()) == null ? void 0 : _a2[0]) !== index) throw narrowedError("Match");
+      var _a22;
+      if (((_a22 = untrack(switchFunc)()) == null ? void 0 : _a22[0]) !== index) throw narrowedError("Match");
       return conditionValue();
     })) : child;
   }, void 0, void 0);
@@ -33059,16 +47076,16 @@ var InMemoryStorage2 = class _InMemoryStorage {
     this.storage = {};
   }
   getItem(key) {
-    var _a2;
-    return (_a2 = this.storage[key]) != null ? _a2 : null;
+    var _a22;
+    return (_a22 = this.storage[key]) != null ? _a22 : null;
   }
   key(index) {
-    var _a2;
+    var _a22;
     const keys = Object.keys(this.storage);
     if (index < 0 || index >= keys.length) {
       return null;
     }
-    return (_a2 = keys[index]) != null ? _a2 : null;
+    return (_a22 = keys[index]) != null ? _a22 : null;
   }
   removeItem(key) {
     delete this.storage[key];
@@ -33517,7 +47534,7 @@ function redirectToWallet(universalLink, deepLink, options, setOpenMethod) {
   }
 }
 function enrichUniversalLink(universalLink, params) {
-  var _a2, _b;
+  var _a22, _b;
   if (!isTelegramUrl(universalLink)) {
     return addQueryParametersIfNotPresented(universalLink, {
       id: params.sessionId,
@@ -33527,7 +47544,7 @@ function enrichUniversalLink(universalLink, params) {
   const directLink = convertToTGDirectLink(universalLink);
   const directLinkUrl = new URL(directLink);
   const previousStartApp = decodeTelegramUrlParameters(
-    (_a2 = directLinkUrl.searchParams.get("startapp")) != null ? _a2 : ""
+    (_a22 = directLinkUrl.searchParams.get("startapp")) != null ? _a22 : ""
   );
   let searchParams = buildSearchParams(previousStartApp);
   const sessionId = (_b = params.sessionId) != null ? _b : searchParams.get("id");
@@ -33564,14 +47581,14 @@ function removeEmbeddedRequestFromUniversalLink(universalLink) {
   return removeParamsFromUniversalLink(universalLink, ["e"]);
 }
 function removeParamsFromUniversalLink(universalLink, params) {
-  var _a2;
+  var _a22;
   if (!isTelegramUrl(universalLink)) {
     return removeQueryParameters(universalLink, params);
   }
   const directLink = convertToTGDirectLink(universalLink);
   const directLinkUrl = new URL(directLink);
   const previousStartApp = decodeTelegramUrlParameters(
-    (_a2 = directLinkUrl.searchParams.get("startapp")) != null ? _a2 : ""
+    (_a22 = directLinkUrl.searchParams.get("startapp")) != null ? _a22 : ""
   );
   let searchParams = buildSearchParams(previousStartApp);
   for (const param of params) {
@@ -33743,9 +47760,9 @@ function isMobileUserAgent() {
   return check;
 }
 function getUserAgent() {
-  var _a2, _b, _c;
+  var _a22, _b, _c;
   const results = new import_ua_parser_js.default().getResult();
-  const osName = (_a2 = results.os.name) == null ? void 0 : _a2.toLowerCase();
+  const osName = (_a22 = results.os.name) == null ? void 0 : _a22.toLowerCase();
   const deviceModel = (_b = results.device.model) == null ? void 0 : _b.toLowerCase();
   let os;
   switch (true) {
@@ -34512,16 +48529,16 @@ var Button = (props) => {
       return props.class;
     },
     onClick: (e2) => {
-      var _a2;
-      return (_a2 = props.onClick) == null ? void 0 : _a2.call(props, e2);
+      var _a22;
+      return (_a22 = props.onClick) == null ? void 0 : _a22.call(props, e2);
     },
     onMouseEnter: (e2) => {
-      var _a2;
-      return (_a2 = props.onMouseEnter) == null ? void 0 : _a2.call(props, e2);
+      var _a22;
+      return (_a22 = props.onMouseEnter) == null ? void 0 : _a22.call(props, e2);
     },
     onMouseLeave: (e2) => {
-      var _a2;
-      return (_a2 = props.onMouseLeave) == null ? void 0 : _a2.call(props, e2);
+      var _a22;
+      return (_a22 = props.onMouseLeave) == null ? void 0 : _a22.call(props, e2);
     },
     ref(r$) {
       var _ref$ = props.ref;
@@ -34642,9 +48659,9 @@ var ConnectButton = (props) => {
       return (0, import_classnames.default)(props.class, props.shiny && shinyClass);
     },
     get style() {
-      var _a2;
+      var _a22;
       return {
-        "--tc-shine-opacity": (_a2 = props.shineOpacity) == null ? void 0 : _a2.toString()
+        "--tc-shine-opacity": (_a22 = props.shineOpacity) == null ? void 0 : _a22.toString()
       };
     },
     onClick: () => props.onClick(),
@@ -35331,7 +49348,7 @@ function createRenderer() {
     return 1 + (SPIN_KICK - 1) * getKickShape(time - kickStart) / SPIN_KICK_PEAK;
   }
   function updateAnimation() {
-    var _a2;
+    var _a22;
     if (!animation) {
       return;
     }
@@ -35340,7 +49357,7 @@ function createRenderer() {
     current.onUpdate(Math.min(progress, 1));
     if (progress >= 1) {
       animation = void 0;
-      (_a2 = current.onEnd) == null ? void 0 : _a2.call(current);
+      (_a22 = current.onEnd) == null ? void 0 : _a22.call(current);
     }
   }
   function updateGrow(frameTime) {
@@ -35419,7 +49436,7 @@ function createRenderer() {
     };
   }
   function handlePointerDown(e2) {
-    var _a2;
+    var _a22;
     if (e2.button !== 0 || e2.isPrimary === false || isPressed) {
       return;
     }
@@ -35427,7 +49444,7 @@ function createRenderer() {
     pressStartedAt = performance.now();
     activePointerId = e2.pointerId;
     isDragging = false;
-    interruptedTurnVelocity = (_a2 = animation == null ? void 0 : animation.getVelocity) == null ? void 0 : _a2.call(
+    interruptedTurnVelocity = (_a22 = animation == null ? void 0 : animation.getVelocity) == null ? void 0 : _a22.call(
       animation,
       Math.min(1, Math.max(0, time - animation.startTime) / animation.duration)
     );
@@ -35542,7 +49559,7 @@ function createRenderer() {
     frameId = void 0;
   }
   function fail() {
-    var _a2;
+    var _a22;
     renderer = void 0;
     pause();
     unsubscribeFromDegradation();
@@ -35550,7 +49567,7 @@ function createRenderer() {
     window.removeEventListener("blur", handleInteractionLost);
     canvas.removeEventListener("webglcontextlost", fail);
     canvas.remove();
-    (_a2 = gl.getExtension("WEBGL_lose_context")) == null ? void 0 : _a2.loseContext();
+    (_a22 = gl.getExtension("WEBGL_lose_context")) == null ? void 0 : _a22.loseContext();
     callbacks == null ? void 0 : callbacks.onError();
   }
   const unsubscribeFromDegradation = onDiamond3dDegraded(fail);
@@ -35572,9 +49589,9 @@ function createRenderer() {
   return {
     hasDrawn: () => hasDrawn,
     attach(container, { size, pressScale: attachPressScale }, attachCallbacks) {
-      var _a2;
+      var _a22;
       if (canvas.parentElement && canvas.parentElement !== container) {
-        (_a2 = callbacks == null ? void 0 : callbacks.onDetach) == null ? void 0 : _a2.call(callbacks);
+        (_a22 = callbacks == null ? void 0 : callbacks.onDetach) == null ? void 0 : _a22.call(callbacks);
       }
       callbacks = attachCallbacks;
       pressScale = attachPressScale;
@@ -35614,14 +49631,14 @@ var Diamond = (props) => {
   let slot;
   let coverImage;
   onMount(() => {
-    var _a2;
+    var _a22;
     if (!is3d() || !slot) {
       return;
     }
     let coverTimeout;
     const layout = {
       size: props.size,
-      pressScale: (_a2 = props.pressScale) != null ? _a2 : DEFAULT_PRESS_SCALE
+      pressScale: (_a22 = props.pressScale) != null ? _a22 : DEFAULT_PRESS_SCALE
     };
     attachDiamond(slot, layout, {
       onFirstFrame: () => {
@@ -35694,9 +49711,9 @@ var Diamond = (props) => {
   });
 };
 function canAnimate() {
-  var _a2;
+  var _a22;
   const window2 = getWindow$1();
-  const prefersReducedMotion2 = !!((_a2 = window2 == null ? void 0 : window2.matchMedia) == null ? void 0 : _a2.call(window2, "(prefers-reduced-motion: reduce)").matches);
+  const prefersReducedMotion2 = !!((_a22 = window2 == null ? void 0 : window2.matchMedia) == null ? void 0 : _a22.call(window2, "(prefers-reduced-motion: reduce)").matches);
   return !getIsDiamond3dDegraded() && !prefersReducedMotion2;
 }
 var noop = () => {
@@ -35999,17 +50016,17 @@ var TransitionGroup = (props) => {
 };
 function clickOutside$1(el, accessor) {
   const onClick = (e2) => {
-    var _a2;
-    return !el.contains(e2.target) && ((_a2 = accessor()) == null ? void 0 : _a2());
+    var _a22;
+    return !el.contains(e2.target) && ((_a22 = accessor()) == null ? void 0 : _a22());
   };
   document.body.addEventListener("click", onClick);
   onCleanup(() => document.body.removeEventListener("click", onClick));
 }
 function escPressed(_, accessor) {
   const onKeyPress = (e2) => {
-    var _a2, _b;
+    var _a22, _b;
     if (e2.key === "Escape") {
-      (_a2 = document.activeElement) == null ? void 0 : _a2.blur();
+      (_a22 = document.activeElement) == null ? void 0 : _a22.blur();
       (_b = accessor()) == null ? void 0 : _b();
     }
   };
@@ -36039,8 +50056,8 @@ function androidBackHandler$1(_, config) {
   onCleanup(() => {
     window.removeEventListener("popstate", popstateHandler);
     createMacrotask(() => {
-      var _a2;
-      if (((_a2 = window.history.state) == null ? void 0 : _a2[ROUTE_STATE_KEY]) === true) {
+      var _a22;
+      if (((_a22 = window.history.state) == null ? void 0 : _a22[ROUTE_STATE_KEY]) === true) {
         window.history.back();
       }
     });
@@ -36178,8 +50195,8 @@ var IconButton = (props) => {
   const [t2] = useI18n();
   const theme = useTheme();
   const fill = () => {
-    var _a2;
-    return (_a2 = props.fill) != null ? _a2 : theme.colors.text.primary;
+    var _a22;
+    return (_a22 = props.fill) != null ? _a22 : theme.colors.text.primary;
   };
   const icon = () => props.icon || "close";
   const label = () => {
@@ -36433,8 +50450,8 @@ var concentricSheetBottom = `
     border-bottom-right-radius: max(40px, calc(env(safe-area-inset-bottom, 0px) + 14px));
 `;
 var prefersReducedMotion$1 = () => {
-  var _a2, _b;
-  return !!((_b = (_a2 = getWindow$1()) == null ? void 0 : _a2.matchMedia) == null ? void 0 : _b.call(_a2, "(prefers-reduced-motion: reduce)").matches);
+  var _a22, _b;
+  return !!((_b = (_a22 = getWindow$1()) == null ? void 0 : _a22.matchMedia) == null ? void 0 : _b.call(_a22, "(prefers-reduced-motion: reduce)").matches);
 };
 var SHEET_ENTER = {
   duration: 500,
@@ -36559,7 +50576,7 @@ var Modal = (props) => {
       animate(el.firstElementChild, enter.keyframes, enter.timing);
     },
     onExit: (el, done) => {
-      var _a2;
+      var _a22;
       const exit = sheetMotion("exit");
       el.style.pointerEvents = "none";
       el.setAttribute("inert", "");
@@ -36567,7 +50584,7 @@ var Modal = (props) => {
         backgroundColor: overlayColor(theme)
       }, {
         backgroundColor: "transparent"
-      }], (_a2 = exit.overlayTiming) != null ? _a2 : exit.timing);
+      }], (_a22 = exit.overlayTiming) != null ? _a22 : exit.timing);
       const contentAnimation = animate(el.firstElementChild, exit.keyframes, exit.timing);
       Promise.all([backgroundAnimation.finished, contentAnimation.finished]).then(done);
     },
@@ -36705,8 +50722,8 @@ var TabBar = (props) => {
               return props.selectedTabIndex === 0;
             },
             onInput: () => {
-              var _a2;
-              return (_a2 = props.onSelectedTabIndexChange) == null ? void 0 : _a2.call(props, 0);
+              var _a22;
+              return (_a22 = props.onSelectedTabIndexChange) == null ? void 0 : _a22.call(props, 0);
             }
           }), memo(() => props.tab1)];
         }
@@ -36722,8 +50739,8 @@ var TabBar = (props) => {
             },
             name: groupName,
             onInput: () => {
-              var _a2;
-              return (_a2 = props.onSelectedTabIndexChange) == null ? void 0 : _a2.call(props, 1);
+              var _a22;
+              return (_a22 = props.onSelectedTabIndexChange) == null ? void 0 : _a22.call(props, 1);
             }
           }), memo(() => props.tab2)];
         }
@@ -38935,8 +52952,8 @@ var Text = (inputs) => {
     },
     "data-tc-text": "true",
     get children() {
-      var _a2;
-      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a2 = props.children) == null ? void 0 : _a2.toString()) : props.children;
+      var _a22;
+      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a22 = props.children) == null ? void 0 : _a22.toString()) : props.children;
     }
   });
 };
@@ -39145,11 +53162,11 @@ function uiWalletToWalletInfo(uiWallet) {
   return uiWallet;
 }
 function applyWalletsListConfiguration(walletsList, configuration) {
-  var _a2;
+  var _a22;
   if (!configuration) {
     return walletsList;
   }
-  if ((_a2 = configuration.includeWallets) == null ? void 0 : _a2.length) {
+  if ((_a22 = configuration.includeWallets) == null ? void 0 : _a22.length) {
     walletsList = mergeConcat(
       "name",
       walletsList,
@@ -39174,9 +53191,9 @@ function eqWalletName(wallet1, name) {
   return wallet1.name.toLowerCase() === name.toLowerCase() || wallet1.appName.toLowerCase() === name.toLowerCase();
 }
 function stripWalletNameNote(name) {
-  var _a2;
+  var _a22;
   const match = /^(.+?)\s*\([^()]+\)$/.exec(name);
-  return (_a2 = match == null ? void 0 : match[1]) != null ? _a2 : name;
+  return (_a22 = match == null ? void 0 : match[1]) != null ? _a22 : name;
 }
 function getWalletRank(wallet2) {
   const rank = wallet2.rank;
@@ -39185,10 +53202,10 @@ function getWalletRank(wallet2) {
 function shuffleRankTies(wallets, random = Math.random) {
   const placesByRank = /* @__PURE__ */ new Map();
   wallets.forEach((wallet2, place) => {
-    var _a2;
+    var _a22;
     const rank = getWalletRank(wallet2);
     if (rank !== null) {
-      placesByRank.set(rank, ((_a2 = placesByRank.get(rank)) != null ? _a2 : []).concat(place));
+      placesByRank.set(rank, ((_a22 = placesByRank.get(rank)) != null ? _a22 : []).concat(place));
     }
   });
   const shuffled = wallets.slice();
@@ -39257,8 +53274,8 @@ var WalletItem = (props) => {
         }
       }), memo(() => memo(() => !!props.secondLine)() && createComponent(StyledSecondLine, {
         get colorPrimary() {
-          var _a2;
-          return (_a2 = props.secondLineColorPrimary) != null ? _a2 : true;
+          var _a22;
+          return (_a22 = props.secondLineColorPrimary) != null ? _a22 : true;
         },
         get children() {
           return props.secondLine;
@@ -39292,8 +53309,8 @@ var H1 = (props) => {
     },
     "data-tc-h1": "true",
     get children() {
-      var _a2;
-      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a2 = props.children) == null ? void 0 : _a2.toString()) : props.children;
+      var _a22;
+      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a22 = props.children) == null ? void 0 : _a22.toString()) : props.children;
     }
   });
 };
@@ -39321,8 +53338,8 @@ var H2 = (props) => {
     },
     "data-tc-h2": "true",
     get children() {
-      var _a2;
-      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a2 = props.children) == null ? void 0 : _a2.toString()) : props.children;
+      var _a22;
+      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a22 = props.children) == null ? void 0 : _a22.toString()) : props.children;
     }
   });
 };
@@ -39347,8 +53364,8 @@ var H3 = (props) => {
       return props.class;
     },
     get children() {
-      var _a2;
-      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a2 = props.children) == null ? void 0 : _a2.toString()) : props.children;
+      var _a22;
+      return memo(() => !!props.translationKey)() ? t2(props.translationKey, props.translationValues, (_a22 = props.children) == null ? void 0 : _a22.toString()) : props.children;
     }
   });
 };
@@ -40380,7 +54397,7 @@ function useOpenedNotifications(config) {
   const [timeoutIds, setTimeoutIds] = createSignal([]);
   createEffect(
     on(action, (action2) => {
-      var _a2;
+      var _a22;
       if (!action2 || !action2.showNotification) {
         setOpenedNotifications(
           (openedNotifications2) => openedNotifications2.filter((n2) => !isConfirmAction(n2.action))
@@ -40390,7 +54407,7 @@ function useOpenedNotifications(config) {
       if (latestAction() === action2) {
         return;
       }
-      const isDuplicateConfirmAction = ((_a2 = latestAction()) == null ? void 0 : _a2.name) === action2.name && isConfirmAction(action2);
+      const isDuplicateConfirmAction = ((_a22 = latestAction()) == null ? void 0 : _a22.name) === action2.name && isConfirmAction(action2);
       if (isDuplicateConfirmAction) {
         return;
       }
@@ -41002,14 +55019,14 @@ var flip$1 = function(options) {
           platform: platform2,
           elements
         } = state2;
-        const _a3 = evaluate(options, state2), {
+        const _a32 = evaluate(options, state2), {
           mainAxis: checkMainAxis = true,
           crossAxis: checkCrossAxis = true,
           fallbackPlacements: specifiedFallbackPlacements,
           fallbackStrategy = "bestFit",
           fallbackAxisSideDirection = "none",
           flipAlignment = true
-        } = _a3, detectOverflowOptions = __objRest(_a3, [
+        } = _a32, detectOverflowOptions = __objRest(_a32, [
           "mainAxis",
           "crossAxis",
           "fallbackPlacements",
@@ -41115,7 +55132,7 @@ var shift$1 = function(options) {
           y,
           placement
         } = state2;
-        const _a3 = evaluate(options, state2), {
+        const _a32 = evaluate(options, state2), {
           mainAxis: checkMainAxis = true,
           crossAxis: checkCrossAxis = false,
           limiter = {
@@ -41130,7 +55147,7 @@ var shift$1 = function(options) {
               };
             }
           }
-        } = _a3, detectOverflowOptions = __objRest(_a3, [
+        } = _a32, detectOverflowOptions = __objRest(_a32, [
           "mainAxis",
           "crossAxis",
           "limiter"
@@ -42141,8 +56158,8 @@ var AccountButton = () => {
                       }), null);
                       insert(_el$, createComponent(NotificationsStyled, {}), null);
                       createRenderEffect((_p$) => {
-                        var _a2, _b;
-                        var _v$ = position.strategy, _v$2 = `${(_a2 = position.y) != null ? _a2 : 0}px`, _v$3 = `${(_b = position.x) != null ? _b : 0}px`;
+                        var _a22, _b;
+                        var _v$ = position.strategy, _v$2 = `${(_a22 = position.y) != null ? _a22 : 0}px`, _v$3 = `${(_b = position.x) != null ? _b : 0}px`;
                         _v$ !== _p$.e && ((_p$.e = _v$) != null ? _el$.style.setProperty("position", _v$) : _el$.style.removeProperty("position"));
                         _v$2 !== _p$.t && ((_p$.t = _v$2) != null ? _el$.style.setProperty("top", _v$2) : _el$.style.removeProperty("top"));
                         _v$3 !== _p$.a && ((_p$.a = _v$3) != null ? _el$.style.setProperty("left", _v$3) : _el$.style.removeProperty("left"));
@@ -42580,8 +56597,8 @@ var AllWalletsListModal = (props) => {
 var FADE_OUT_DURATION = 200;
 var FADE_IN_DELAY = 100;
 function freezeInPlace(el) {
-  var _a2;
-  const container = (_a2 = el.offsetParent) != null ? _a2 : el.parentElement;
+  var _a22;
+  const container = (_a22 = el.offsetParent) != null ? _a22 : el.parentElement;
   if (!(container instanceof HTMLElement)) {
     return;
   }
@@ -42728,8 +56745,8 @@ var BodyTextStyled$2 = styled(H2)`
 var Translation = (props) => {
   const [t2] = useI18n();
   return memo(() => {
-    var _a2;
-    return t2(props.translationKey, props.translationValues, (_a2 = props.children) == null ? void 0 : _a2.toString());
+    var _a22;
+    return t2(props.translationKey, props.translationValues, (_a22 = props.children) == null ? void 0 : _a22.toString());
   });
 };
 var DesktopConnectionModal = (props) => {
@@ -42738,8 +56755,8 @@ var DesktopConnectionModal = (props) => {
   const [mode, setMode] = createSignal("mobile");
   const [connectionErrored, setConnectionErrored] = createSignal(null);
   createEffect(() => {
-    var _a2;
-    setConnectionErrored((_a2 = props.defaultError) != null ? _a2 : null);
+    var _a22;
+    setConnectionErrored((_a22 = props.defaultError) != null ? _a22 : null);
   });
   const [universalLink, setUniversalLink] = createSignal();
   const [firstClick, setFirstClick] = createSignal(true);
@@ -42760,13 +56777,13 @@ var DesktopConnectionModal = (props) => {
   });
   onCleanup(unsubscribe);
   const generateUniversalLink2 = () => {
-    var _a2;
+    var _a22;
     try {
       const universalLink2 = connector.connect({
         universalLink: props.wallet.universalLink,
         bridgeUrl: props.wallet.bridgeUrl
       }, props.additionalRequest, {
-        traceId: (_a2 = props.walletsModalState) == null ? void 0 : _a2.traceId,
+        traceId: (_a22 = props.walletsModalState) == null ? void 0 : _a22.traceId,
         linkDisplayOnly: true
       });
       setUniversalLink(universalLink2);
@@ -42774,11 +56791,11 @@ var DesktopConnectionModal = (props) => {
     }
   };
   const trackLinkOpened = () => {
-    var _a2;
+    var _a22;
     appState.tracker.trackConnectionInitiated({
       kind: "http-specific-wallet",
       bridgeUrl: props.wallet.bridgeUrl
-    }, (_a2 = props.walletsModalState) == null ? void 0 : _a2.traceId);
+    }, (_a22 = props.walletsModalState) == null ? void 0 : _a22.traceId);
   };
   createEffect(() => {
     if (untrack(mode) !== "extension" && (supportsMobile(props.wallet) || supportsDesktop(props.wallet))) {
@@ -42831,14 +56848,14 @@ var DesktopConnectionModal = (props) => {
     });
   };
   const trackSelected = (mode2, selectionSource) => {
-    var _a2;
-    const traceId = (_a2 = props.walletsModalState) == null ? void 0 : _a2.traceId;
+    var _a22;
+    const traceId = (_a22 = props.walletsModalState) == null ? void 0 : _a22.traceId;
     if (traceId) {
       appState.tracker.trackWalletSelected(props.wallet.appName, "connection-modal", selectionSource, traceId, mode2);
     }
   };
   const onClickExtension = () => {
-    var _a2;
+    var _a22;
     setConnectionErrored(null);
     setMode("extension");
     if (isWalletInfoCurrentlyInjected(props.wallet)) {
@@ -42846,7 +56863,7 @@ var DesktopConnectionModal = (props) => {
       connector.connect({
         jsBridgeKey: props.wallet.jsBridgeKey
       }, props.additionalRequest, {
-        traceId: (_a2 = props.walletsModalState) == null ? void 0 : _a2.traceId
+        traceId: (_a22 = props.walletsModalState) == null ? void 0 : _a22.traceId
       });
     }
   };
@@ -43531,8 +57548,8 @@ var MobileConnectionQR = (props) => {
       return [createComponent(ActionButton$1, {
         appearance: "secondary",
         onClick: () => {
-          var _a2;
-          return (_a2 = props.onOpenLink) == null ? void 0 : _a2.call(props);
+          var _a22;
+          return (_a22 = props.onOpenLink) == null ? void 0 : _a22.call(props);
         },
         get children() {
           return createComponent(Translation, {
@@ -43543,8 +57560,8 @@ var MobileConnectionQR = (props) => {
       }), createComponent(ActionButton$1, {
         appearance: "secondary",
         onClick: () => {
-          var _a2;
-          return (_a2 = props.onCopy) == null ? void 0 : _a2.call(props);
+          var _a22;
+          return (_a22 = props.onCopy) == null ? void 0 : _a22.call(props);
         },
         get children() {
           return createComponent(Translation, {
@@ -43568,8 +57585,8 @@ var MobileConnectionModal = (props) => {
   const [showQR, setShowQR] = createSignal(false);
   const [connectionErrored, setConnectionErrored] = createSignal(null);
   createEffect(() => {
-    var _a2;
-    setConnectionErrored((_a2 = props.defaultError) != null ? _a2 : null);
+    var _a22;
+    setConnectionErrored((_a22 = props.defaultError) != null ? _a22 : null);
   });
   const connector = useContext(ConnectorContext);
   const unsubscribe = connector.onStatusChange(() => {
@@ -43586,11 +57603,11 @@ var MobileConnectionModal = (props) => {
   });
   const [universalLink, setUniversalLink] = createSignal(null);
   const getUniversalLink = (consume) => {
-    var _a2, _b;
+    var _a22, _b;
     let link = universalLink();
     let wasEmpty = !link;
     if (!link) {
-      const hasEmbeddedRequestFeature = checkRequiredWalletFeatures((_a2 = props.wallet.features) != null ? _a2 : [], {
+      const hasEmbeddedRequestFeature = checkRequiredWalletFeatures((_a22 = props.wallet.features) != null ? _a22 : [], {
         embeddedRequest: {}
       });
       const embeddedRequest = hasEmbeddedRequestFeature && props.walletsModalState && "embeddedRequest" in props.walletsModalState ? props.walletsModalState.embeddedRequest : void 0;
@@ -44182,8 +58199,8 @@ var WalletsRowToggle = (props) => createComponent(WalletsRowToggleStyled, {
   }
 });
 var prefersReducedMotion = () => {
-  var _a2, _b;
-  return !!((_b = (_a2 = getWindow$1()) == null ? void 0 : _a2.matchMedia) == null ? void 0 : _b.call(_a2, "(prefers-reduced-motion: reduce)").matches);
+  var _a22, _b;
+  return !!((_b = (_a22 = getWindow$1()) == null ? void 0 : _a22.matchMedia) == null ? void 0 : _b.call(_a22, "(prefers-reduced-motion: reduce)").matches);
 };
 function unfoldWalletsRow(el, done) {
   if (prefersReducedMotion()) {
@@ -44261,12 +58278,12 @@ var TelegramH1Styled = styled(H1)`
 `;
 var H2Styled$2 = styled(H2)`
     margin: ${(props) => {
-  var _a2;
-  return (_a2 = props.margin) != null ? _a2 : "0 0 28px 0";
+  var _a22;
+  return (_a22 = props.margin) != null ? _a22 : "0 0 28px 0";
 }};
     padding: ${(props) => {
-  var _a2;
-  return (_a2 = props.padding) != null ? _a2 : "0 24px";
+  var _a22;
+  return (_a22 = props.padding) != null ? _a22 : "0 24px";
 }};
     max-width: ${(props) => props.maxWidth}px;
     margin-left: ${(props) => props.maxWidth ? "auto" : "0px"};
@@ -44424,8 +58441,8 @@ var MobileUniversalModal = (props) => {
   const walletsList = () => props.walletsList.filter((w) => supportsMobile(w) && !shortcutAppNames().includes(w.appName));
   const shouldShowMoreButton = () => walletsList().length > 7;
   const shortcutWallet = (appName) => {
-    var _a2;
-    return (_a2 = props.walletsList.find((wallet2) => wallet2.appName === appName && supportsMobile(wallet2) && wallet2.isSupportRequiredFeatures)) != null ? _a2 : null;
+    var _a22;
+    return (_a22 = props.walletsList.find((wallet2) => wallet2.appName === appName && supportsMobile(wallet2) && wallet2.isSupportRequiredFeatures)) != null ? _a22 : null;
   };
   const telegramWallet = createMemo(() => shortcutWallet(TELEGRAM_WALLET_APP_NAME), null);
   const gramWallet = createMemo(() => appState.withSecondaryButton ? shortcutWallet(GRAM_WALLET_APP_NAME) : null, null);
@@ -44433,8 +58450,8 @@ var MobileUniversalModal = (props) => {
   const isRowFoldable = () => appState.isCompact && hasShortcut() && (supportedWallets().length > 0 || shouldShowMoreButton());
   const [ownRowUnfolded, setOwnRowUnfolded] = createSignal(false);
   const isRowUnfolded = () => {
-    var _a2;
-    return (_a2 = props.rowUnfolded) != null ? _a2 : ownRowUnfolded();
+    var _a22;
+    return (_a22 = props.rowUnfolded) != null ? _a22 : ownRowUnfolded();
   };
   const setIsRowUnfolded = (unfolded) => {
     if (props.onRowUnfoldedChange) {
@@ -44607,12 +58624,12 @@ var MobileUniversalModal = (props) => {
                     return !telegramWallet();
                   },
                   get transparent() {
-                    var _a2;
-                    return (_a2 = gramWallet().ui) == null ? void 0 : _a2.isButtonTransparent;
+                    var _a22;
+                    return (_a22 = gramWallet().ui) == null ? void 0 : _a22.isButtonTransparent;
                   },
                   get shiny() {
-                    var _a2;
-                    return !((_a2 = gramWallet().ui) == null ? void 0 : _a2.isButtonTransparent);
+                    var _a22;
+                    return !((_a22 = gramWallet().ui) == null ? void 0 : _a22.isButtonTransparent);
                   },
                   shineOpacity: GRAM_WALLET_SHINE_OPACITY,
                   get icon() {
@@ -44849,8 +58866,8 @@ var DesktopUniversalModal = (props) => {
   const isRowFoldable = () => appState.isCompact && props.walletsList.length > 0;
   const [ownRowUnfolded, setOwnRowUnfolded] = createSignal(false);
   const isRowUnfolded = () => {
-    var _a2;
-    return (_a2 = props.rowUnfolded) != null ? _a2 : ownRowUnfolded();
+    var _a22;
+    return (_a22 = props.rowUnfolded) != null ? _a22 : ownRowUnfolded();
   };
   const setIsRowUnfolded = (unfolded) => {
     if (props.onRowUnfoldedChange) {
@@ -45092,8 +59109,8 @@ var CircleNumber = styled.div`
     font-weight: 500;
     font-size: 22px;
     color: ${(props) => {
-  var _a2;
-  return (_a2 = props.theme) == null ? void 0 : _a2.colors.text.primary;
+  var _a22;
+  return (_a22 = props.theme) == null ? void 0 : _a22.colors.text.primary;
 }};
 `;
 var RestoreInfoModal = (props) => {
@@ -45157,8 +59174,8 @@ var DesktopFeatureNotSupportModal = (props) => {
   const [infoModalOpen, setInfoModalOpen] = createSignal(false);
   const currentWalletUI = createMemo(() => props.walletsList.find((wallet2) => eqWalletName(wallet2, props.currentWallet.device.appName)));
   const currentWalletName = createMemo(() => {
-    var _a2, _b;
-    return (_b = (_a2 = currentWalletUI()) == null ? void 0 : _a2.name) != null ? _b : props.currentWallet.device.appName;
+    var _a22, _b;
+    return (_b = (_a22 = currentWalletUI()) == null ? void 0 : _a22.name) != null ? _b : props.currentWallet.device.appName;
   });
   const currentWalletVersionNotSupported = createMemo(() => {
     const currentWalletUIVar = currentWalletUI();
@@ -45212,8 +59229,8 @@ var DesktopFeatureNotSupportModal = (props) => {
                     },
                     get children() {
                       return ["You will be disconnected from your current wallet and redirected to connect ", memo(() => {
-                        var _a2, _b;
-                        return stripWalletNameNote((_b = (_a2 = selectedWallet()) == null ? void 0 : _a2.name) != null ? _b : "");
+                        var _a22, _b;
+                        return stripWalletNameNote((_b = (_a22 = selectedWallet()) == null ? void 0 : _a22.name) != null ? _b : "");
                       }), "."];
                     }
                   }), createComponent(DisconnectButtonStyled, {
@@ -45362,7 +59379,7 @@ var WalletsModal = () => {
     return "type" in state2 && state2.type === "wallet-not-support-feature";
   });
   const walletsList = createMemo(() => {
-    var _a2;
+    var _a22;
     if (fetchedWalletsList.state !== "ready" && fetchedWalletsList.state !== "refreshing") {
       return null;
     }
@@ -45378,25 +59395,25 @@ var WalletsModal = () => {
         isPreferred: true
       })].concat(walletsList2.filter((item) => !eqWalletName(item, preferredWalletAppName)));
     }
-    const walletsFeaturesRequested = (_a2 = tonConnectUI2 == null ? void 0 : tonConnectUI2.walletsRequiredFeatures) != null ? _a2 : tonConnectUI2 == null ? void 0 : tonConnectUI2.walletsPreferredFeatures;
+    const walletsFeaturesRequested = (_a22 = tonConnectUI2 == null ? void 0 : tonConnectUI2.walletsRequiredFeatures) != null ? _a22 : tonConnectUI2 == null ? void 0 : tonConnectUI2.walletsPreferredFeatures;
     const uiWallets = walletsList2.map((wallet2) => {
-      var _a3;
+      var _a32;
       return __spreadProps(__spreadValues({}, wallet2), {
-        isSupportRequiredFeatures: walletsFeaturesRequested ? checkRequiredWalletFeatures((_a3 = wallet2.features) != null ? _a3 : [], walletsFeaturesRequested) : true
+        isSupportRequiredFeatures: walletsFeaturesRequested ? checkRequiredWalletFeatures((_a32 = wallet2.features) != null ? _a32 : [], walletsFeaturesRequested) : true
       });
     });
     return uiWallets;
   });
   const additionalRequestLoading = () => {
-    var _a2;
-    return ((_a2 = appState.connectRequestParameters) == null ? void 0 : _a2.state) === "loading";
+    var _a22;
+    return ((_a22 = appState.connectRequestParameters) == null ? void 0 : _a22.state) === "loading";
   };
   const additionalRequest = createMemo(() => {
-    var _a2;
+    var _a22;
     if (additionalRequestLoading()) {
       return void 0;
     }
-    return (_a2 = appState.connectRequestParameters) == null ? void 0 : _a2.value;
+    return (_a22 = appState.connectRequestParameters) == null ? void 0 : _a22.value;
   });
   const onClose = (closeReason) => {
     tonConnectUI2.closeModal(closeReason);
@@ -45406,10 +59423,10 @@ var WalletsModal = () => {
       onClose("wallet-selected");
     }
   }, (err) => {
-    var _a2;
+    var _a22;
     if (err instanceof WalletMissingRequiredFeaturesError) {
       const errorAppName = err.cause.connectEvent.device.appName;
-      const wallet2 = (_a2 = walletsList()) == null ? void 0 : _a2.find((w) => eqWalletName(w, errorAppName));
+      const wallet2 = (_a22 = walletsList()) == null ? void 0 : _a22.find((w) => eqWalletName(w, errorAppName));
       if (!wallet2) {
         throw new TonConnectError("Wallet not found");
       }
@@ -45904,8 +59921,8 @@ var SignMessageCanceledModal = (props) => {
 var ActionsModal = () => {
   return createComponent(Modal, {
     get opened() {
-      var _a2;
-      return memo(() => action() !== null)() && ((_a2 = action()) == null ? void 0 : _a2.openModal) === true;
+      var _a22;
+      return memo(() => action() !== null)() && ((_a22 = action()) == null ? void 0 : _a22.openModal) === true;
     },
     get enableAndroidBackHandler() {
       return appState.enableAndroidBackHandler;
@@ -46019,15 +60036,15 @@ var SingleWalletModal = () => {
   const connector = useContext(ConnectorContext);
   const tonConnectUI2 = useContext(TonConnectUiContext);
   const additionalRequestLoading = () => {
-    var _a2;
-    return ((_a2 = appState.connectRequestParameters) == null ? void 0 : _a2.state) === "loading";
+    var _a22;
+    return ((_a22 = appState.connectRequestParameters) == null ? void 0 : _a22.state) === "loading";
   };
   const additionalRequest = createMemo(() => {
-    var _a2;
+    var _a22;
     if (additionalRequestLoading()) {
       return void 0;
     }
-    return (_a2 = appState.connectRequestParameters) == null ? void 0 : _a2.value;
+    return (_a22 = appState.connectRequestParameters) == null ? void 0 : _a22.value;
   });
   const connectionModalState = createMemo(() => ({
     status: "opened",
@@ -46148,10 +60165,10 @@ var App = (props) => {
 };
 var widgetController = {
   openWalletsModal: (options) => void setTimeout(() => setWalletsModalState((prev) => {
-    var _a2;
+    var _a22;
     return {
       status: "opened",
-      traceId: (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : prev == null ? void 0 : prev.traceId,
+      traceId: (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : prev == null ? void 0 : prev.traceId,
       closeReason: null,
       embeddedRequest: options == null ? void 0 : options.embeddedRequest
     };
@@ -46252,8 +60269,8 @@ var WalletsModalManager = class {
    */
   open(options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       this.tracker.trackConnectionStarted(traceId);
       const walletsList = yield this.connector.getWallets();
       const embeddedWallet = walletsList.find(isWalletInfoCurrentlyEmbedded);
@@ -46504,7 +60521,7 @@ var TonConnectUITracker = class {
   setRequestVersionHandler() {
     return __async(this, null, function* () {
       yield this.eventDispatcher.addEventListener("ton-connect-ui-request-version", () => __async(this, null, function* () {
-        var _a2;
+        var _a22;
         let response = createResponseVersionEvent(
           this.tonConnectUiVersion
         );
@@ -46517,7 +60534,7 @@ var TonConnectUITracker = class {
             telegramBrowser: isInTelegramBrowser(),
             os: ua.os,
             browser: ua.browser,
-            rawBrowser: (_a2 = new import_ua_parser_js.default().getBrowser().name) != null ? _a2 : null,
+            rawBrowser: (_a22 = new import_ua_parser_js.default().getBrowser().name) != null ? _a22 : null,
             mobile: isMobileUserAgent()
           });
         } catch (e2) {
@@ -46560,9 +60577,9 @@ var TonConnectUITracker = class {
    * @private
    */
   dispatchUserActionEvent(eventDetails) {
-    var _a2;
+    var _a22;
     try {
-      (_a2 = this.eventDispatcher) == null ? void 0 : _a2.dispatchEvent(`${this.eventPrefix}${eventDetails.type}`, eventDetails).catch();
+      (_a22 = this.eventDispatcher) == null ? void 0 : _a22.dispatchEvent(`${this.eventPrefix}${eventDetails.type}`, eventDetails).catch();
     } catch (e2) {
     }
   }
@@ -46776,16 +60793,16 @@ var TonConnectEnvironment = class {
     this.userAgent = getUserAgent();
   }
   getLocale() {
-    var _a2;
-    return ((_a2 = navigator.languages) == null ? void 0 : _a2[0]) || navigator.language || "";
+    var _a22;
+    return ((_a22 = navigator.languages) == null ? void 0 : _a22[0]) || navigator.language || "";
   }
   getBrowser() {
-    var _a2;
-    return (_a2 = this.userAgent.browser) != null ? _a2 : "";
+    var _a22;
+    return (_a22 = this.userAgent.browser) != null ? _a22 : "";
   }
   getPlatform() {
-    var _a2;
-    return (_a2 = this.userAgent.os) != null ? _a2 : "";
+    var _a22;
+    return (_a22 = this.userAgent.os) != null ? _a22 : "";
   }
   getTelegramUser() {
     return getTgUser();
@@ -46797,13 +60814,13 @@ var TonConnectEnvironment = class {
 var TonConnectUI = class {
   // TODO: `actionsConfiguration.twaReturnUrl` is used only in `connectWallet` method, but it's not used in `sendTransaction` method, NEED TO FIX IT
   constructor(options) {
-    var _a2;
+    var _a22;
     this.walletInfoStorage = new WalletInfoStorage();
     this.preferredWalletStorage = new PreferredWalletStorage();
     this.walletInfo = null;
     this.systemThemeChangeUnsubscribe = null;
     this.connectionRestored = Promise.resolve(false);
-    let eventDispatcher = (_a2 = options == null ? void 0 : options.eventDispatcher) != null ? _a2 : new BrowserEventDispatcher();
+    let eventDispatcher = (_a22 = options == null ? void 0 : options.eventDispatcher) != null ? _a22 : new BrowserEventDispatcher();
     if (options && "connector" in options && options.connector) {
       this.connector = options.connector;
     } else if (options && "manifestUrl" in options && options.manifestUrl) {
@@ -46920,7 +60937,7 @@ var TonConnectUI = class {
    * @param options
    */
   set uiOptions(options) {
-    var _a2, _b, _c, _d, _e;
+    var _a22, _b, _c, _d, _e;
     this.checkButtonRootExist(options.buttonRootId);
     this.actionsConfiguration = options.actionsConfiguration;
     if ("walletsRequiredFeatures" in options) {
@@ -46929,7 +60946,7 @@ var TonConnectUI = class {
     if ("walletsPreferredFeatures" in options) {
       this._walletsPreferredFeatures = options.walletsPreferredFeatures;
     }
-    if ((_a2 = options.uiPreferences) == null ? void 0 : _a2.theme) {
+    if ((_a22 = options.uiPreferences) == null ? void 0 : _a22.theme) {
       if (((_b = options.uiPreferences) == null ? void 0 : _b.theme) !== "SYSTEM") {
         (_c = this.systemThemeChangeUnsubscribe) == null ? void 0 : _c.call(this);
         setTheme(options.uiPreferences.theme, options.uiPreferences.colorsSet);
@@ -46948,9 +60965,9 @@ var TonConnectUI = class {
       setBorderRadius(options.uiPreferences.borderRadius);
     }
     setAppState((state2) => {
-      var _a3, _b2, _c2, _d2;
+      var _a32, _b2, _c2, _d2;
       const merged = mergeOptions(
-        __spreadValues(__spreadValues(__spreadValues(__spreadValues({}, options.language && { language: options.language }), !!((_a3 = options.actionsConfiguration) == null ? void 0 : _a3.returnStrategy) && {
+        __spreadValues(__spreadValues(__spreadValues(__spreadValues({}, options.language && { language: options.language }), !!((_a32 = options.actionsConfiguration) == null ? void 0 : _a32.returnStrategy) && {
           returnStrategy: options.actionsConfiguration.returnStrategy
         }), !!((_b2 = options.actionsConfiguration) == null ? void 0 : _b2.twaReturnUrl) && {
           twaReturnUrl: options.actionsConfiguration.twaReturnUrl
@@ -46981,10 +60998,10 @@ var TonConnectUI = class {
    * If `connectRequestParameters.state` was changed to 'ready' or it's value has been changed, QR will be re-rendered.
    */
   setConnectRequestParameters(connectRequestParameters) {
-    var _a2;
+    var _a22;
     setAppState({ connectRequestParameters });
     if ((connectRequestParameters == null ? void 0 : connectRequestParameters.state) === "ready" || !connectRequestParameters) {
-      (_a2 = this.connectRequestParametersCallback) == null ? void 0 : _a2.call(this, connectRequestParameters == null ? void 0 : connectRequestParameters.value);
+      (_a22 = this.connectRequestParametersCallback) == null ? void 0 : _a22.call(this, connectRequestParameters == null ? void 0 : connectRequestParameters.value);
     }
   }
   /**
@@ -47023,8 +61040,8 @@ var TonConnectUI = class {
    */
   openModal(options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       yield this.modal.open({ traceId });
       const sessionId = yield this.getSessionId();
       const visibleWallets = widgetController.getLastVisibleWallets();
@@ -47094,8 +61111,8 @@ var TonConnectUI = class {
    */
   connectWallet(options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       const walletsList = yield this.getWallets();
       const embeddedWallet = walletsList.find(isWalletInfoCurrentlyEmbedded);
       if (embeddedWallet) {
@@ -47109,8 +61126,8 @@ var TonConnectUI = class {
    * Disconnect wallet and clean localstorage.
    */
   disconnect(options) {
-    var _a2;
-    const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+    var _a22;
+    const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
     this.tracker.trackDisconnection(this.wallet, "dapp");
     widgetController.clearAction();
     widgetController.removeSelectedWalletInfo();
@@ -47119,8 +61136,8 @@ var TonConnectUI = class {
   }
   sendTransaction(tx, options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       this.tracker.trackTransactionSentForSignature(this.wallet, tx);
       const handlers = {
         onAbort: () => {
@@ -47159,8 +61176,8 @@ var TonConnectUI = class {
   }
   signData(data, options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       this.tracker.trackDataSentForSignature(this.wallet, data);
       const handlers = {
         onAbort: () => {
@@ -47193,8 +61210,8 @@ var TonConnectUI = class {
   }
   signMessage(message, options) {
     return __async(this, null, function* () {
-      var _a2;
-      const traceId = (_a2 = options == null ? void 0 : options.traceId) != null ? _a2 : UUIDv7();
+      var _a22;
+      const traceId = (_a22 = options == null ? void 0 : options.traceId) != null ? _a22 : UUIDv7();
       const handlers = {
         onAbort: () => {
           return new TonConnectUIError("SignMessage was not sent");
@@ -47228,9 +61245,9 @@ var TonConnectUI = class {
    */
   getSessionId() {
     return __async(this, null, function* () {
-      var _a2, _b;
+      var _a22, _b;
       try {
-        const storage = (_a2 = this.connector.dappSettings) == null ? void 0 : _a2.storage;
+        const storage = (_a22 = this.connector.dappSettings) == null ? void 0 : _a22.storage;
         if (storage) {
           const stored = yield storage.getItem("ton-connect-storage_bridge-connection");
           if (stored) {
@@ -47478,7 +61495,7 @@ var TonConnectUI = class {
       });
       const abortController = new AbortController();
       const onRequestSent = () => {
-        var _a2;
+        var _a22;
         if (abortController.signal.aborted) {
           return;
         }
@@ -47513,7 +61530,7 @@ var TonConnectUI = class {
             traceId: options.traceId
           });
         });
-        (_a2 = options == null ? void 0 : options.onRequestSent) == null ? void 0 : _a2.call(options, redirectToWallet2);
+        (_a22 = options == null ? void 0 : options.onRequestSent) == null ? void 0 : _a22.call(options, redirectToWallet2);
       };
       const unsubscribe = this.onTransactionModalStateChange((action2) => {
         if (action2 == null ? void 0 : action2.openModal) {
@@ -47595,10 +61612,10 @@ var TonConnectUI = class {
   }
   subscribeToWalletChange() {
     this.connector.onStatusChange((wallet2) => __async(this, null, function* () {
-      var _a2;
+      var _a22;
       if (wallet2) {
         yield this.updateWalletInfo(wallet2);
-        this.setPreferredWalletAppName(((_a2 = this.walletInfo) == null ? void 0 : _a2.appName) || wallet2.device.appName);
+        this.setPreferredWalletAppName(((_a22 = this.walletInfo) == null ? void 0 : _a22.appName) || wallet2.device.appName);
       } else {
         this.walletInfoStorage.removeWalletInfo();
       }
@@ -47678,14 +61695,14 @@ var TonConnectUI = class {
   }
   // eslint-disable-next-line complexity
   getModalsAndNotificationsConfiguration(options) {
-    var _a2, _b, _c, _d, _e, _f;
+    var _a22, _b, _c, _d, _e, _f;
     const allActions = [
       "before",
       "success",
       "error"
     ];
     let notifications2 = allActions;
-    if (((_a2 = this.actionsConfiguration) == null ? void 0 : _a2.notifications) && ((_b = this.actionsConfiguration) == null ? void 0 : _b.notifications) !== "all") {
+    if (((_a22 = this.actionsConfiguration) == null ? void 0 : _a22.notifications) && ((_b = this.actionsConfiguration) == null ? void 0 : _b.notifications) !== "all") {
       notifications2 = this.actionsConfiguration.notifications;
     }
     if (options == null ? void 0 : options.notifications) {
@@ -47730,7 +61747,7 @@ function isEmbeddedActionOptions(options) {
 }
 
 // src/main.js
-var import_core2 = __toESM(require_dist2(), 1);
+var import_core3 = __toESM(require_dist2(), 1);
 
 // src/jetton.js
 var import_core = __toESM(require_dist2(), 1);
@@ -47778,18 +61795,948 @@ function buildDeploy({ minterCode: minterCode2, walletCode: walletCode2, owner, 
   const ownerAddr = typeof owner === "string" ? import_core.Address.parse(owner) : owner;
   const content = buildOnchainMetadata({ name, symbol, decimals, description, image });
   const data = buildMinterData({ admin: ownerAddr, content, walletCode: walletCode2 });
-  const address = (0, import_core.contractAddress)(0, { code: minterCode2, data });
+  const address4 = (0, import_core.contractAddress)(0, { code: minterCode2, data });
   const stateInit = (0, import_core.beginCell)().store((0, import_core.storeStateInit)({ code: minterCode2, data })).endCell();
   const jettonAmount = parseSupplyToBase(supply, decimals);
   const payload = buildMintBody({ to: ownerAddr, responseAddress: ownerAddr, jettonAmount });
-  return { address, stateInit, payload, value: DEPLOY_VALUE, jettonAmount, content, data };
+  return { address: address4, stateInit, payload, value: DEPLOY_VALUE, jettonAmount, content, data };
 }
+
+// src/liquidity.js
+var import_ton9 = __toESM(require_dist3(), 1);
+var import_core2 = __toESM(require_dist2(), 1);
+
+// node_modules/@ston-fi/sdk/dist/chunk-MEGJZKYP.js
+var pTON_VERSION = {
+  v1: "v1",
+  v2_1: "v2_1"
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-G6J4NHH6.js
+var DEX_OP_CODES = {
+  SWAP: 630424929,
+  PROVIDE_LP: 4244235663,
+  DIRECT_ADD_LIQUIDITY: 1291331587,
+  REFUND_ME: 200537159,
+  RESET_GAS: 1117846339,
+  COLLECT_FEES: 533429565,
+  BURN: 1499400124
+};
+var ROUTER_ADDRESS = "EQB3ncyBUTjZUA5EnFKR5_EnOMI9V1tTEAAPaiU71gc4TiUt";
+
+// node_modules/@ston-fi/sdk/dist/chunk-HNMPFVZW.js
+var import_ton = __toESM(require_dist3(), 1);
+function toAddress(addressValue) {
+  if (addressValue instanceof import_ton.Address) {
+    return addressValue;
+  }
+  return (0, import_ton.address)(addressValue.toString());
+}
+
+// node_modules/@ston-fi/sdk/dist/chunk-3QLJQGLC.js
+var Contract = class {
+  constructor(address4, options) {
+    __publicField(this, "address");
+    this.address = toAddress(address4);
+  }
+  static create(address4) {
+    return new this(address4);
+  }
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-4KVHWM75.js
+var DEX_VERSION = {
+  v1: "v1",
+  /**
+   * We recommend using `v2_1` contracts
+   * only for withdrawal functionality on already deployed contracts.
+   * @see https://t.me/stonfidex/712
+   */
+  v2_1: "v2_1",
+  v2_2: "v2_2"
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-ZPXELCC2.js
+var import_ton2 = __toESM(require_dist3(), 1);
+var _a2;
+var LpAccountV1 = (_a2 = class extends Contract {
+  constructor(address4, { gasConstants, ...options } = {}) {
+    super(address4, options);
+    __publicField(this, "gasConstants");
+    this.gasConstants = {
+      ..._a2.gasConstants,
+      ...gasConstants
+    };
+  }
+  async createRefundBody(params) {
+    return (0, import_ton2.beginCell)().storeUint(DEX_OP_CODES.REFUND_ME, 32).storeUint(params?.queryId ?? 0, 64).endCell();
+  }
+  /**
+   * Build all data required to execute a `refund_me` transaction.
+   *
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} all data required to execute a `refund_me` transaction.
+   */
+  async getRefundTxParams(provider, params) {
+    const to = this.address;
+    const body = await this.createRefundBody({
+      queryId: params?.queryId
+    });
+    const value = BigInt(params?.gasAmount ?? this.gasConstants.refund);
+    return { to, value, body };
+  }
+  async sendRefund(provider, via, params) {
+    const txParams = await this.getRefundTxParams(provider, params);
+    return via.send(txParams);
+  }
+  async createDirectAddLiquidityBody(params) {
+    return (0, import_ton2.beginCell)().storeUint(DEX_OP_CODES.DIRECT_ADD_LIQUIDITY, 32).storeUint(params?.queryId ?? 0, 64).storeCoins(BigInt(params.amount0)).storeCoins(BigInt(params.amount1)).storeCoins(BigInt(params.minimumLpToMint ?? 1)).endCell();
+  }
+  /**
+   * Build all data required to execute a `direct_add_liquidity` transaction.
+   *
+   * @param {bigint | number} params.amount0 - Amount of the first Jetton tokens (in basic token units)
+   * @param {bigint | number} params.amount1 - Amount of the second Jetton tokens (in basic token units)
+   * @param {bigint | number | undefined} params.minimumLpToMint - Optional; minimum amount of received liquidity tokens (in basic token units)
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} all data required to execute a `direct_add_liquidity` transaction.
+   */
+  async getDirectAddLiquidityTxParams(provider, params) {
+    const to = this.address;
+    const body = await this.createDirectAddLiquidityBody({
+      amount0: params.amount0,
+      amount1: params.amount1,
+      minimumLpToMint: params.minimumLpToMint,
+      queryId: params.queryId
+    });
+    const value = BigInt(params.gasAmount ?? this.gasConstants.directAddLp);
+    return { to, value, body };
+  }
+  async sendDirectAddLiquidity(provider, via, params) {
+    const txParams = await this.getDirectAddLiquidityTxParams(provider, params);
+    return via.send(txParams);
+  }
+  async createResetGasBody(params) {
+    return (0, import_ton2.beginCell)().storeUint(DEX_OP_CODES.RESET_GAS, 32).storeUint(params?.queryId ?? 0, 64).endCell();
+  }
+  /**
+   * Build all data required to execute a `reset_gas` transaction.
+   *
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} all data required to execute a `reset_gas` transaction.
+   */
+  async getResetGasTxParams(provider, params) {
+    const to = this.address;
+    const body = await this.createResetGasBody({
+      queryId: params?.queryId
+    });
+    const value = BigInt(params?.gasAmount ?? this.gasConstants.resetGas);
+    return { to, value, body };
+  }
+  async sendResetGas(provider, via, params) {
+    const txParams = await this.getResetGasTxParams(provider, params);
+    return via.send(txParams);
+  }
+  /**
+   * @returns structure containing current state of the lp account.
+   */
+  async getLpAccountData(provider) {
+    const result = await provider.get("get_lp_account_data", []);
+    return {
+      userAddress: result.stack.readAddress(),
+      poolAddress: result.stack.readAddress(),
+      amount0: result.stack.readBigNumber(),
+      amount1: result.stack.readBigNumber()
+    };
+  }
+}, __publicField(_a2, "version", DEX_VERSION.v1), __publicField(_a2, "gasConstants", {
+  refund: (0, import_ton2.toNano)("0.3"),
+  directAddLp: (0, import_ton2.toNano)("0.3"),
+  resetGas: (0, import_ton2.toNano)("0.3")
+}), _a2);
+
+// node_modules/@ston-fi/sdk/dist/chunk-ZZPZXK37.js
+var import_ton3 = __toESM(require_dist3(), 1);
+var JettonMinter = class extends Contract {
+  async getWalletAddress(provider, ownerAddress) {
+    const result = await provider.get("get_wallet_address", [
+      {
+        type: "slice",
+        cell: (0, import_ton3.beginCell)().storeAddress(toAddress(ownerAddress)).endCell()
+      }
+    ]);
+    return result.stack.readAddress();
+  }
+  async getJettonData(provider) {
+    const result = await provider.get("get_jetton_data", []);
+    const jettonData = {
+      totalSupply: result.stack.readBigNumber(),
+      canIncSupply: Boolean(result.stack.readNumber()),
+      adminAddress: result.stack.readAddressOpt(),
+      contentRaw: result.stack.readCell(),
+      jettonWalletCode: result.stack.readCell()
+    };
+    return jettonData;
+  }
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-6OHMCTKH.js
+var JettonWallet = class extends Contract {
+  async getBalance(provider) {
+    const state2 = await provider.getState();
+    if (state2.state.type !== "active") {
+      return BigInt(0);
+    }
+    const { balance } = await this.getWalletData(provider);
+    return balance;
+  }
+  async getWalletData(provider) {
+    const result = await provider.get("get_wallet_data", []);
+    return {
+      balance: result.stack.readBigNumber(),
+      ownerAddress: result.stack.readAddress(),
+      jettonMasterAddress: result.stack.readAddress(),
+      jettonWalletCode: result.stack.readCell()
+    };
+  }
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-OREDCISV.js
+var import_ton4 = __toESM(require_dist3(), 1);
+var _a3;
+var PoolV1 = (_a3 = class extends JettonMinter {
+  constructor(address4, { gasConstants, ...options } = {}) {
+    super(address4, options);
+    __publicField(this, "gasConstants");
+    this.gasConstants = {
+      ..._a3.gasConstants,
+      ...gasConstants
+    };
+  }
+  async createCollectFeesBody(params) {
+    return (0, import_ton4.beginCell)().storeUint(DEX_OP_CODES.COLLECT_FEES, 32).storeUint(params?.queryId ?? 0, 64).endCell();
+  }
+  /**
+   * Build all data required to execute a `collect_fees` transaction.
+   *
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} all data required to execute a `collect_fees` transaction.
+   */
+  async getCollectFeeTxParams(provider, params) {
+    const to = this.address;
+    const body = await this.createCollectFeesBody({
+      queryId: params?.queryId
+    });
+    const value = BigInt(params?.gasAmount ?? this.gasConstants.collectFees);
+    return { to, value, body };
+  }
+  async sendCollectFees(provider, via, params) {
+    const txParams = await this.getCollectFeeTxParams(provider, params);
+    return via.send(txParams);
+  }
+  async createBurnBody(params) {
+    return (0, import_ton4.beginCell)().storeUint(DEX_OP_CODES.BURN, 32).storeUint(params?.queryId ?? 0, 64).storeCoins(BigInt(params.amount)).storeAddress(toAddress(params.responseAddress)).storeMaybeRef().endCell();
+  }
+  /**
+   * Build all data required to execute a `burn` transaction.
+   *
+   * @param {bigint | number} params.amount - Amount of lp tokens to burn (in basic token units)
+   * @param {Address | string} params.responseAddress - Address of a user
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} all data required to execute a `burn` transaction.
+   */
+  async getBurnTxParams(provider, params) {
+    const [to, body] = await Promise.all([
+      this.getWalletAddress(provider, params.responseAddress),
+      this.createBurnBody({
+        amount: params.amount,
+        responseAddress: params.responseAddress,
+        queryId: params.queryId
+      })
+    ]);
+    const value = BigInt(params.gasAmount ?? this.gasConstants.burn);
+    return { to, value, body };
+  }
+  async sendBurn(provider, via, params) {
+    const txParams = await this.getBurnTxParams(provider, params);
+    return via.send(txParams);
+  }
+  /**
+   * Estimate the expected result of the amount of jettonWallet tokens swapped to the other token of the pool
+   *
+   * @param {bigint | number} params.amount - Amount of tokens to swap (in basic token units)
+   * @param {Address | string} params.jettonWallet - jetton wallet address (owned by the router)
+   *
+   * @returns structure with the expected result of a token swap
+   */
+  async getExpectedOutputs(provider, params) {
+    const result = await provider.get("get_expected_outputs", [
+      { type: "int", value: BigInt(params.amount) },
+      {
+        type: "slice",
+        cell: (0, import_ton4.beginCell)().storeAddress(toAddress(params.jettonWallet)).endCell()
+      }
+    ]);
+    return {
+      jettonToReceive: result.stack.readBigNumber(),
+      protocolFeePaid: result.stack.readBigNumber(),
+      refFeePaid: result.stack.readBigNumber()
+    };
+  }
+  /**
+   * Estimate an expected amount of lp tokens minted when providing liquidity.
+   *
+   * @param {bigint | number} params.amount0 - Amount of tokens for the first Jetton (in basic token units)
+   * @param {bigint | number} params.amount1 - Amount of tokens for the second Jetton (in basic token units)
+   *
+   * @returns {bigint} an estimated amount of liquidity tokens to be minted
+   */
+  async getExpectedTokens(provider, params) {
+    const result = await provider.get("get_expected_tokens", [
+      { type: "int", value: BigInt(params.amount0) },
+      { type: "int", value: BigInt(params.amount1) }
+    ]);
+    return result.stack.readBigNumber();
+  }
+  /**
+   * Estimate expected liquidity freed upon burning liquidity tokens.
+   *
+   * @param {bigint | number} params.jettonAmount - Amount of liquidity tokens (in basic token units)
+   *
+   * @returns structure with expected freed liquidity
+   */
+  async getExpectedLiquidity(provider, params) {
+    const result = await provider.get("get_expected_liquidity", [
+      { type: "int", value: BigInt(params.jettonAmount) }
+    ]);
+    return {
+      amount0: result.stack.readBigNumber(),
+      amount1: result.stack.readBigNumber()
+    };
+  }
+  /**
+   * @param {Address | string} params.ownerAddress - Address of a user
+   *
+   * @returns {Address} the lp account address of a user
+   */
+  async getLpAccountAddress(provider, params) {
+    const result = await provider.get("get_lp_account_address", [
+      {
+        type: "slice",
+        cell: (0, import_ton4.beginCell)().storeAddress(toAddress(params.ownerAddress)).endCell()
+      }
+    ]);
+    return result.stack.readAddress();
+  }
+  /**
+   * @param {Address | string} params.ownerAddress - Address of a user
+   *
+   * @returns {JettonWallet} a JettonWallet instance with address returned by getJettonWalletAddress
+   */
+  async getJettonWallet(provider, params) {
+    const jettonWalletAddress = await this.getWalletAddress(
+      provider,
+      params.ownerAddress
+    );
+    return JettonWallet.create(jettonWalletAddress);
+  }
+  /**
+   * @returns structure containing current state of the pool.
+   */
+  async getPoolData(provider) {
+    const result = await provider.get("get_pool_data", []);
+    return {
+      reserve0: result.stack.readBigNumber(),
+      reserve1: result.stack.readBigNumber(),
+      token0WalletAddress: result.stack.readAddress(),
+      token1WalletAddress: result.stack.readAddress(),
+      lpFee: result.stack.readBigNumber(),
+      protocolFee: result.stack.readBigNumber(),
+      refFee: result.stack.readBigNumber(),
+      protocolFeeAddress: result.stack.readAddress(),
+      collectedToken0ProtocolFee: result.stack.readBigNumber(),
+      collectedToken1ProtocolFee: result.stack.readBigNumber()
+    };
+  }
+  /**
+   * @param {Address | string} params.ownerAddress - Address of a user
+   *
+   * @returns {LpAccount} object for address returned by getLpAccountAddress
+   */
+  async getLpAccount(provider, params) {
+    const lpAccountAddress = await this.getLpAccountAddress(provider, params);
+    return LpAccountV1.create(lpAccountAddress);
+  }
+}, __publicField(_a3, "version", DEX_VERSION.v1), __publicField(_a3, "gasConstants", {
+  collectFees: (0, import_ton4.toNano)("1.1"),
+  burn: (0, import_ton4.toNano)("0.5")
+}), _a3);
+
+// node_modules/@ston-fi/sdk/dist/chunk-BZOLUFTK.js
+var import_ton5 = __toESM(require_dist3(), 1);
+var HOLE_ADDRESS = import_ton5.Address.parse(
+  "0:0000000000000000000000000000000000000000000000000000000000000000"
+);
+
+// node_modules/@ston-fi/sdk/dist/chunk-VGVCKGFT.js
+var UnmatchedPtonVersion = class extends Error {
+  constructor({
+    expected,
+    received
+  }) {
+    super(
+      `The version of the provided pTON (${received}) does not match the expected version (${expected})`
+    );
+  }
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-7OWKQS2D.js
+var import_ton6 = __toESM(require_dist3(), 1);
+function createJettonTransferMessage(params) {
+  const builder = (0, import_ton6.beginCell)();
+  builder.storeUint(260734629, 32);
+  builder.storeUint(params.queryId, 64);
+  builder.storeCoins(BigInt(params.amount));
+  builder.storeAddress(toAddress(params.destination));
+  builder.storeAddress(
+    params.responseDestination ? toAddress(params.responseDestination) : void 0
+  );
+  if (params.customPayload) {
+    builder.storeBit(true);
+    builder.storeRef(params.customPayload);
+  } else {
+    builder.storeBit(false);
+  }
+  builder.storeCoins(BigInt(params.forwardTonAmount));
+  if (params.forwardPayload) {
+    builder.storeBit(true);
+    builder.storeRef(params.forwardPayload);
+  } else {
+    builder.storeBit(false);
+  }
+  return builder.endCell();
+}
+
+// node_modules/@ston-fi/sdk/dist/chunk-QLGZ6VJX.js
+var import_ton7 = __toESM(require_dist3(), 1);
+var _a4;
+var RouterV1 = (_a4 = class extends Contract {
+  constructor(address22 = _a4.address, { gasConstants, ...options } = {}) {
+    super(address22, options);
+    __publicField(this, "gasConstants");
+    this.gasConstants = {
+      ..._a4.gasConstants,
+      ...gasConstants
+    };
+  }
+  async createSwapBody(params) {
+    const builder = (0, import_ton7.beginCell)();
+    builder.storeUint(DEX_OP_CODES.SWAP, 32);
+    builder.storeAddress(toAddress(params.askJettonWalletAddress));
+    builder.storeCoins(BigInt(params.minAskAmount));
+    builder.storeAddress(toAddress(params.userWalletAddress));
+    const referralAddress = this.maybeReferralAddress(params.referralAddress);
+    if (referralAddress) {
+      builder.storeUint(1, 1);
+      builder.storeAddress(referralAddress);
+    } else {
+      builder.storeUint(0, 1);
+    }
+    return builder.endCell();
+  }
+  /**
+   * Build all data required to execute a jetton to jetton `swap` transaction
+   *
+   * @param {Address | string} params.userWalletAddress - User's address
+   * @param {Address | string} params.offerJettonAddress - Jetton address of a token to be swapped
+   * @param {Address | string} params.askJettonAddress - Jetton address of a token to be received
+   * @param {bigint | number} params.offerAmount - Amount of tokens to be swapped (in basic token units)
+   * @param {bigint | number} params.minAskAmount - Minimum amount of tokens received (in basic token units)
+   * @param {Address | string | undefined} params.referralAddress - Optional; referral address
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | string | undefined} params.forwardGasAmount - Optional; Custom transaction forward gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   * @param {Cell | undefined} params.jettonCustomPayload - Optional; custom payload for the jetton transfer message
+   * @param {Address | string | undefined} params.transferExcessAddress - Optional; address to transfer excess tokens
+   *
+   * @returns {SenderArguments} data required to execute a jetton `swap` transaction
+   */
+  async getSwapJettonToJettonTxParams(provider, params) {
+    const [offerJettonWalletAddress, askJettonWalletAddress] = await Promise.all([
+      params.offerJettonWalletAddress ? toAddress(params.offerJettonWalletAddress) : provider.open(JettonMinter.create(params.offerJettonAddress)).getWalletAddress(params.userWalletAddress),
+      params.askJettonWalletAddress ? params.askJettonWalletAddress : provider.open(JettonMinter.create(params.askJettonAddress)).getWalletAddress(this.address)
+    ]);
+    const forwardPayload = await this.createSwapBody({
+      userWalletAddress: params.userWalletAddress,
+      minAskAmount: params.minAskAmount,
+      askJettonWalletAddress,
+      referralAddress: params.referralAddress
+    });
+    const forwardTonAmount = BigInt(
+      params.forwardGasAmount ?? this.gasConstants.swapJettonToJetton.forwardGasAmount
+    );
+    const body = createJettonTransferMessage({
+      queryId: params.queryId ?? 0,
+      amount: params.offerAmount,
+      destination: this.address,
+      responseDestination: params.transferExcessAddress ?? params.userWalletAddress,
+      customPayload: params.jettonCustomPayload,
+      forwardTonAmount,
+      forwardPayload
+    });
+    const value = BigInt(
+      params.gasAmount ?? this.gasConstants.swapJettonToJetton.gasAmount
+    );
+    return {
+      to: offerJettonWalletAddress,
+      value,
+      body
+    };
+  }
+  async sendSwapJettonToJetton(provider, via, params) {
+    const txParams = await this.getSwapJettonToJettonTxParams(provider, params);
+    return via.send(txParams);
+  }
+  /**
+   * Build all data required to execute a jetton to ton `swap` transaction
+   *
+   * @param {Address | string} params.userWalletAddress - User's address
+   * @param {Address | string} params.offerJettonAddress - Jetton address of a token to be swapped
+   * @param {PtonV1} params.proxyTon - Proxy ton contract
+   * @param {bigint | number} params.offerAmount - Amount of tokens to be swapped (in basic token units)
+   * @param {bigint | number} params.minAskAmount - Minimum amount of tokens received (in basic token units)
+   * @param {Address | string | undefined} params.referralAddress - Optional; referral address
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | string | undefined} params.forwardGasAmount - Optional; Custom transaction forward gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   * @param {Cell | undefined} params.jettonCustomPayload - Optional; custom payload for the jetton transfer message
+   * @param {Address | string | undefined} params.transferExcessAddress - Optional; address to transfer excess tokens
+   *
+   * @returns {SenderArguments} data required to execute a jetton `swap` transaction
+   */
+  async getSwapJettonToTonTxParams(provider, params) {
+    this.assertProxyTon(params.proxyTon);
+    return await this.getSwapJettonToJettonTxParams(provider, {
+      ...params,
+      askJettonAddress: params.askJettonWalletAddress ?? params.proxyTon.address,
+      gasAmount: params.gasAmount ?? this.gasConstants.swapJettonToTon.gasAmount,
+      forwardGasAmount: params.forwardGasAmount ?? this.gasConstants.swapJettonToTon.forwardGasAmount
+    });
+  }
+  async sendSwapJettonToTon(provider, via, params) {
+    const txParams = await this.getSwapJettonToTonTxParams(provider, params);
+    return via.send(txParams);
+  }
+  /**
+   * Build all data required to execute a ton to jetton `swap` transaction
+   *
+   * @param {Address | string} params.userWalletAddress - User's address
+   * @param {PtonV1} params.proxyTon - Proxy ton contract
+   * @param {Address | string} params.askJettonAddress - Jetton address of a token to be received
+   * @param {bigint | number} params.offerAmount - Amount of ton to be swapped (in nanoTons)
+   * @param {bigint | number} params.minAskAmount - Minimum amount of tokens received (in basic token units)
+   * @param {Address | string | undefined} params.referralAddress - Optional; Referral address
+   * @param {bigint | number | string | undefined} params.forwardGasAmount - Optional; Custom transaction forward gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} data required to execute a ton to jetton `swap` transaction
+   */
+  async getSwapTonToJettonTxParams(provider, params) {
+    this.assertProxyTon(params.proxyTon);
+    const askJettonWalletAddress = params.askJettonWalletAddress ?? await provider.open(JettonMinter.create(params.askJettonAddress)).getWalletAddress(this.address);
+    const forwardPayload = await this.createSwapBody({
+      userWalletAddress: params.userWalletAddress,
+      minAskAmount: params.minAskAmount,
+      askJettonWalletAddress,
+      referralAddress: params.referralAddress
+    });
+    const forwardTonAmount = BigInt(
+      params.forwardGasAmount ?? this.gasConstants.swapTonToJetton.forwardGasAmount
+    );
+    return await provider.open(params.proxyTon).getTonTransferTxParams({
+      queryId: params.queryId ?? 0,
+      tonAmount: params.offerAmount,
+      destinationAddress: this.address,
+      destinationWalletAddress: params.offerJettonWalletAddress,
+      refundAddress: params.userWalletAddress,
+      forwardPayload,
+      forwardTonAmount
+    });
+  }
+  async sendSwapTonToJetton(provider, via, params) {
+    const txParams = await this.getSwapTonToJettonTxParams(provider, params);
+    return via.send(txParams);
+  }
+  async createProvideLiquidityBody(params) {
+    return (0, import_ton7.beginCell)().storeUint(DEX_OP_CODES.PROVIDE_LP, 32).storeAddress(toAddress(params.routerWalletAddress)).storeCoins(BigInt(params.minLpOut)).endCell();
+  }
+  /**
+   * Collect all data required to execute a jetton `provide_lp` transaction
+   *
+   * @param {Address | string} params.userWalletAddress - User's address
+   * @param {Address | string} params.sendTokenAddress - Address of the provided Jetton token
+   * @param {Address | string} params.otherTokenAddress - Address of the other Jetton token in pair
+   * @param {bigint | number} params.sendAmount - Amount of the first token deposited as liquidity (in basic token units)
+   * @param {bigint | number} params.minLpOut - Minimum amount of created liquidity tokens (in basic token units)
+   * @param {bigint | number | string | undefined} params.gasAmount - Optional; Custom transaction gas amount (in nanoTons)
+   * @param {bigint | number | string | undefined} params.forwardGasAmount - Optional; Custom transaction forward gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   * @param {Cell | undefined} params.jettonCustomPayload - Optional; custom payload for the jetton transfer message
+   *
+   * @returns {SenderArguments} data required to execute a jetton `provide_lp` transaction
+   */
+  async getProvideLiquidityJettonTxParams(provider, params) {
+    const [jettonWalletAddress, routerWalletAddress] = await Promise.all([
+      provider.open(JettonMinter.create(params.sendTokenAddress)).getWalletAddress(params.userWalletAddress),
+      provider.open(JettonMinter.create(params.otherTokenAddress)).getWalletAddress(this.address)
+    ]);
+    const forwardPayload = await this.createProvideLiquidityBody({
+      routerWalletAddress,
+      minLpOut: params.minLpOut
+    });
+    const forwardTonAmount = BigInt(
+      params.forwardGasAmount ?? this.gasConstants.provideLpJetton.forwardGasAmount
+    );
+    const body = createJettonTransferMessage({
+      queryId: params.queryId ?? 0,
+      amount: params.sendAmount,
+      destination: this.address,
+      responseDestination: params.transferExcessAddress ?? params.userWalletAddress,
+      customPayload: params.jettonCustomPayload,
+      forwardTonAmount,
+      forwardPayload
+    });
+    const value = BigInt(
+      params.gasAmount ?? this.gasConstants.provideLpJetton.gasAmount
+    );
+    return {
+      to: jettonWalletAddress,
+      value,
+      body
+    };
+  }
+  async sendProvideLiquidityJetton(provider, via, params) {
+    const txParams = await this.getProvideLiquidityJettonTxParams(
+      provider,
+      params
+    );
+    return via.send(txParams);
+  }
+  /**
+   * Collect all data required to execute a proxy ton `provide_lp` transaction
+   *
+   * @param {Address | string} params.userWalletAddress - User's address
+   * @param {PtonV1} params.proxyTon - proxy ton contract
+   * @param {Address | string} params.otherTokenAddress - Address of the other Jetton token in pair
+   * @param {bigint | number} params.sendAmount - Amount of ton deposited as liquidity (in nanoTons)
+   * @param {bigint | number} params.minLpOut - Minimum amount of created liquidity tokens (in basic token units)
+   * @param {bigint | number | string | undefined} params.forwardGasAmount - Optional; Custom transaction forward gas amount (in nanoTons)
+   * @param {bigint | number | undefined} params.queryId - Optional; query id
+   *
+   * @returns {SenderArguments} data required to execute a proxy ton `provide_lp` transaction
+   */
+  async getProvideLiquidityTonTxParams(provider, params) {
+    this.assertProxyTon(params.proxyTon);
+    const routerWalletAddress = await provider.open(JettonMinter.create(params.otherTokenAddress)).getWalletAddress(this.address);
+    const forwardPayload = await this.createProvideLiquidityBody({
+      routerWalletAddress,
+      minLpOut: params.minLpOut
+    });
+    const forwardTonAmount = BigInt(
+      params.forwardGasAmount ?? this.gasConstants.provideLpTon.forwardGasAmount
+    );
+    return await provider.open(params.proxyTon).getTonTransferTxParams({
+      queryId: params.queryId ?? 0,
+      tonAmount: params.sendAmount,
+      destinationAddress: this.address,
+      refundAddress: params.userWalletAddress,
+      forwardPayload,
+      forwardTonAmount
+    });
+  }
+  async sendProvideLiquidityTon(provider, via, params) {
+    const txParams = await this.getProvideLiquidityTonTxParams(
+      provider,
+      params
+    );
+    return via.send(txParams);
+  }
+  assertProxyTon(proxyTon) {
+    if (proxyTon.version !== pTON_VERSION.v1) {
+      throw new UnmatchedPtonVersion({
+        expected: pTON_VERSION.v1,
+        received: proxyTon.version
+      });
+    }
+  }
+  /**
+   * **Note:** It's necessary to specify addresses of Jetton wallets of the router as the arguments of this method.
+   * These addresses can be retrieved with getJettonWalletAddress of the Jetton minter.
+   *
+   * @param {Address | string} params.token0 - The address of the router's wallet of first Jetton
+   * @param {Address | string} params.token1 - The address of the router's wallet of second Jetton
+   *
+   * @returns {Address} an address of a pool for a specified pair of assets.
+   */
+  async getPoolAddress(provider, params) {
+    const result = await provider.get("get_pool_address", [
+      {
+        type: "slice",
+        cell: (0, import_ton7.beginCell)().storeAddress(toAddress(params.token0)).endCell()
+      },
+      {
+        type: "slice",
+        cell: (0, import_ton7.beginCell)().storeAddress(toAddress(params.token1)).endCell()
+      }
+    ]);
+    return result.stack.readAddress();
+  }
+  /**
+   * @param {Address | string} params.token0 - The address of the first Jetton minter
+   * @param {Address | string} params.token1 - The address of the second Jetton minter
+   *
+   * @returns {Address} an address of a pool for a specified pair of assets.
+   */
+  async getPoolAddressByJettonMinters(provider, params) {
+    const [jetton0WalletAddress, jetton1WalletAddress] = await Promise.all([
+      provider.open(JettonMinter.create(params.token0)).getWalletAddress(this.address),
+      provider.open(JettonMinter.create(params.token1)).getWalletAddress(this.address)
+    ]);
+    const poolAddress = await this.getPoolAddress(provider, {
+      token0: jetton0WalletAddress,
+      token1: jetton1WalletAddress
+    });
+    return poolAddress;
+  }
+  /**
+   * @param {Address | string} params.token0 - The address of the first Jetton minter
+   * @param {Address | string} params.token1 - The address of the second Jetton minter
+   *
+   * @returns {PoolV1} object for a pool with specified Jetton token addresses.
+   */
+  async getPool(provider, params) {
+    const poolAddress = await this.getPoolAddressByJettonMinters(provider, {
+      token0: params.token0,
+      token1: params.token1
+    });
+    return PoolV1.create(poolAddress);
+  }
+  /**
+   * @returns current state of the router.
+   */
+  async getRouterData(provider) {
+    const result = await provider.get("get_router_data", []);
+    return {
+      isLocked: result.stack.readBoolean(),
+      adminAddress: result.stack.readAddress(),
+      tempUpgrade: result.stack.readCell(),
+      poolCode: result.stack.readCell(),
+      jettonLpWalletCode: result.stack.readCell(),
+      lpAccountCode: result.stack.readCell()
+    };
+  }
+  maybeReferralAddress(referralAddress) {
+    if (!referralAddress) return null;
+    const referralAddressParsed = toAddress(referralAddress);
+    if (referralAddressParsed.equals(HOLE_ADDRESS)) return null;
+    return referralAddressParsed;
+  }
+}, __publicField(_a4, "version", DEX_VERSION.v1), __publicField(_a4, "address", (0, import_ton7.address)(ROUTER_ADDRESS)), __publicField(_a4, "gasConstants", {
+  swapJettonToJetton: {
+    gasAmount: (0, import_ton7.toNano)("0.22"),
+    forwardGasAmount: (0, import_ton7.toNano)("0.175")
+  },
+  swapJettonToTon: {
+    gasAmount: (0, import_ton7.toNano)("0.17"),
+    forwardGasAmount: (0, import_ton7.toNano)("0.125")
+  },
+  swapTonToJetton: {
+    forwardGasAmount: (0, import_ton7.toNano)("0.185")
+  },
+  provideLpJetton: {
+    gasAmount: (0, import_ton7.toNano)("0.3"),
+    forwardGasAmount: (0, import_ton7.toNano)("0.24")
+  },
+  provideLpTon: {
+    forwardGasAmount: (0, import_ton7.toNano)("0.26")
+  }
+}), _a4);
+
+// node_modules/@ston-fi/sdk/dist/chunk-WC6BMQXZ.js
+var pTON_OP_CODES = {
+  DEPLOY_WALLET: 1824798067
+};
+
+// node_modules/@ston-fi/sdk/dist/chunk-PFUMIEMI.js
+var import_ton8 = __toESM(require_dist3(), 1);
+var _a5;
+var PtonV1 = (_a5 = class extends JettonMinter {
+  constructor(address22 = _a5.address, { gasConstants, ...options } = {}) {
+    super(address22, options);
+    __publicField(this, "version", _a5.version);
+    __publicField(this, "gasConstants");
+    this.gasConstants = {
+      ..._a5.gasConstants,
+      ...gasConstants
+    };
+  }
+  async getTonTransferTxParams(provider, params) {
+    const to = params.destinationWalletAddress ? toAddress(params.destinationWalletAddress) : await this.getWalletAddress(provider, params.destinationAddress);
+    const body = createJettonTransferMessage({
+      queryId: params.queryId ?? 0,
+      amount: params.tonAmount,
+      destination: params.destinationAddress,
+      forwardTonAmount: BigInt(params.forwardTonAmount ?? 0),
+      forwardPayload: params.forwardPayload
+    });
+    const value = BigInt(params.tonAmount) + BigInt(params.forwardTonAmount ?? 0);
+    return { to, value, body };
+  }
+  async sendTonTransfer(provider, via, params) {
+    const txParams = await this.getTonTransferTxParams(provider, params);
+    return via.send(txParams);
+  }
+  async createDeployWalletBody(params) {
+    return (0, import_ton8.beginCell)().storeUint(pTON_OP_CODES.DEPLOY_WALLET, 32).storeUint(params.queryId ?? 0, 64).storeAddress(toAddress(params.ownerAddress)).endCell();
+  }
+  async getDeployWalletTxParams(provider, params) {
+    const to = this.address;
+    const body = await this.createDeployWalletBody({
+      ownerAddress: params.ownerAddress,
+      queryId: params?.queryId
+    });
+    const value = BigInt(params?.gasAmount ?? this.gasConstants.deployWallet);
+    return { to, value, body };
+  }
+  async sendDeployWallet(provider, via, params) {
+    const txParams = await this.getDeployWalletTxParams(provider, params);
+    return via.send(txParams);
+  }
+}, __publicField(_a5, "version", pTON_VERSION.v1), __publicField(_a5, "address", (0, import_ton8.address)(
+  "EQCM3B12QK1e4yZSf8GtBRT0aLMNyEsBc_DhVfRRtOEffLez"
+)), __publicField(_a5, "gasConstants", {
+  deployWallet: (0, import_ton8.toNano)("1.05")
+}), _a5);
+
+// node_modules/@ston-fi/sdk/dist/chunk-TO5IKSJT.js
+var DEX = {
+  Router: RouterV1,
+  Pool: PoolV1,
+  LpAccount: LpAccountV1,
+  pTON: PtonV1
+};
 
 // src/config.js
 var NETWORK = "testnet";
 var SERVICE_FEE_TON = 0;
 var FEE_WALLET = "";
 var EXPLORER = NETWORK === "testnet" ? "https://testnet.tonviewer.io" : "https://tonviewer.io";
+var LIQUIDITY_FEE_TON = 0;
+var STON_ROUTER = NETWORK === "testnet" ? "EQBsGx9ArADUrREB34W-ghgsCgBShvfUr4Jvlu-0KGc33Rbt" : "EQB3ncyBUTjZUA5EnFKR5_EnOMI9V1tTEAAPaiU71gc4TiUt";
+var PTON_MASTER = "0:8cdc1d7640ad5ee326527fc1ad0514f468b30dc84b0173f0e155f451b4e11f7c";
+var RPC_ENDPOINT = NETWORK === "testnet" ? "https://testnet-v4.tonhubapi.com" : "https://mainnet-v4.tonhubapi.com";
+var TONCENTER_API = NETWORK === "testnet" ? "https://testnet.toncenter.com/api/v3" : "https://toncenter.com/api/v3";
+
+// src/liquidity.js
+var { Router, pTON } = DEX;
+function friendly(addr) {
+  return addr.toString({ testOnly: NETWORK === "testnet", bounceable: true });
+}
+function isqrt(n2) {
+  if (n2 < 0n) throw new Error("isqrt of negative number");
+  if (n2 < 2n) return n2;
+  let x = n2;
+  let y = (x + 1n) / 2n;
+  while (y < x) {
+    x = y;
+    y = (x + n2 / x) / 2n;
+  }
+  return x;
+}
+async function fetchJettonInfo(jettonMaster) {
+  try {
+    const raw = import_core2.Address.parse(String(jettonMaster)).toRawString();
+    const res = await fetch(`${TONCENTER_API}/jetton/masters?address=${encodeURIComponent(raw)}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const master = data.jetton_masters && data.jetton_masters[0];
+    const content = master && master.jetton_content || {};
+    if (!content.name && !content.symbol) return null;
+    return {
+      name: content.name || "",
+      symbol: content.symbol || "",
+      decimals: content.decimals !== void 0 ? parseInt(content.decimals, 10) : null
+    };
+  } catch {
+    return null;
+  }
+}
+async function buildLiquidity({ userAddress, jettonMaster, tonAmount, tokenAmount, tokenDecimals }) {
+  const user = typeof userAddress === "string" ? import_core2.Address.parse(userAddress) : userAddress;
+  const jetton = import_core2.Address.parse(String(jettonMaster));
+  const ptonAddr = import_core2.Address.parse(PTON_MASTER);
+  const routerAddr = import_core2.Address.parse(STON_ROUTER);
+  if (jetton.equals(ptonAddr)) throw new Error("That is the proxy TON address itself \u2014 enter your token's Jetton master address.");
+  const tonNano = (0, import_core2.toNano)(String(tonAmount).trim());
+  if (tonNano <= 0n) throw new Error("TON amount must be greater than zero");
+  const tokenBase = parseSupplyToBase(tokenAmount, tokenDecimals);
+  const client = new import_ton9.TonClient4({ endpoint: RPC_ENDPOINT });
+  const router = client.open(new Router(routerAddr));
+  const proxyTon = new pTON(ptonAddr);
+  const poolAddress = await router.getPoolAddressByJettonMinters({ token0: ptonAddr, token1: jetton });
+  let expected = null;
+  try {
+    const pool = client.open(await router.getPool({ token0: ptonAddr, token1: jetton }));
+    const data = await pool.getPoolData();
+    if (data.reserve0 > 0n && data.reserve1 > 0n) {
+      const routerPtonWallet = await client.open(proxyTon).getWalletAddress(routerAddr);
+      const tonIsToken0 = data.token0WalletAddress.equals(routerPtonWallet);
+      expected = await pool.getExpectedTokens(tonIsToken0 ? { amount0: tonNano, amount1: tokenBase } : { amount0: tokenBase, amount1: tonNano });
+    }
+  } catch {
+    expected = null;
+  }
+  if (expected === null) expected = isqrt(tonNano * tokenBase);
+  const minLpOut = expected * 95n / 100n;
+  const jettonTx = await router.getProvideLiquidityJettonTxParams({
+    userWalletAddress: user,
+    sendTokenAddress: jetton,
+    otherTokenAddress: ptonAddr,
+    sendAmount: tokenBase,
+    minLpOut
+  });
+  const tonTx = await router.getProvideLiquidityTonTxParams({
+    userWalletAddress: user,
+    proxyTon,
+    otherTokenAddress: jetton,
+    sendAmount: tonNano,
+    minLpOut
+  });
+  const toMessage = (tx) => ({
+    address: tx.to.toString(),
+    amount: tx.value.toString(),
+    payload: tx.body ? tx.body.toBoc().toString("base64") : void 0
+  });
+  return {
+    jettonMessage: toMessage(jettonTx),
+    tonMessage: toMessage(tonTx),
+    jettonTx,
+    tonTx,
+    poolAddress,
+    expectedLp: expected,
+    minLpOut
+  };
+}
 
 // contracts/jetton-minter.hex
 var jetton_minter_default = "b5ee9c7241020e010002a3000114ff00f4a413f4bcf2c80b01020162020b0202cc030a01f5d906380492f81f000e8698180b8d8492f81f07d207d2018fd0018b8eb90fd0018fd001839d4da0001698fe99ff6a2687d007d206a6a18400aa9385d47199a9a9b1b289a6382f97024817d207d006a18106840306b90fd001812881a282178048a502819e428027d012c678b666664f6aa7041083deecbef29385d40404f48ee036373701fa00fa40f82854120670542013541403c85004fa0258cf1601cf16ccc922c8cb0112f400f400cb00c9f9007074c8cb02ca07cbffc9d05006c705f2e04aa1034545c85004fa0258cf16ccccc9ed5401fa403020d70b01c300915be30de082102c76b9735270bae30235373723c003e3023502c00405060809003e8210d53276db708010c8cb055003cf1622fa0212cb6acb1fcb3fc98042fb0001fe365f03820898968015a015bcf2e04b02fa40d3003095c821cf16c9916de28210d1735400708018c8cb055005cf1624fa0214cb6a13cb1f14cb3f23fa443070ba8e33f828440370542013541403c85004fa0258cf1601cf16ccc922c8cb0112f400f400cb00c9f9007074c8cb02ca07cbffc9d0cf16966c227001cb01e2f40007000ac98040fb000034335035c705f2e04903fa403059c85004fa0258cf16ccccc9ed5400428e185124c705f2e049d4304300c85004fa0258cf16ccccc9ed54e05f05840ff2f00093b3f0508806e0a84026a8280790a009f404b19e2c039e2d99924591960225e801e80196019241f200e0e9919605940f97ff93a0ef003191960ab19e2ca009f4042796d625999992e3f60102037a600c0d007dadbcf6a2687d007d206a6a183618fc1400b82a1009aa0a01e428027d012c678b00e78b666491646580897a007a00658064fc80383a6465816503e5ffe4e840001faf16f6a2687d007d206a6a183faa90409072e86f";
@@ -47805,9 +62752,16 @@ var $ = (id) => document.getElementById(id);
 var statusEl = $("status");
 var resultEl = $("result");
 var deployBtn = $("deploy");
+var liqBtn = $("liq-btn");
+var liqResultEl = $("liq-result");
 function setStatus(text, kind = "") {
   statusEl.textContent = text;
   statusEl.className = "status " + kind;
+}
+function setLiqStatus(text, kind = "") {
+  const el = $("liq-status");
+  el.textContent = text;
+  el.className = "status " + kind;
 }
 var tonConnectUI = new TonConnectUI({
   manifestUrl: new URL("tonconnect-manifest.json", window.location.href).href,
@@ -47819,21 +62773,26 @@ tonConnectUI.onStatusChange((w) => {
   resultEl.style.display = "none";
   if (!w) {
     setStatus("Connect your wallet to create a token.");
+    setLiqStatus("Connect your wallet, then fill in the pool amounts.");
     deployBtn.disabled = true;
+    liqBtn.disabled = true;
     return;
   }
   if (w.account.chain !== WANT_CHAIN) {
     setStatus(`Wrong network: your wallet is on ${w.account.chain === CHAIN.TESTNET ? "testnet" : "mainnet"}, this page runs on ${NETWORK}. Switch the network in your wallet app, then reconnect.`, "error");
     deployBtn.disabled = true;
+    liqBtn.disabled = true;
     return;
   }
   setStatus(`Wallet connected (${NETWORK}). Fill in the token details and deploy.`, "ok");
+  setLiqStatus(`Wallet connected (${NETWORK}). Fill in the pool amounts.`, "ok");
   deployBtn.disabled = false;
+  liqBtn.disabled = false;
 });
 $("form").addEventListener("submit", async (e2) => {
   e2.preventDefault();
   if (!wallet) return;
-  const owner = import_core2.Address.parse(wallet.account.address);
+  const owner = import_core3.Address.parse(wallet.account.address);
   const name = $("name").value.trim();
   const symbol = $("symbol").value.trim().toUpperCase();
   const decimals = parseInt($("decimals").value, 10);
@@ -47849,7 +62808,7 @@ $("form").addEventListener("submit", async (e2) => {
   }
   const messages = [];
   if (SERVICE_FEE_TON > 0 && FEE_WALLET) {
-    messages.push({ address: FEE_WALLET, amount: (0, import_core2.toNano)(String(SERVICE_FEE_TON)).toString() });
+    messages.push({ address: FEE_WALLET, amount: (0, import_core3.toNano)(String(SERVICE_FEE_TON)).toString() });
   }
   messages.push({
     address: built.address.toString(),
@@ -47869,12 +62828,96 @@ $("form").addEventListener("submit", async (e2) => {
     deployBtn.disabled = false;
     return;
   }
-  const friendly = built.address.toString({ testOnly: NETWORK === "testnet", bounceable: true });
-  $("jetton-address").textContent = friendly;
-  $("explorer-link").href = `${EXPLORER}/${friendly}`;
+  const friendlyAddr = built.address.toString({ testOnly: NETWORK === "testnet", bounceable: true });
+  $("jetton-address").textContent = friendlyAddr;
+  $("explorer-link").href = `${EXPLORER}/${friendlyAddr}`;
   resultEl.style.display = "block";
   setStatus("Deploy transaction sent. Your token is being created on " + NETWORK + ".", "ok");
   deployBtn.disabled = false;
+  $("liq-jetton").value = friendlyAddr;
+  $("liq-decimals").value = String(decimals);
+  $("liq-token-info").textContent = `${name} (${symbol}) \u2014 decimals set to ${decimals}.`;
+});
+async function lookupJettonInfo() {
+  const value = $("liq-jetton").value.trim();
+  if (!value) return;
+  let addr;
+  try {
+    addr = import_core3.Address.parse(value);
+  } catch {
+    $("liq-token-info").textContent = "That does not look like a valid TON address.";
+    return;
+  }
+  $("liq-token-info").textContent = "Looking up token\u2026";
+  const info = await fetchJettonInfo(addr.toRawString());
+  if (!info) {
+    $("liq-token-info").textContent = "Token not found on " + NETWORK + " yet \u2014 if you just created it, wait ~30 seconds. Decimals below must match the token.";
+    return;
+  }
+  $("liq-token-info").textContent = `Found: ${info.name || "(no name)"} (${info.symbol || "?"})${info.decimals !== null ? `, ${info.decimals} decimals` : ""}.`;
+  if (info.decimals !== null && Number.isInteger(info.decimals)) $("liq-decimals").value = String(info.decimals);
+}
+$("liq-jetton").addEventListener("change", lookupJettonInfo);
+function updatePriceHint() {
+  const ton = parseFloat($("liq-ton").value);
+  const tok = parseFloat($("liq-token-amount").value);
+  const el = $("liq-price-hint");
+  if (ton > 0 && tok > 0) {
+    const price = ton / tok;
+    el.textContent = `Starting price \u2248 ${price < 1e-6 ? price.toExponential(3) : price.toFixed(10).replace(/0+$/, "").replace(/\.$/, "")} TON per token. Choose this ratio carefully \u2014 the first deposit sets the market price.`;
+  } else {
+    el.textContent = "";
+  }
+}
+$("liq-ton").addEventListener("input", updatePriceHint);
+$("liq-token-amount").addEventListener("input", updatePriceHint);
+$("liq-form").addEventListener("submit", async (e2) => {
+  e2.preventDefault();
+  if (!wallet) return;
+  liqResultEl.style.display = "none";
+  let built;
+  liqBtn.disabled = true;
+  setLiqStatus("Preparing both transactions (reading pool data from the network)\u2026");
+  try {
+    built = await buildLiquidity({
+      userAddress: wallet.account.address,
+      jettonMaster: $("liq-jetton").value.trim(),
+      tonAmount: $("liq-ton").value.trim(),
+      tokenAmount: $("liq-token-amount").value.trim(),
+      tokenDecimals: parseInt($("liq-decimals").value, 10)
+    });
+  } catch (err) {
+    setLiqStatus("Could not prepare the transactions: " + (err && err.message ? err.message : err), "error");
+    liqBtn.disabled = false;
+    return;
+  }
+  const validUntil = () => Math.floor(Date.now() / 1e3) + 600;
+  setLiqStatus("Confirm transaction 1 of 2 in your wallet (the token side)\u2026");
+  try {
+    await tonConnectUI.sendTransaction({ validUntil: validUntil(), messages: [built.jettonMessage] });
+  } catch (err) {
+    setLiqStatus("Transaction 1 was not sent: " + (err && err.message ? err.message : "cancelled") + " \u2014 Nothing was deposited; you can start over.", "error");
+    liqBtn.disabled = false;
+    return;
+  }
+  const tonMessages = [built.tonMessage];
+  if (LIQUIDITY_FEE_TON > 0 && FEE_WALLET) {
+    tonMessages.push({ address: FEE_WALLET, amount: (0, import_core3.toNano)(String(LIQUIDITY_FEE_TON)).toString() });
+  }
+  setLiqStatus("Token side sent. Now confirm transaction 2 of 2 in your wallet (the TON side)\u2026");
+  try {
+    await tonConnectUI.sendTransaction({ validUntil: validUntil(), messages: tonMessages });
+  } catch (err) {
+    setLiqStatus("Transaction 1 (token side) was sent, but transaction 2 was not. Your tokens are parked safely in your STON.fi LP account \u2014 open STON.fi with the same wallet and add the TON side for this token there to complete the pair. Do not run this form again with the same amounts.", "error");
+    liqBtn.disabled = false;
+    return;
+  }
+  const poolFriendly = friendly(built.poolAddress);
+  $("liq-pool-address").textContent = poolFriendly;
+  $("liq-explorer-link").href = `${EXPLORER}/${poolFriendly}`;
+  liqResultEl.style.display = "block";
+  setLiqStatus("Both transactions sent. Your pool is being created on STON.fi (" + NETWORK + ").", "ok");
+  liqBtn.disabled = false;
 });
 /*! Bundled license information:
 
@@ -47895,6 +62938,9 @@ classnames/index.js:
   	Licensed under the MIT License (MIT), see
   	http://jedwatson.github.io/classnames
   *)
+
+axios/dist/browser/axios.cjs:
+  (*! Axios v1.21.1 Copyright (c) 2026 Matt Zabriskie and contributors *)
 
 @tonconnect/ui/lib/index.mjs:
   (*!

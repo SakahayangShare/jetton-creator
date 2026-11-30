@@ -67,6 +67,34 @@
       <code id="jetton-address"></code>
       <p style="margin:0"><a id="explorer-link" href="#" target="_blank" rel="noopener">View on Tonviewer →</a></p>
       <p class="fineprint" style="margin-top:10px">Give the network ~30 seconds. The token will then appear in your wallet app, and the full supply lands in your own Jetton wallet. On testnet you need a testnet wallet (e.g. Tonkeeper with testnet enabled) and free test TON from the @testgiver_ton_bot faucet on Telegram.</p>
+      <p style="margin-top:10px">Next step: <a href="#liquidity-card">add liquidity below</a> so people can actually trade your token.</p>
+    </div>
+  </div>
+
+  <div class="card" id="liquidity-card">
+    <h2>💧 Add liquidity (STON.fi)</h2>
+    <p class="fineprint" style="margin-top:0">Pair your token with TON in a liquidity pool on <b>STON.fi</b>, the largest DEX on TON. The pool lives on STON.fi's own audited contracts — this page only prepares the transactions, your wallet signs them. It takes <b>two</b> transactions (one for the token side, one for the TON side); approve both, they belong together. The ratio between the two amounts sets your token's starting price.</p>
+    <form id="liq-form">
+      <label for="liq-jetton">Token (Jetton master address)</label>
+      <input id="liq-jetton" required placeholder="e.g. EQ… (the address of the token you created)">
+      <div class="hint" id="liq-token-info"></div>
+      <label for="liq-ton">TON amount</label>
+      <input id="liq-ton" required inputmode="decimal" placeholder="e.g. 0.5">
+      <label for="liq-token-amount">Token amount</label>
+      <input id="liq-token-amount" required inputmode="decimal" placeholder="e.g. 100000">
+      <div class="hint" id="liq-price-hint"></div>
+      <label for="liq-decimals">Token decimals</label>
+      <input id="liq-decimals" type="number" min="0" max="18" value="9" required>
+      <div class="hint">Must match the token's own decimals (9 for tokens made with this creator). Filled in automatically when the token is found.</div>
+      <button id="liq-btn" class="deploy" type="submit" disabled>Add liquidity</button>
+    </form>
+    <p id="liq-status" class="status">Connect your wallet, then fill in the pool amounts.</p>
+    <div id="liq-result" class="card" style="display:none">
+      <h2>✅ Liquidity sent</h2>
+      <p style="margin:0">Pool address (STON.fi):</p>
+      <code id="liq-pool-address"></code>
+      <p style="margin:0"><a id="liq-explorer-link" href="#" target="_blank" rel="noopener">View pool on Tonviewer →</a></p>
+      <p class="fineprint" style="margin-top:10px">Give the network ~30 seconds after both transactions. Your LP tokens then arrive in your wallet — keep them safe, they are the receipt that lets you withdraw the liquidity again later.</p>
     </div>
   </div>
 
@@ -77,6 +105,7 @@
       <li>Fill in the token name, symbol and supply.</li>
       <li>Approve one transaction: it deploys the official TON Jetton contract (TEP-74) and mints the whole supply to you.</li>
       <li>Done — you are the token's admin and first holder.</li>
+      <li>Optional: add liquidity in the STON.fi section above — deposit TON + your token at the price you choose, receive LP tokens, and your token becomes tradable.</li>
     </ol>
   </div>
 
