@@ -62677,7 +62677,8 @@ async function fetchJettonInfo(jettonMaster) {
     return {
       name: content.name || "",
       symbol: content.symbol || "",
-      decimals: content.decimals !== void 0 ? parseInt(content.decimals, 10) : null
+      decimals: content.decimals !== void 0 ? parseInt(content.decimals, 10) : null,
+      image: content.image || ""
     };
   } catch {
     return null;
@@ -62919,7 +62920,7 @@ function switchTab(name) {
   if (name === "spotlight") renderSpotlight();
 }
 var TON_TOKEN = { kind: "ton", symbol: "TON", name: "Toncoin", decimals: 9, image: "" };
-var CHARM_TOKEN = { kind: "jetton", master: "kQDwBdO_n0M0I_FVYdvEbBz4C9Fu7Da1oCSjM7d5gyjH2p3d", symbol: "CHARM", name: "CRYPTO CHARMER", decimals: 9, image: "" };
+var CHARM_TOKEN = { kind: "jetton", master: "kQDwBdO_n0M0I_FVYdvEbBz4C9Fu7Da1oCSjM7d5gyjH2p3d", symbol: "CHARM", name: "CRYPTO CHARMER", decimals: 9, image: "token-logo.png" };
 var jettons = [CHARM_TOKEN];
 try {
   const saved = JSON.parse(localStorage.getItem("jettondex-tokens") || "[]");
@@ -62951,7 +62952,6 @@ fetchJettonInfo(import_core4.Address.parse(CHARM_TOKEN.master).toRawString()).th
   if (info) {
     if (info.name) CHARM_TOKEN.name = info.name;
     if (info.symbol) CHARM_TOKEN.symbol = info.symbol;
-    if (info.image) CHARM_TOKEN.image = info.image;
     paintTokenButtons();
     renderPickerList();
   }
