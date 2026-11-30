@@ -62698,15 +62698,20 @@ async function buildLiquidity({ userAddress, jettonMaster, tonAmount, tokenAmoun
   try {
     const pool = client.open(await router.getPool({ token0: ptonAddr, token1: jetton }));
     const data = await pool.getPoolData();
-    if (data.reserve0 > 0n && data.reserve1 > 0n) {
+    const jettonData = await pool.getJettonData();
+    if (data.reserve0 > 0n && data.reserve1 > 0n && jettonData.totalSupply > 0n) {
       const routerPtonWallet = await client.open(proxyTon).getWalletAddress(routerAddr);
       const tonIsToken0 = data.token0WalletAddress.equals(routerPtonWallet);
-      expected = await pool.getExpectedTokens(tonIsToken0 ? { amount0: tonNano, amount1: tokenBase } : { amount0: tokenBase, amount1: tonNano });
+      const amount0 = tonIsToken0 ? tonNano : tokenBase;
+      const amount1 = tonIsToken0 ? tokenBase : tonNano;
+      const mint0 = amount0 * jettonData.totalSupply / data.reserve0;
+      const mint1 = amount1 * jettonData.totalSupply / data.reserve1;
+      expected = mint0 < mint1 ? mint0 : mint1;
     }
   } catch {
     expected = null;
   }
-  if (expected === null) expected = isqrt(tonNano * tokenBase);
+  if (expected === null) expected = isqrt(tonNano * tokenBase) / 1000n;
   const minLpOut = expected * 95n / 100n;
   const jettonTx = await router.getProvideLiquidityJettonTxParams({
     userWalletAddress: user,
