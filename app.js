@@ -63471,6 +63471,11 @@ async function renderPoolInfo() {
 }
 var poolsFilter = "all";
 var farmOnly = false;
+var poolSortDesc = true;
+$("pool-sort").addEventListener("click", () => {
+  poolSortDesc = !poolSortDesc;
+  renderPoolsPage();
+});
 $("hero-add-liq").addEventListener("click", () => {
   $("liquidity-card").scrollIntoView({ behavior: "smooth", block: "start" });
 });
@@ -63560,7 +63565,7 @@ async function renderPoolsPage() {
     if (poolsFilter === "mine" && !mine) continue;
     rows.push({ token, hasPool, tvlText, tvlTon, mine });
   }
-  rows.sort((a2, b) => b.tvlTon - a2.tvlTon);
+  rows.sort((a2, b) => poolSortDesc ? b.tvlTon - a2.tvlTon : a2.tvlTon - b.tvlTon);
   list.innerHTML = "";
   if (!rows.length && !unknownAddr) {
     list.innerHTML = poolsFilter === "mine" ? `<p class="fineprint">No pools with your LP tokens yet. Note: LP from a pool's very first deposit is locked by STON.fi v1 and does not appear as a balance.</p>` : '<p class="fineprint">No pools match your search.</p>';
@@ -63569,9 +63574,8 @@ async function renderPoolsPage() {
     const row = document.createElement("button");
     row.className = "pool-row";
     row.innerHTML = `<span class="pool-icons"><span class="token-ico">\u25C6</span><span class="token-ico">${r.token.image ? `<img src="${r.token.image}" alt="">` : (r.token.symbol || "?").slice(0, 1)}</span></span>
-      <span class="pmeta"><span class="pnm">TON / ${r.token.symbol}</span><br><span class="psm">${r.hasPool ? "STON.fi v1 pool" : "No pool yet \u2014 add liquidity"}${r.mine ? " \xB7 you hold LP" : ""}</span></span>
-      <span class="papr">\u2014</span>
-      <span class="ptvl">${r.tvlText}</span>`;
+      <span class="pmeta"><span class="pnm">TON/${r.token.symbol}</span><br><span class="chip">v1</span>${r.mine ? ' <span class="chip lp">Your LP</span>' : ""}${r.hasPool ? "" : ' <span class="psm">No pool yet</span>'}</span>
+      <span class="pright"><span class="papr">\u2014</span><span class="ptvl">${r.hasPool ? r.tvlText : "No liquidity"}</span></span>`;
     row.addEventListener("click", () => selectPoolPair(r.token));
     list.appendChild(row);
   }

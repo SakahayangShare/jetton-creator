@@ -96,8 +96,14 @@
   .pool-row .pmeta { flex: 1; min-width: 0; }
   .pool-row .pnm { font-weight: 700; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pool-row .psm { color: #a7a7b3; font-size: 13px; }
-  .pool-row .papr { width: 74px; text-align: right; color: #a7a7b3; }
-  .pool-row .ptvl { width: 96px; text-align: right; font-weight: 600; }
+  .pool-row .pright { text-align: right; flex: none; }
+  .pool-row .papr { display: block; font-weight: 700; font-size: 16px; }
+  .pool-row .ptvl { display: block; color: #a7a7b3; font-size: 14px; margin-top: 2px; }
+  .chip { display: inline-block; background: #14324f; color: #7cc4ff; border-radius: 6px; padding: 1px 7px; font-size: 12px; font-weight: 700; margin-top: 3px; }
+  .chip.lp { background: #3a2b57; color: #c4a6ff; }
+  .search-flex { display: flex; gap: 10px; }
+  .search-flex input { flex: 1; }
+  .sort-btn { flex: none; width: 50px; border-radius: 12px; border: 1px solid #2c2c33; background: #101013; color: #e8e8ec; font-size: 18px; cursor: pointer; }
   .pool-icons { display: flex; flex: none; }
   .pool-icons .token-ico { margin-left: -8px; border: 2px solid #17171b; }
   .pool-icons .token-ico:first-child { margin-left: 0; }
@@ -210,8 +216,9 @@
         <button class="seg-btn active" id="seg-all" type="button">All pools</button>
         <button class="seg-btn" id="seg-mine" type="button">My pools</button>
       </div>
-      <div class="search-row">
+      <div class="search-row search-flex">
         <input id="pool-search" placeholder="🔍 Search token or address">
+        <button class="sort-btn" id="pool-sort" type="button" title="Sort by TVL">⇅</button>
       </div>
       <div class="hint" id="pool-search-hint"></div>
       <div class="farm-row"><span>✦ Farming <span style="color:#8e8e99">(0)</span></span><button class="toggle" id="farm-toggle" type="button" aria-pressed="false"><span class="knob"></span></button></div>
