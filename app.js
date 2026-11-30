@@ -62916,7 +62916,7 @@ function switchTab(name) {
   ["launch", "pools", "swap", "stake", "spotlight", "dao"].forEach((t2) => {
     $("tab-" + t2).hidden = t2 !== name;
   });
-  if (name === "pools") renderPoolInfo();
+  if (name === "pools") renderPoolsPage();
   if (name === "spotlight") renderSpotlight();
 }
 var TON_TOKEN = { kind: "ton", symbol: "TON", name: "Toncoin", decimals: 9, image: "" };
@@ -63468,6 +63468,124 @@ async function renderPoolInfo() {
   } catch {
   }
   box.innerHTML = rows || '<p class="fineprint" style="margin:0">Pool data unavailable right now.</p>';
+}
+var poolsFilter = "all";
+var farmOnly = false;
+$("hero-add-liq").addEventListener("click", () => {
+  $("liquidity-card").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("hero-about").addEventListener("click", () => {
+  const el = $("about-liq");
+  el.hidden = !el.hidden;
+});
+$("seg-all").addEventListener("click", () => {
+  poolsFilter = "all";
+  paintSeg();
+  renderPoolsPage();
+});
+$("seg-mine").addEventListener("click", () => {
+  poolsFilter = "mine";
+  paintSeg();
+  renderPoolsPage();
+});
+function paintSeg() {
+  $("seg-all").classList.toggle("active", poolsFilter === "all");
+  $("seg-mine").classList.toggle("active", poolsFilter === "mine");
+}
+$("farm-toggle").addEventListener("click", () => {
+  farmOnly = !farmOnly;
+  $("farm-toggle").classList.toggle("on", farmOnly);
+  $("farm-toggle").setAttribute("aria-pressed", String(farmOnly));
+  renderPoolsPage();
+});
+$("pool-search").addEventListener("input", () => renderPoolsPage());
+function selectPoolPair(token) {
+  sendToken = TON_TOKEN;
+  receiveToken = token;
+  paintTokenButtons();
+  paintBalances();
+  $("liq-jetton").value = token.master;
+  $("liq-decimals").value = String(token.decimals);
+  $("liq-token-info").textContent = `${token.name || ""} (${token.symbol}) \u2014 decimals set to ${token.decimals}.`;
+  renderPoolInfo();
+  $("pool-detail-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function renderPoolsPage() {
+  const list = $("pool-list");
+  const q = $("pool-search").value.trim().toLowerCase();
+  $("pool-search-hint").textContent = "";
+  if (farmOnly) {
+    list.innerHTML = '<p class="fineprint">No farming pools yet \u2014 farming rewards are a later feature. Turn the toggle off to see all pools.</p>';
+    return;
+  }
+  let unknownAddr = null;
+  if (q) {
+    try {
+      const a2 = import_core4.Address.parse($("pool-search").value.trim());
+      if (!jettons.some((j) => tokenKey(j) === a2.toRawString())) unknownAddr = a2;
+    } catch {
+    }
+  }
+  list.innerHTML = '<p class="fineprint">Loading pools\u2026</p>';
+  const client = getClient();
+  if (wallet) await refreshBalances();
+  const rows = [];
+  for (const token of jettons) {
+    if (q && !unknownAddr) {
+      const hay = `${token.symbol} ${token.name} ${token.master}`.toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    if (unknownAddr && tokenKey(token) !== unknownAddr.toRawString()) continue;
+    let info = null;
+    try {
+      info = await fetchPool(client, TON_TOKEN, token);
+    } catch {
+    }
+    const hasPool = info && (info.data.reserve0 > 0n || info.data.reserve1 > 0n);
+    let tvlText = "\u2014";
+    let tvlTon = 0;
+    if (hasPool) {
+      try {
+        const mapped = await mapReserves(client, info.data, TON_TOKEN, token);
+        tvlTon = 2 * (Number(mapped.reserveA) / 1e9);
+        tvlText = tvlTon.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " TON";
+      } catch {
+      }
+    }
+    let mine = false;
+    if (info && wallet) {
+      const lp = balances.jettons.get(info.poolAddress.toRawString().toLowerCase());
+      mine = !!(lp && lp.balance > 0n);
+    }
+    if (poolsFilter === "mine" && !mine) continue;
+    rows.push({ token, hasPool, tvlText, tvlTon, mine });
+  }
+  rows.sort((a2, b) => b.tvlTon - a2.tvlTon);
+  list.innerHTML = "";
+  if (!rows.length && !unknownAddr) {
+    list.innerHTML = poolsFilter === "mine" ? `<p class="fineprint">No pools with your LP tokens yet. Note: LP from a pool's very first deposit is locked by STON.fi v1 and does not appear as a balance.</p>` : '<p class="fineprint">No pools match your search.</p>';
+  }
+  for (const r of rows) {
+    const row = document.createElement("button");
+    row.className = "pool-row";
+    row.innerHTML = `<span class="pool-icons"><span class="token-ico">\u25C6</span><span class="token-ico">${r.token.image ? `<img src="${r.token.image}" alt="">` : (r.token.symbol || "?").slice(0, 1)}</span></span>
+      <span class="pmeta"><span class="pnm">TON / ${r.token.symbol}</span><br><span class="psm">${r.hasPool ? "STON.fi v1 pool" : "No pool yet \u2014 add liquidity"}${r.mine ? " \xB7 you hold LP" : ""}</span></span>
+      <span class="papr">\u2014</span>
+      <span class="ptvl">${r.tvlText}</span>`;
+    row.addEventListener("click", () => selectPoolPair(r.token));
+    list.appendChild(row);
+  }
+  if (unknownAddr) {
+    $("pool-search-hint").textContent = "That address is not in the list yet \u2014 looking it up\u2026";
+    const info = await fetchJettonInfo(unknownAddr.toRawString());
+    if (info) {
+      addJetton({ kind: "jetton", master: friendly(unknownAddr), symbol: info.symbol || "?", name: info.name || "", decimals: Number.isInteger(info.decimals) ? info.decimals : 9, image: info.image || "" });
+      $("pool-search-hint").textContent = `Added ${info.symbol || "token"} \u2014 its pool is listed now.`;
+      renderPoolsPage();
+    } else {
+      $("pool-search-hint").textContent = "Token not found on " + NETWORK + ".";
+    }
+  }
 }
 async function renderSpotlight() {
   const list = $("spot-list");
